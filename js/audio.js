@@ -12,7 +12,8 @@ window.SoundEngine = (function () {
   let started = false;
 
   let activeAudio = null;
-  let activeTargetVolume = 0.65;
+  let activeTargetVolume = 0.22;
+  const BGM_VOLUME_SCALE = 0.34; // Şarkılar arkada yumuşak fon müziği gibi çalsın (~0.65 * 0.34 ≈ 0.22)
   let activeTrackInfo = { title: "", artist: "", isCustom: false };
   let requestCounter = 0;
 
@@ -20,6 +21,11 @@ window.SoundEngine = (function () {
   let fallbackMonthId = 1;
   let noteIdx = 0;
   let onTrackChangeCb = null;
+
+  // Seasonal ambient soundscape state
+  let ambientNodes = null;
+  let ambientBirdTimer = null;
+  let currentAmbientMonth = null;
 
   // 12 ay için birbirinden farklı müzik kutusu melodileri (şarkı dosyası eklenene kadar çalar)
   const MONTHLY_MELODIES = {
@@ -107,50 +113,76 @@ window.SoundEngine = (function () {
     }, spec.tempo);
   }
 
+  function cancelFade(audioEl) {
+    if (audioEl && audioEl._fadeRaf) {
+      cancelAnimationFrame(audioEl._fadeRaf);
+      audioEl._fadeRaf = null;
+    }
+  }
+
+  // Smooth equal-power cosine S-curve fade-out (no harsh cuts or volume steps)
   function fadeOutAndDestroy(audioEl, durationMs) {
     if (!audioEl) return;
+    cancelFade(audioEl);
     const startVol = audioEl.volume;
-    const steps = 16;
-    const stepMs = Math.max(16, Math.floor((durationMs || 650) / steps));
-    let step = 0;
-    const timer = setInterval(() => {
-      step++;
-      const ratio = Math.max(0, 1 - step / steps);
+    const dur = durationMs || 2200;
+    const startTime = performance.now();
+
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / dur);
+      // Smooth cosine curve: 1 -> 0
+      const curve = 0.5 * (1 + Math.cos(Math.PI * t));
       try {
-        audioEl.volume = startVol * ratio;
+        audioEl.volume = Math.max(0, Math.min(1, startVol * curve));
       } catch (_) {}
-      if (step >= steps) {
-        clearInterval(timer);
+      if (t < 1) {
+        audioEl._fadeRaf = requestAnimationFrame(step);
+      } else {
+        audioEl._fadeRaf = null;
         try {
           audioEl.pause();
           audioEl.src = "";
         } catch (_) {}
       }
-    }, stepMs);
+    }
+    audioEl._fadeRaf = requestAnimationFrame(step);
   }
 
+  // Smooth cosine S-curve fade-in
   function fadeInAudio(audioEl, targetVol, durationMs) {
     if (!audioEl) return;
-    const steps = 20;
-    const stepMs = Math.max(16, Math.floor((durationMs || 850) / steps));
-    let step = 0;
-    try {
-      audioEl.volume = 0;
-    } catch (_) {}
-    const timer = setInterval(() => {
+    cancelFade(audioEl);
+    const startVol = audioEl.volume;
+    const dur = durationMs || 2400;
+    const startTime = performance.now();
+
+    function step(now) {
       if (audioEl !== activeAudio || muted) {
-        clearInterval(timer);
+        audioEl._fadeRaf = null;
         return;
       }
-      step++;
-      const ratio = Math.min(1, step / steps);
+      const t = Math.min(1, (now - startTime) / dur);
+      // Smooth cosine swell: 0 -> 1
+      const curve = 0.5 * (1 - Math.cos(Math.PI * t));
       try {
-        audioEl.volume = targetVol * ratio;
+        audioEl.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * curve));
       } catch (_) {}
-      if (step >= steps) {
-        clearInterval(timer);
+      if (t < 1) {
+        audioEl._fadeRaf = requestAnimationFrame(step);
+      } else {
+        audioEl._fadeRaf = null;
       }
-    }, stepMs);
+    }
+    audioEl._fadeRaf = requestAnimationFrame(step);
+  }
+
+  // Called right when a month transition curtain begins so outgoing music melts away smoothly
+  function beginTransitionFade(durationMs) {
+    if (activeAudio && !muted) {
+      const outgoing = activeAudio;
+      activeAudio = null;
+      fadeOutAndDestroy(outgoing, durationMs || 1900);
+    }
   }
 
   /**
@@ -181,8 +213,14 @@ window.SoundEngine = (function () {
     nextAudio.preload = "auto";
     nextAudio.loop = true;
     nextAudio.volume = 0;
-    const targetVol = typeof musicCfg.volume === "number" ? Math.max(0, Math.min(1, musicCfg.volume)) : 0.65;
+    const rawVol = typeof musicCfg.volume === "number" ? Math.max(0, Math.min(1, musicCfg.volume)) : 0.65;
+    const targetVol = Math.max(0.05, Math.min(0.45, rawVol * BGM_VOLUME_SCALE));
     const startAt = typeof musicCfg.startAt === "number" && musicCfg.startAt > 0 ? musicCfg.startAt : 0;
+
+    // Start matching seasonal ambient environment sound smoothly
+    if (monthObj && monthObj.season) {
+      startAmbience(monthObj);
+    }
 
     let handled = false;
 
@@ -195,10 +233,10 @@ window.SoundEngine = (function () {
         return;
       }
 
-      // Stop old audio & fallback melody smoothly
+      // Stop old audio & fallback melody with long gentle crossfade
       stopFallbackMelody();
       if (activeAudio && activeAudio !== nextAudio) {
-        fadeOutAndDestroy(activeAudio, 700);
+        fadeOutAndDestroy(activeAudio, 2200);
       }
 
       activeAudio = nextAudio;
@@ -222,7 +260,7 @@ window.SoundEngine = (function () {
           playPromise
             .then(() => {
               if (reqId === requestCounter && !muted) {
-                fadeInAudio(nextAudio, targetVol, 900);
+                fadeInAudio(nextAudio, targetVol, 2400);
               }
             })
             .catch(() => {
@@ -232,7 +270,7 @@ window.SoundEngine = (function () {
               }
             });
         } else {
-          fadeInAudio(nextAudio, targetVol, 900);
+          fadeInAudio(nextAudio, targetVol, 2400);
         }
       }
     };
@@ -246,7 +284,7 @@ window.SoundEngine = (function () {
         return;
       }
       if (activeAudio) {
-        fadeOutAndDestroy(activeAudio, 600);
+        fadeOutAndDestroy(activeAudio, 1800);
         activeAudio = null;
       }
       startFallbackMelody(monthId, musicCfg.title);
@@ -281,9 +319,274 @@ window.SoundEngine = (function () {
     playTone(880 + Math.random() * 440, 0.45, 0.022, "sine", 0.05);
   }
 
+  // Reusable short white-noise buffer for organic soft footsteps
+  let noiseBuffer = null;
+  function getNoiseBuffer() {
+    if (!ctx) return null;
+    if (noiseBuffer) return noiseBuffer;
+    const len = Math.floor(ctx.sampleRate * 0.14);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      ch[i] = Math.random() * 2 - 1;
+    }
+    noiseBuffer = buf;
+    return buf;
+  }
+
+  /**
+   * Mevsime göre çok hafif, doğal adım sesi (kar çıtırtısı / yaprak hışırtısı / yumuşak taş yol)
+   */
+  function playFootstep(season) {
+    if (muted) return;
+    ensureContext();
+    if (!ctx || ctx.state !== "running") return;
+
+    const now = ctx.currentTime;
+    const isSnow = season === "winter" || season === "newyear";
+    const isAutumn = season === "autumn";
+
+    // 1. Soft filtered noise texture (snow crunch / leaf brush / subtle sole scuff)
+    const buf = getNoiseBuffer();
+    if (buf) {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      if (isSnow) {
+        filter.frequency.setValueAtTime(1250 + Math.random() * 450, now);
+        filter.Q.setValueAtTime(1.1, now);
+      } else if (isAutumn) {
+        filter.frequency.setValueAtTime(2100 + Math.random() * 700, now);
+        filter.Q.setValueAtTime(1.4, now);
+      } else {
+        filter.frequency.setValueAtTime(520 + Math.random() * 220, now);
+        filter.Q.setValueAtTime(1.6, now);
+      }
+
+      const gain = ctx.createGain();
+      const peak = isSnow ? 0.032 : isAutumn ? 0.026 : 0.022;
+      const dur = isSnow ? 0.095 : isAutumn ? 0.085 : 0.065;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + dur + 0.02);
+    }
+
+    // 2. Very gentle low step thump
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    osc.type = "sine";
+    const baseFreq = isSnow ? 92 : 118;
+    osc.frequency.setValueAtTime(baseFreq + Math.random() * 22, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.06);
+
+    oscGain.gain.setValueAtTime(0.0001, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.02, now + 0.01);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.075);
+  }
+
+    // Reusable pink-ish noise buffer (4 seconds seamless loop) for gentle ambient wind/rain/waves
+    let ambientNoiseBuffer = null;
+    function getAmbientNoiseBuffer() {
+      if (!ctx) return null;
+      if (ambientNoiseBuffer) return ambientNoiseBuffer;
+      const len = Math.floor(ctx.sampleRate * 4.0);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        ch[i] = (b0 + b1 + b2 + white * 0.02) * 1.4;
+      }
+      // Smooth loop wrap crossfade over last 0.15s
+      const wrap = Math.floor(ctx.sampleRate * 0.15);
+      for (let i = 0; i < wrap; i++) {
+        const t = i / wrap;
+        ch[len - wrap + i] = ch[len - wrap + i] * (1 - t) + ch[i] * t;
+      }
+      ambientNoiseBuffer = buf;
+      return buf;
+    }
+
+    function stopAmbience(fadeSec) {
+      if (ambientBirdTimer) {
+        clearInterval(ambientBirdTimer);
+        ambientBirdTimer = null;
+      }
+      if (!ambientNodes || !ctx) {
+        ambientNodes = null;
+        return;
+      }
+      const old = ambientNodes;
+      ambientNodes = null;
+      const now = ctx.currentTime;
+      const dur = fadeSec || 1.1;
+      try {
+        old.masterGain.gain.cancelScheduledValues(now);
+        old.masterGain.gain.setValueAtTime(Math.max(0.0001, old.masterGain.gain.value), now);
+        old.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      } catch (_) {}
+      setTimeout(() => {
+        old.sources.forEach((s) => {
+          try { s.stop(); } catch (_) {}
+        });
+      }, Math.floor(dur * 1000) + 120);
+    }
+
+    function playSoftBirdChirp() {
+      if (muted || !ctx || ctx.state !== "running") return;
+      const now = ctx.currentTime;
+      const base = 2450 + Math.random() * 650;
+      [0, 0.14].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(base + idx * 180, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(base + 420 + idx * 140, now + offset + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(base - 120, now + offset + 0.11);
+
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(0.009, now + offset + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.115);
+
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.13);
+      });
+    }
+
+    function startAmbience(monthObj) {
+      currentAmbientMonth = monthObj;
+      ensureContext();
+      if (!ctx) return;
+
+      stopAmbience(1.2);
+      if (muted) return;
+
+      const buf = getAmbientNoiseBuffer();
+      if (!buf) return;
+
+      const now = ctx.currentTime;
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.connect(ctx.destination);
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const sources = [src, lfo];
+
+      let targetAmbVol = 0.032;
+
+      if (monthObj.weather === "rain_petals") {
+        // Nisan: Yumuşak bahar yağmuru
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1650, now);
+        filter.Q.setValueAtTime(0.65, now);
+        lfo.frequency.setValueAtTime(0.18, now);
+        lfoGain.gain.setValueAtTime(220, now);
+        targetAmbVol = 0.042;
+      } else if (monthObj.season === "winter" || monthObj.season === "newyear") {
+        // Ocak, Şubat, Aralık: Sakin kış rüzgarı
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(340, now);
+        filter.Q.setValueAtTime(1.2, now);
+        lfo.frequency.setValueAtTime(0.14, now);
+        lfoGain.gain.setValueAtTime(125, now);
+        targetAmbVol = 0.034;
+      } else if (monthObj.season === "autumn") {
+        // Eylül, Ekim, Kasım: Yaprakları okşayan sonbahar esintisi
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(620, now);
+        filter.Q.setValueAtTime(0.95, now);
+        lfo.frequency.setValueAtTime(0.16, now);
+        lfoGain.gain.setValueAtTime(240, now);
+        targetAmbVol = 0.032;
+      } else if (monthObj.id === 8) {
+        // Ağustos: Yıldızlı yaz gecesi esintisi + çok hafif cırcır böceği parıltısı
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(280, now);
+        filter.Q.setValueAtTime(0.9, now);
+        lfo.frequency.setValueAtTime(0.12, now);
+        lfoGain.gain.setValueAtTime(80, now);
+        targetAmbVol = 0.025;
+
+        const cricket = ctx.createOscillator();
+        const cricketGain = ctx.createGain();
+        const cLfo = ctx.createOscillator();
+        const cLfoGain = ctx.createGain();
+        cricket.type = "sine";
+        cricket.frequency.setValueAtTime(4150, now);
+        cricketGain.gain.setValueAtTime(0.0022, now);
+        cLfo.frequency.setValueAtTime(4.2, now);
+        cLfoGain.gain.setValueAtTime(0.0018, now);
+        cLfo.connect(cLfoGain);
+        cLfoGain.connect(cricketGain.gain);
+        cricket.connect(cricketGain);
+        cricketGain.connect(masterGain);
+        cricket.start(now);
+        cLfo.start(now);
+        sources.push(cricket, cLfo);
+      } else if (monthObj.season === "summer") {
+        // Haziran, Temmuz: Yumuşak sahil rüzgarı / uzak dalga nefesi
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(420, now);
+        filter.Q.setValueAtTime(0.8, now);
+        lfo.frequency.setValueAtTime(0.15, now);
+        lfoGain.gain.setValueAtTime(190, now);
+        targetAmbVol = 0.036;
+      } else {
+        // Mart, Mayıs: Hafif bahar esintisi + arada çok uzak kuş cıvıltısı
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(380, now);
+        filter.Q.setValueAtTime(0.85, now);
+        lfo.frequency.setValueAtTime(0.15, now);
+        lfoGain.gain.setValueAtTime(110, now);
+        targetAmbVol = 0.024;
+
+        ambientBirdTimer = setInterval(() => {
+          if (Math.random() < 0.62) {
+            playSoftBirdChirp();
+          }
+        }, 4200);
+      }
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      src.connect(filter);
+      filter.connect(masterGain);
+
+      src.start(now);
+      lfo.start(now);
+
+      masterGain.gain.exponentialRampToValueAtTime(targetAmbVol, now + 1.8);
+      ambientNodes = { masterGain, sources };
+    }
+
   function toggleMute() {
     muted = !muted;
     if (muted) {
+      stopAmbience(0.4);
       if (activeAudio) {
         try {
           activeAudio.pause();
@@ -291,12 +594,15 @@ window.SoundEngine = (function () {
       }
     } else {
       ensureContext();
+      if (currentAmbientMonth) {
+        startAmbience(currentAmbientMonth);
+      }
       if (activeAudio) {
         const p = activeAudio.play();
         if (p && typeof p.then === "function") {
-          p.then(() => fadeInAudio(activeAudio, activeTargetVolume, 450)).catch(() => {});
+          p.then(() => fadeInAudio(activeAudio, activeTargetVolume, 850)).catch(() => {});
         } else {
-          fadeInAudio(activeAudio, activeTargetVolume, 450);
+          fadeInAudio(activeAudio, activeTargetVolume, 850);
         }
       }
     }
@@ -314,10 +620,12 @@ window.SoundEngine = (function () {
 
   return {
     playMonthMusic,
+    beginTransitionFade,
     playOpenPainting,
     playSaveMemory,
     playMonthComplete,
     playFireworkPop,
+    playFootstep,
     toggleMute,
     isMuted,
     onTrackChange,

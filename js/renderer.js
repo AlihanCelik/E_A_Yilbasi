@@ -397,31 +397,31 @@ window.WorldRenderer = (function () {
     ctx.save();
     ctx.translate(screenX, groundY);
 
-    const frameW = 148;
-    const frameH = 108;
-    const frameCenterY = -126;
+    const frameW = 176;
+    const frameH = 128;
+    const frameCenterY = -138;
 
     // Ground shadow
     ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
     ctx.beginPath();
-    ctx.ellipse(0, 4, 62, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 4, 72, 10, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // Wooden / Brass gallery easel legs
     ctx.strokeStyle = "#4d3222";
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 7.5;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(-46, 0);
-    ctx.lineTo(-28, frameCenterY + frameH / 2 - 4);
-    ctx.moveTo(46, 0);
-    ctx.lineTo(28, frameCenterY + frameH / 2 - 4);
+    ctx.moveTo(-54, 0);
+    ctx.lineTo(-34, frameCenterY + frameH / 2 - 4);
+    ctx.moveTo(54, 0);
+    ctx.lineTo(34, frameCenterY + frameH / 2 - 4);
     ctx.moveTo(0, -8);
     ctx.lineTo(0, frameCenterY - frameH / 2 - 14);
     ctx.stroke();
 
     // Spotlight overhead glow
-    const spotRadius = isNear ? 128 : 96;
+    const spotRadius = isNear ? 148 : 112;
     const spotGrad = ctx.createRadialGradient(
       0,
       frameCenterY - frameH / 2 - 16,
@@ -1576,7 +1576,7 @@ window.WorldRenderer = (function () {
         : 1840;
     const bsx = bannerWorldX - cameraX;
     if (bsx > -240 && bsx < w + 240) {
-      const by = groundY - 252 + Math.sin(time * 2.2) * 3;
+      const by = groundY - 278 + Math.sin(time * 2.2) * 3;
       ctx.font = "700 13px 'Quicksand', sans-serif";
       const tw = ctx.measureText(sd.bannerText).width + 34;
 

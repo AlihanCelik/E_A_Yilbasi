@@ -295,6 +295,9 @@
   function transitionToMonth(idx) {
     transitionTargetMonth = idx;
     transitionAlpha = 0.01;
+    if (started && idx !== currentMonthIdx) {
+      window.SoundEngine.beginTransitionFade(1800);
+    }
   }
 
   function openPaintingModal(painting) {
@@ -544,7 +547,12 @@
     player.x = Math.max(80, Math.min(WORLD_WIDTH - 90, player.x));
 
     if (Math.abs(player.vx) > 8) {
+      const prevStep = Math.floor(player.walkCycle / Math.PI);
       player.walkCycle += dt * 9.5;
+      const nextStep = Math.floor(player.walkCycle / Math.PI);
+      if (nextStep > prevStep) {
+        window.SoundEngine.playFootstep(getCurrentMonth().season);
+      }
     }
 
     // Smooth camera following couple
@@ -773,8 +781,12 @@
 
   // UI buttons
   btnStartGame.addEventListener("click", () => {
+    if (started) return;
     started = true;
-    titleScreen.classList.add("hidden");
+    titleScreen.classList.add("leaving");
+    setTimeout(() => {
+      titleScreen.classList.add("hidden");
+    }, 620);
     hud.classList.remove("hidden");
     touchControls.classList.remove("hidden");
     window.SoundEngine.playMonthMusic(getCurrentMonth());
@@ -827,8 +839,8 @@
 
   // === Initialize ===
   document.getElementById("titleHeading").textContent = window.GAME_CONFIG.title;
-  document.getElementById("titleSubtitle").textContent = window.GAME_CONFIG.subtitle;
-  document.getElementById("titleYearBadge").textContent = window.GAME_CONFIG.yearLabel;
+  document.getElementById("titleSubtitle").textContent = "Esra & Alihan";
+  document.getElementById("titleYearBadge").textContent = `✦ ${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL ✦`;
 
   window.SoundEngine.onTrackChange((info) => {
     if (!info || !info.title) {

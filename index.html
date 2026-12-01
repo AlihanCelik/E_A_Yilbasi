@@ -17,24 +17,68 @@
 
     <!-- Giriş Ekranı -->
     <div id="titleScreen" class="title-screen">
+      <!-- Üst yılbaşı ışık dizisi -->
+      <div class="title-garland" aria-hidden="true">
+        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span>
+        <span class="bulb b4"></span><span class="bulb b1"></span><span class="bulb b2"></span>
+        <span class="bulb b3"></span><span class="bulb b4"></span><span class="bulb b1"></span>
+        <span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
+      </div>
+
+      <!-- Arka plan yumuşak parıltılar -->
+      <div class="title-sparkles" aria-hidden="true">
+        <span class="sp sp1">✦</span>
+        <span class="sp sp2">♥</span>
+        <span class="sp sp3">✦</span>
+        <span class="sp sp4">✧</span>
+        <span class="sp sp5">♥</span>
+        <span class="sp sp6">✦</span>
+      </div>
+
       <div class="title-card">
-        <div id="titleYearBadge" class="year-badge">2026 → 2027</div>
-        <div class="title-portraits">
-          <div class="portrait-medallion">
-            <img src="assets/esra-head.png" alt="Esra" />
-          </div>
-          <span class="portrait-heart">♥</span>
-          <div class="portrait-medallion">
-            <img src="assets/alihan-head.png" alt="Alihan" />
-          </div>
+        <div class="title-card-glow" aria-hidden="true"></div>
+
+        <div id="titleYearBadge" class="year-badge">✦ 2026 → 2027 • YILBAŞI ÖZEL ✦</div>
+
+        <!-- El ele tutuşan Esra & Alihan kemer portresi -->
+        <div class="title-cameo">
+          <div class="cameo-halo"></div>
+          <img src="assets/couple-upper.png" alt="Esra & Alihan" class="cameo-couple" />
+          <span class="cameo-spark cs1">✦</span>
+          <span class="cameo-spark cs2">♥</span>
+          <span class="cameo-spark cs3">✦</span>
         </div>
+
         <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
-        <p id="titleSubtitle" class="title-subtitle">Esra &amp; Alihan • Yılbaşı Özel</p>
+        <div class="title-divider">
+          <span class="div-line"></span>
+          <p id="titleSubtitle" class="title-subtitle">Esra &amp; Alihan</p>
+          <span class="div-line"></span>
+        </div>
+
         <p class="title-desc">
-          El ele tutuşup 12 ay boyunca yürüyeceğimiz, her ayda bizi anlatan 5 tabloyla anılarımızı tazeleyeceğimiz yılbaşı yolculuğumuza hoş geldin sevgilim.
+          El ele tutuşup 12 ay boyunca yürüyeceğimiz, her ayda bizi anlatan 5 tablo, özel şarkılarımız ve güzel sözlerle anılarımızı tazeleyeceğimiz yılbaşı yolculuğumuza hoş geldin sevgilim.
         </p>
-        <button id="btnStartGame" class="btn-primary">Yolculuğa Başla ♥</button>
-        <p class="title-hint">Bilgisayarda ← → / A-D ve E tuşları • Telefonda dokunmatik butonlar</p>
+
+        <div class="title-features">
+          <span class="feat-chip">🗓️ 12 Ay</span>
+          <span class="feat-chip">🖼️ 60 Anı</span>
+          <span class="feat-chip">🎵 12 Şarkı</span>
+          <span class="feat-chip">💌 Özel Sözler</span>
+        </div>
+
+        <button id="btnStartGame" class="btn-primary btn-start-hero">
+          <span>Yolculuğa Başla</span>
+          <span class="btn-heart">♥</span>
+        </button>
+
+        <div class="title-hint">
+          <span><kbd>←</kbd> <kbd>→</kbd> Yürü</span>
+          <span class="hint-dot">•</span>
+          <span><kbd>E</kbd> Tabloya Bak</span>
+          <span class="hint-dot">•</span>
+          <span>Telefonda dokunmatik kontrol</span>
+        </div>
       </div>
     </div>
 
