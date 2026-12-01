@@ -62,7 +62,7 @@
 
         <div class="title-features">
           <span class="feat-chip">🗓️ 12 Ay</span>
-          <span class="feat-chip">🖼️ 60 Anı</span>
+          <span id="titleTotalMemories" class="feat-chip">🖼️ 63 Anı</span>
           <span class="feat-chip">🎵 12 Şarkı</span>
           <span class="feat-chip">💌 Özel Sözler</span>
         </div>
@@ -109,21 +109,34 @@
     <!-- Kısa Bilgilendirme Bildirimi -->
     <div id="reminderToast" class="toast" role="status"></div>
 
-    <!-- Tablo İnceleme Modalı -->
-    <div id="paintingModal" class="modal-overlay" role="dialog" aria-modal="true">
-      <div class="painting-card">
+    <!-- Tablo İnceleme Görünümü (Kutusuz büyüyen gerçek tablo + sağ üstte zarif şiir notu) -->
+    <div id="paintingModal" class="modal-overlay painting-overlay" role="dialog" aria-modal="true">
+      <!-- Ortada kutusuz büyüyen altın şövaleli tablo -->
+      <div class="painting-easel-zoom">
+        <div class="painting-spotlight" aria-hidden="true"></div>
+        <div class="easel-lamp-bar" aria-hidden="true"></div>
         <div class="painting-frame-outer">
           <div class="painting-frame-mat">
             <img id="paintingModalImg" src="" alt="Anı Tablosu" />
           </div>
         </div>
-        <div class="painting-meta">
-          <span id="paintingModalDate" class="painting-date">Ocak</span>
-          <h3 id="paintingModalTitle">Ocak • Tablo I</h3>
-          <p id="paintingModalCaption"></p>
-          <button id="btnClosePainting" class="btn-primary">Anıyı Kalbine Kaydet ♥</button>
+        <div class="easel-plaque-bar">
+          <span id="paintingModalTitle">Ocak • Tablo I</span>
+        </div>
+        <div class="easel-legs" aria-hidden="true">
+          <span class="easel-leg leg-left"></span>
+          <span class="easel-leg leg-center"></span>
+          <span class="easel-leg leg-right"></span>
         </div>
       </div>
+
+      <!-- Sağ üstte küçük zarif şair notu -->
+      <aside class="painting-note-floating">
+        <span id="paintingModalDate" class="painting-date">Ocak</span>
+        <p id="paintingModalCaption" class="painting-poem"></p>
+        <span id="paintingModalPoet" class="painting-poet"></span>
+        <button id="btnClosePainting" class="btn-note-close">Devam Et ♥</button>
+      </aside>
     </div>
 
     <!-- Ay Sonu Güzel Söz Modalı -->

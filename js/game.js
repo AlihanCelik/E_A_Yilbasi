@@ -3,10 +3,36 @@
  */
 
 (function () {
-  const WORLD_WIDTH = 3680;
-  const PAINTING_XS = [600, 1220, 1840, 2460, 3080];
-  const GATE_X = 3480;
   const STORAGE_KEY = "esra_alihan_yilbasi_progress_v1";
+
+  // Dynamic world layout per month so months can have 5, 8, or any number of paintings seamlessly!
+  function getMonthLayout(month) {
+    const count = (month && month.paintings && month.paintings.length) || 5;
+    const spacing = 620;
+    const firstX = 600;
+    const paintingXs = [];
+    for (let i = 0; i < count; i++) {
+      paintingXs.push(firstX + i * spacing);
+    }
+    const gateX = firstX + (count - 1) * spacing + 400;
+    const worldWidth = gateX + 200;
+
+    const treeXs = [90, 340];
+    for (let i = 0; i < count; i++) {
+      const base = firstX + i * spacing;
+      treeXs.push(base + 270);
+      if (i < count - 1) treeXs.push(base + 440);
+    }
+    treeXs.push(gateX + 110);
+
+    const lampXs = [220];
+    for (let i = 0; i < count; i++) {
+      lampXs.push(firstX + i * spacing + 160);
+    }
+    lampXs.push(gateX + 80);
+
+    return { worldWidth, paintingXs, gateX, treeXs, lampXs };
+  }
 
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
@@ -30,6 +56,7 @@
   const paintingModalTitle = document.getElementById("paintingModalTitle");
   const paintingModalDate = document.getElementById("paintingModalDate");
   const paintingModalCaption = document.getElementById("paintingModalCaption");
+  const paintingModalPoet = document.getElementById("paintingModalPoet");
   const btnClosePainting = document.getElementById("btnClosePainting");
 
   const quoteModal = document.getElementById("quoteModal");
@@ -100,9 +127,7 @@
   let paintingHitboxes = [];
   let toastTimeout = null;
 
-  // Static scenery positions across 5-painting lane
-  const TREE_XS = [90, 340, 880, 1060, 1520, 1680, 2120, 2290, 2760, 2920, 3320, 3600];
-  const LAMP_XS = [220, 760, 1380, 1980, 2600, 3220, 3560];
+  let layout = getMonthLayout(window.MONTHS_DATA[0]);
 
   function loadProgress() {
     try {
@@ -272,6 +297,7 @@
 
   function loadMonth(idx) {
     currentMonthIdx = Math.max(0, Math.min(11, idx));
+    layout = getMonthLayout(getCurrentMonth());
     unlockedMonthIdx = Math.max(unlockedMonthIdx, currentMonthIdx);
     saveProgress();
     player.x = 180;
@@ -308,16 +334,18 @@
     touch.left = false;
     touch.right = false;
     player.targetX = null;
+    player.facing = 1; // Face right toward the enlarged gallery painting!
 
     paintingModalImg.src = window.ArtworkManager.getDisplayDataURL(painting.id);
     paintingModalTitle.textContent = painting.title;
     paintingModalDate.textContent = painting.date || getCurrentMonth().name;
-    paintingModalCaption.textContent = painting.caption;
+    paintingModalCaption.textContent = painting.poet ? `“${painting.caption}”` : painting.caption;
+    paintingModalPoet.textContent = painting.poet ? `— ${painting.poet}` : "";
 
     const alreadyViewed = viewedPaintings.has(painting.id);
     btnClosePainting.textContent = alreadyViewed
-      ? "Yürüyüşe Devam Et ♥"
-      : "Anıyı Kalbine Kaydet ♥";
+      ? "Devam Et ♥"
+      : "Anıyı Kaydet ♥";
 
     paintingModal.classList.add("open");
     if (painting.isSpecial) {
@@ -453,11 +481,12 @@
         const item = document.createElement("div");
         item.className = "album-item";
         const imgSrc = window.ArtworkManager.getDisplayDataURL(p.id);
+        const capText = p.poet ? `“${p.caption}” — ${p.poet}` : p.caption;
         item.innerHTML = `
           <img src="${imgSrc}" alt="${p.title}" />
           <div class="album-item-cap">
             <strong>${p.title}</strong>
-            <span>${p.caption}</span>
+            <span>${capText}</span>
           </div>
         `;
         item.addEventListener("click", () => {
@@ -515,6 +544,11 @@
 
     if (!started || modalOpen) {
       player.vx = 0;
+      // When viewing a painting on desktop, smoothly frame Esra & Alihan on the LEFT side of the screen!
+      if (modalOpen === "painting" && width > 820) {
+        const showcaseCam = Math.max(0, Math.min(layout.worldWidth - width, player.x - width * 0.16));
+        cameraX += (showcaseCam - cameraX) * Math.min(1, dt * 6.0);
+      }
       return;
     }
 
@@ -544,7 +578,7 @@
     }
 
     player.x += player.vx * dt;
-    player.x = Math.max(80, Math.min(WORLD_WIDTH - 90, player.x));
+    player.x = Math.max(80, Math.min(layout.worldWidth - 90, player.x));
 
     if (Math.abs(player.vx) > 8) {
       const prevStep = Math.floor(player.walkCycle / Math.PI);
@@ -556,19 +590,19 @@
     }
 
     // Smooth camera following couple
-    const desiredCam = Math.max(0, Math.min(WORLD_WIDTH - width, player.x - width * 0.42));
+    const desiredCam = Math.max(0, Math.min(layout.worldWidth - width, player.x - width * 0.42));
     cameraX += (desiredCam - cameraX) * Math.min(1, dt * 6.5);
 
     // Check nearby paintings & gate
     const month = getCurrentMonth();
     player.nearPainting = null;
     for (let i = 0; i < month.paintings.length; i++) {
-      if (Math.abs(player.x - PAINTING_XS[i]) < 95) {
+      if (Math.abs(player.x - layout.paintingXs[i]) < 95) {
         player.nearPainting = month.paintings[i];
         break;
       }
     }
-    player.nearGate = Math.abs(player.x - GATE_X) < 95;
+    player.nearGate = Math.abs(player.x - layout.gateX) < 95;
 
     // Update mobile action button highlight
     if (player.nearPainting) {
@@ -591,7 +625,7 @@
     R.drawParallaxHills(ctx, width, height, groundY, cameraX, month);
 
     // Background trees
-    TREE_XS.forEach((tx, idx) => {
+    layout.treeXs.forEach((tx, idx) => {
       const sx = tx - cameraX;
       if (sx > -180 && sx < width + 180) {
         const scale = 0.85 + (idx % 3) * 0.12;
@@ -600,7 +634,7 @@
     });
 
     // Lamp posts
-    LAMP_XS.forEach((lx) => {
+    layout.lampXs.forEach((lx) => {
       const sx = lx - cameraX;
       if (sx > -140 && sx < width + 140) {
         R.drawLampPost(ctx, sx, groundY, month, time);
@@ -609,29 +643,30 @@
 
     // Festive fairy lights in December, February & 29 Eylül Anniversary!
     if (month.id === 12 || month.id === 2 || month.id === 9) {
-      R.drawFairyLights(ctx, LAMP_XS, groundY, cameraX, width, time);
+      R.drawFairyLights(ctx, layout.lampXs, groundY, cameraX, width, time);
     }
 
     // Special milestone decorations (8 Nisan, 29 Eylül, 30 Ekim)
-    R.drawSpecialMonthDecorations(ctx, width, height, groundY, cameraX, month, time, PAINTING_XS);
+    R.drawSpecialMonthDecorations(ctx, width, height, groundY, cameraX, month, time, layout.paintingXs);
 
     // Ground & walkway
     R.drawGround(ctx, width, height, groundY, cameraX, month);
 
-    // 3 Paintings for this month
+    // Paintings for this month (dynamic count: 5, 8, etc.)
     paintingHitboxes = [];
     month.paintings.forEach((painting, idx) => {
-      const sx = PAINTING_XS[idx] - cameraX;
-      if (sx > -200 && sx < width + 200) {
+      const worldX = layout.paintingXs[idx];
+      const sx = worldX - cameraX;
+      if (sx > -220 && sx < width + 220) {
         const isNear = started && player.nearPainting && player.nearPainting.id === painting.id;
         const isViewed = viewedPaintings.has(painting.id);
         const box = R.drawPaintingFrame(ctx, sx, groundY, painting, idx, isNear, isViewed, time);
-        paintingHitboxes.push({ painting, box, worldX: PAINTING_XS[idx] });
+        paintingHitboxes.push({ painting, box, worldX });
       }
     });
 
     // Month Gate at the end of the lane
-    const gateScreenX = GATE_X - cameraX;
+    const gateScreenX = layout.gateX - cameraX;
     if (gateScreenX > -180 && gateScreenX < width + 180) {
       const allViewed = month.paintings.every((p) => viewedPaintings.has(p.id));
       R.drawMonthGate(ctx, gateScreenX, groundY, month, allViewed, started && player.nearGate, time);
@@ -746,18 +781,18 @@
     }
 
     // Check if user clicked on the Month Gate
-    const gateScreenX = GATE_X - cameraX;
+    const gateScreenX = layout.gateX - cameraX;
     if (cx >= gateScreenX - 75 && cx <= gateScreenX + 75 && cy >= groundY - 220 && cy <= groundY + 10) {
-      if (Math.abs(player.x - GATE_X) < 140) {
+      if (Math.abs(player.x - layout.gateX) < 140) {
         triggerInteraction();
       } else {
-        player.targetX = GATE_X;
+        player.targetX = layout.gateX;
       }
       return;
     }
 
     // Otherwise walk toward clicked world X
-    player.targetX = Math.max(80, Math.min(WORLD_WIDTH - 90, cx + cameraX));
+    player.targetX = Math.max(80, Math.min(layout.worldWidth - 90, cx + cameraX));
   });
 
   // Mobile touch buttons
@@ -794,6 +829,11 @@
   });
 
   btnClosePainting.addEventListener("click", closePaintingModal);
+  paintingModal.addEventListener("click", (e) => {
+    if (e.target === paintingModal) {
+      closePaintingModal();
+    }
+  });
   btnNextMonth.addEventListener("click", proceedFromQuote);
 
   btnMonthsDrawer.addEventListener("click", openMonthsDrawer);
@@ -838,9 +878,13 @@
   });
 
   // === Initialize ===
+  const totalMemories = window.MONTHS_DATA.reduce((sum, m) => sum + m.paintings.length, 0);
   document.getElementById("titleHeading").textContent = window.GAME_CONFIG.title;
   document.getElementById("titleSubtitle").textContent = "Esra & Alihan";
   document.getElementById("titleYearBadge").textContent = `✦ ${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL ✦`;
+  const titleTotalEl = document.getElementById("titleTotalMemories");
+  if (titleTotalEl) titleTotalEl.textContent = `🖼️ ${totalMemories} Anı`;
+  window.GAME_CONFIG.finale.subheading = `12 Ay, ${totalMemories} Anı, Sonsuz Sevgi...`;
 
   window.SoundEngine.onTrackChange((info) => {
     if (!info || !info.title) {
