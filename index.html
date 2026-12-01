@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Esra &amp; Alihan — Bir Yılın Hikayesi (Yılbaşı Özel)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Giriş Ekranı -->
+    <div id="titleScreen" class="title-screen">
+      <div class="title-card">
+        <div id="titleYearBadge" class="year-badge">2026 → 2027</div>
+        <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
+        <p id="titleSubtitle" class="title-subtitle">Esra &amp; Alihan • Yılbaşı Özel</p>
+        <p class="title-desc">
+          El ele tutuşup 12 ay boyunca yürüyeceğimiz, her ayda bizi anlatan 5 tabloyla anılarımızı tazeleyeceğimiz yılbaşı yolculuğumuza hoş geldin sevgilim.
+        </p>
+        <button id="btnStartGame" class="btn-primary">Yolculuğa Başla ♥</button>
+        <p class="title-hint">Bilgisayarda ← → / A-D ve E tuşları • Telefonda dokunmatik butonlar</p>
+      </div>
+    </div>
+
+    <!-- Üst Bilgi Çubuğu (HUD) -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-pill">
+        <div class="hud-month-block">
+          <div class="hud-month-top">
+            <span id="hudMonthName">Ocak</span>
+            <span id="hudMonthIndex">1 / 12</span>
+          </div>
+          <span id="hudSeasonLabel">Kışın İlk Işığı</span>
+        </div>
+        <div id="hudPips" class="hud-pips" aria-label="Ay tabloları"></div>
+      </div>
+
+      <div class="hud-actions">
+        <div id="nowPlayingBadge" class="now-playing hidden" title="Çalan şarkı">
+          <span class="np-icon">♪</span>
+          <span id="nowPlayingText">Ocak Şarkımız</span>
+        </div>
+        <button id="btnMonthsDrawer" class="hud-btn" title="Aylar arası geçiş">📅 Aylar</button>
+        <button id="btnAlbum" class="hud-btn" title="Tüm tablolar ve sözler">🖼️ Albüm</button>
+        <button id="btnMute" class="hud-btn" title="Müzik aç/kapat">🔊 Ses</button>
+      </div>
+    </header>
+
+    <!-- Kısa Bilgilendirme Bildirimi -->
+    <div id="reminderToast" class="toast" role="status"></div>
+
+    <!-- Tablo İnceleme Modalı -->
+    <div id="paintingModal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="painting-card">
+        <div class="painting-frame-outer">
+          <div class="painting-frame-mat">
+            <img id="paintingModalImg" src="" alt="Anı Tablosu" />
+          </div>
+        </div>
+        <div class="painting-meta">
+          <span id="paintingModalDate" class="painting-date">Ocak</span>
+          <h3 id="paintingModalTitle">Ocak • Tablo I</h3>
+          <p id="paintingModalCaption"></p>
+          <button id="btnClosePainting" class="btn-primary">Anıyı Kalbine Kaydet ♥</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ay Sonu Güzel Söz Modalı -->
+    <div id="quoteModal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="quote-card">
+        <span id="quoteMonthBadge" class="quote-badge">Ocak • 1 / 12</span>
+        <h2 id="quoteTitle">Ocak Biterken...</h2>
+        <div class="quote-flourish">✦ ♥ ✦</div>
+        <p id="quoteText" class="quote-text"></p>
+        <button id="btnNextMonth" class="btn-primary">Sonraki Aya Geç →</button>
+      </div>
+    </div>
+
+    <!-- Yılbaşı Finali Modalı -->
+    <div id="finaleModal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="finale-card">
+        <div class="year-badge">✨ MUTLU YILLAR ✨</div>
+        <h2 id="finaleHeading">Mutlu Yıllar Sevgilim!</h2>
+        <p id="finaleSubheading" class="finale-sub">12 Ay, 60 Anı, Sonsuz Sevgi...</p>
+        <p id="finaleLetter" class="finale-letter"></p>
+        <p id="finaleSignature" class="finale-sig"></p>
+        <div class="finale-actions">
+          <button id="btnOpenAlbumFromFinale" class="btn-primary">Anılar Albümünü Aç 🖼️</button>
+          <button id="btnRestartFromFinale" class="btn-secondary">Baştan Oyna ↺</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aylar Seçim Ekranı -->
+    <div id="monthsModal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="drawer-card">
+        <div class="drawer-header">
+          <h3>12 Ayın Yolculuğu</h3>
+          <button id="btnCloseMonths" class="btn-secondary">Kapat</button>
+        </div>
+        <div id="monthsGrid" class="months-grid"></div>
+      </div>
+    </div>
+
+    <!-- Tüm Anılar Albümü -->
+    <div id="albumModal" class="modal-overlay" role="dialog" aria-modal="true">
+      <div class="album-card">
+        <div class="drawer-header">
+          <h3>Anılar Albümümüz</h3>
+          <button id="btnCloseAlbum" class="btn-secondary">Kapat</button>
+        </div>
+        <div id="albumGrid"></div>
+      </div>
+    </div>
+
+    <!-- Dokunmatik / Ekran Kontrolleri -->
+    <div id="touchControls" class="touch-controls hidden">
+      <div class="touch-move-group">
+        <button id="btnTouchLeft" class="touch-btn" aria-label="Sola yürü">◀</button>
+        <button id="btnTouchRight" class="touch-btn" aria-label="Sağa yürü">▶</button>
+      </div>
+      <button id="btnTouchAction" class="touch-btn touch-action-btn">İncele</button>
+    </div>
+
+    <script src="data/months.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/artworks.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

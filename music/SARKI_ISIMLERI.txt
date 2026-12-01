@@ -1,0 +1,24 @@
+Bu klasöre her ay için 1 adet şarkı dosyasını (.mp3) aşağıdaki isimlerle koyabilirsin.
+Oyun yeni bir aya geçtiğinde önceki şarkıyı yumuşakça kısıp (fade-out) yeni ayın şarkısını otomatik başlatır!
+(Henüz şarkı koyulmayan aylarda her aya özel farklı bir müzik kutusu melodisi otomatik çalar.)
+
+  01-ocak.mp3
+  02-subat.mp3
+  03-mart.mp3
+  04-nisan.mp3
+  05-mayis.mp3
+  06-haziran.mp3
+  07-temmuz.mp3
+  08-agustos.mp3
+  09-eylul.mp3
+  10-ekim.mp3
+  11-kasim.mp3
+  12-aralik.mp3
+
+Opsiyonel Yılbaşı Finali şarkısı (koymazsan Aralık şarkısı çalmaya devam eder):
+  finale.mp3
+
+İPUÇLARI:
+1) Şarkıların adını ve sanatçısını üst çubukta (♪) görmek için data/months.js içindeki `music.title` ve `music.artist` alanlarını doldurabilirsin.
+2) Bir şarkının direkt nakarattan veya sevdiğin yerden başlamasını istersen data/months.js içindeki `music.startAt` değerine saniye yazabilirsin (örneğin `startAt: 42`).
+3) .mp3 yerine .m4a, .ogg veya .wav kullanırsan data/months.js içindeki `music.src` yolunun uzantısını güncellemen yeterli.

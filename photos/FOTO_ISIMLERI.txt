@@ -1,0 +1,89 @@
+Bu klasöre her ay için 5 adet fotoğrafını (toplam 60 fotoğraf) aşağıdaki dosya isimleriyle koyabilirsin.
+Oyun, burada fotoğrafı gördüğü anda otomatik olarak o tablonun içinde gerçek fotoğrafınızı gösterecektir!
+(Henüz fotoğraf eklenmeyen tablolar için oyunun kendi çizdiği mevsime özel illüstrasyonlar görünür.)
+
+Ocak:
+  01-ocak-1.jpg
+  01-ocak-2.jpg
+  01-ocak-3.jpg
+  01-ocak-4.jpg
+  01-ocak-5.jpg
+
+Şubat:
+  02-subat-1.jpg
+  02-subat-2.jpg
+  02-subat-3.jpg
+  02-subat-4.jpg
+  02-subat-5.jpg
+
+Mart:
+  03-mart-1.jpg
+  03-mart-2.jpg
+  03-mart-3.jpg
+  03-mart-4.jpg
+  03-mart-5.jpg
+
+Nisan:
+  04-nisan-1.jpg
+  04-nisan-2.jpg   <-- 🎂 8 Nisan (Esra'nın Doğum Günü özel tablosu!)
+  04-nisan-3.jpg
+  04-nisan-4.jpg
+  04-nisan-5.jpg
+
+Mayıs:
+  05-mayis-1.jpg
+  05-mayis-2.jpg
+  05-mayis-3.jpg
+  05-mayis-4.jpg
+  05-mayis-5.jpg
+
+Haziran:
+  06-haziran-1.jpg
+  06-haziran-2.jpg
+  06-haziran-3.jpg
+  06-haziran-4.jpg
+  06-haziran-5.jpg
+
+Temmuz:
+  07-temmuz-1.jpg
+  07-temmuz-2.jpg
+  07-temmuz-3.jpg
+  07-temmuz-4.jpg
+  07-temmuz-5.jpg
+
+Ağustos:
+  08-agustos-1.jpg
+  08-agustos-2.jpg
+  08-agustos-3.jpg
+  08-agustos-4.jpg
+  08-agustos-5.jpg
+
+Eylül:
+  09-eylul-1.jpg
+  09-eylul-2.jpg
+  09-eylul-3.jpg
+  09-eylul-4.jpg
+  09-eylul-5.jpg   <-- ♥ 29 Eylül (1. Yıl Dönümümüz özel tablosu!)
+
+Ekim:
+  10-ekim-1.jpg
+  10-ekim-2.jpg
+  10-ekim-3.jpg
+  10-ekim-4.jpg
+  10-ekim-5.jpg    <-- 🎉 30 Ekim (Alihan'ın Doğum Günü özel tablosu!)
+
+Kasım:
+  11-kasim-1.jpg
+  11-kasim-2.jpg
+  11-kasim-3.jpg
+  11-kasim-4.jpg
+  11-kasim-5.jpg
+
+Aralık:
+  12-aralik-1.jpg
+  12-aralik-2.jpg
+  12-aralik-3.jpg
+  12-aralik-4.jpg
+  12-aralik-5.jpg
+
+Not: Fotoğrafların .png veya .webp ise, data/months.js dosyasındaki ilgili `image` satırındaki uzantıyı değiştirmen yeterli.
