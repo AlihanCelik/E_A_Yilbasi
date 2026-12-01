@@ -100,12 +100,6 @@
   let paintingHitboxes = [];
   let toastTimeout = null;
 
-  // In-world character dialogue state (short conversations before paintings)
-  let dialogueQueue = [];
-  let activeBubble = null;
-  let bubbleGapTimer = 0;
-  let triggeredDialogues = new Set();
-
   // Static scenery positions across 5-painting lane
   const TREE_XS = [90, 340, 880, 1060, 1520, 1680, 2120, 2290, 2760, 2920, 3320, 3600];
   const LAMP_XS = [220, 760, 1380, 1980, 2600, 3220, 3560];
@@ -287,10 +281,6 @@
     cameraX = 0;
     isFinaleScene = false;
     fireworks = [];
-    dialogueQueue = [];
-    activeBubble = null;
-    bubbleGapTimer = 0;
-    triggeredDialogues = new Set();
     initParticles();
     updateHUD();
     if (started) {
@@ -507,71 +497,10 @@
     }
   }
 
-  function updateDialogues(dt) {
-    if (!started || modalOpen) return;
-
-    // Trigger short Esra & Alihan dialogues just before paintings
-    const monthDialogues =
-      (window.MONTH_DIALOGUES && window.MONTH_DIALOGUES[getCurrentMonth().id]) || [];
-    if (!activeBubble && dialogueQueue.length === 0 && bubbleGapTimer <= 0) {
-      for (const d of monthDialogues) {
-        if (triggeredDialogues.has(d.triggerPaintingIndex)) continue;
-        const pX = PAINTING_XS[d.triggerPaintingIndex];
-        if (typeof pX !== "number") continue;
-        const triggerX = Math.max(210, pX - 275);
-        if (player.x >= triggerX && player.x <= pX + 40) {
-          triggeredDialogues.add(d.triggerPaintingIndex);
-          d.lines.forEach((line) => {
-            const readTime = Math.max(2.6, Math.min(4.0, 1.55 + line.text.length * 0.045));
-            dialogueQueue.push({ speaker: line.speaker, text: line.text, duration: readTime });
-          });
-          break;
-        }
-      }
-    }
-
-    if (activeBubble) {
-      activeBubble.elapsed += dt;
-      const tIn = 0.24;
-      const tOut = 0.32;
-      if (activeBubble.elapsed < tIn) {
-        const p = activeBubble.elapsed / tIn;
-        activeBubble.alpha = p;
-        activeBubble.scale = 0.84 + 0.16 * (1 - Math.pow(1 - p, 3));
-      } else if (activeBubble.elapsed > activeBubble.duration - tOut) {
-        const remain = Math.max(0, (activeBubble.duration - activeBubble.elapsed) / tOut);
-        activeBubble.alpha = remain;
-        activeBubble.scale = 0.94 + 0.06 * remain;
-      } else {
-        activeBubble.alpha = 1;
-        activeBubble.scale = 1;
-      }
-
-      if (activeBubble.elapsed >= activeBubble.duration) {
-        activeBubble = null;
-        bubbleGapTimer = 0.28;
-      }
-    } else if (bubbleGapTimer > 0) {
-      bubbleGapTimer -= dt;
-    } else if (dialogueQueue.length > 0) {
-      const next = dialogueQueue.shift();
-      activeBubble = {
-        speaker: next.speaker,
-        text: next.text,
-        duration: next.duration,
-        elapsed: 0,
-        alpha: 0,
-        scale: 0.84,
-      };
-      window.SoundEngine.playDialogueBlip(next.speaker);
-    }
-  }
-
   function update(dt) {
     time += dt;
     updateParticles(dt);
     updateFireworks(dt);
-    updateDialogues(dt);
 
     // Smooth fade transition between months
     if (transitionTargetMonth !== null) {
@@ -718,11 +647,6 @@
       time,
       window.GAME_CONFIG.couple
     );
-
-    // Floating Esra & Alihan speech bubble above speaker's head
-    if (started && !modalOpen && activeBubble) {
-      R.drawSpeechBubble(ctx, player.x - cameraX, groundY, player.facing, activeBubble, width);
-    }
 
     // Weather particles & fireworks
     R.drawWeatherParticles(ctx, particles, month, time);

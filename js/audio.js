@@ -319,17 +319,6 @@ window.SoundEngine = (function () {
     playTone(880 + Math.random() * 440, 0.45, 0.022, "sine", 0.05);
   }
 
-  function playDialogueBlip(speaker) {
-    if (muted) return;
-    if (speaker === "esra") {
-      playTone(698.46, 0.22, 0.024, "sine", 0);
-      playTone(880.0, 0.28, 0.02, "sine", 0.055);
-    } else {
-      playTone(440.0, 0.22, 0.024, "triangle", 0);
-      playTone(554.37, 0.28, 0.02, "sine", 0.055);
-    }
-  }
-
   // Reusable short white-noise buffer for organic soft footsteps
   let noiseBuffer = null;
   function getNoiseBuffer() {
@@ -636,7 +625,6 @@ window.SoundEngine = (function () {
     playSaveMemory,
     playMonthComplete,
     playFireworkPop,
-    playDialogueBlip,
     playFootstep,
     toggleMute,
     isMuted,

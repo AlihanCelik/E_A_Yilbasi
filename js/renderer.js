@@ -1596,116 +1596,6 @@ window.WorldRenderer = (function () {
     ctx.restore();
   }
 
-  /**
-   * Karakterlerin başının üzerinde çıkan animasyonlu konuşma baloncuğu
-   */
-  function drawSpeechBubble(ctx, coupleScreenX, groundY, facing, bubble, canvasWidth) {
-    if (!bubble || bubble.alpha <= 0.01) return;
-
-    const isEsra = bubble.speaker === "esra";
-    // Locate speaker's head X & Y cleanly regardless of facing direction
-    const headOffsetX = (isEsra ? -34 : 32) * facing;
-    const headAnchorX = coupleScreenX + headOffsetX;
-    const headTopY = groundY - (isEsra ? 196 : 210);
-
-    ctx.save();
-    ctx.globalAlpha = bubble.alpha;
-
-    // Text measurement & clean word-wrap (max ~230px wide)
-    ctx.font = "600 13px 'Quicksand', sans-serif";
-    const maxTextW = Math.min(240, canvasWidth - 64);
-    const words = bubble.text.split(" ");
-    const lines = [];
-    let current = "";
-    for (const word of words) {
-      const test = current ? current + " " + word : word;
-      if (ctx.measureText(test).width > maxTextW && current) {
-        lines.push(current);
-        current = word;
-      } else {
-        current = test;
-      }
-    }
-    if (current) lines.push(current);
-
-    let widest = 0;
-    lines.forEach((l) => {
-      const m = ctx.measureText(l).width;
-      if (m > widest) widest = m;
-    });
-
-    const padX = 14;
-    const padY = 10;
-    const lineH = 18;
-    const headerH = 15;
-    const boxW = Math.max(108, widest + padX * 2);
-    const boxH = padY * 2 + headerH + lines.length * lineH - 3;
-
-    // Clamp box horizontally inside viewport while keeping tail aimed at speaker's head
-    const halfW = boxW / 2;
-    const boxCenterX = Math.max(16 + halfW, Math.min(canvasWidth - 16 - halfW, headAnchorX));
-    const popOffset = (1 - bubble.scale) * 10;
-    const boxBottomY = headTopY - 12 + popOffset;
-    const boxTopY = boxBottomY - boxH;
-    const boxLeftX = boxCenterX - halfW;
-
-    ctx.translate(boxCenterX, boxBottomY);
-    ctx.scale(bubble.scale, bubble.scale);
-    ctx.translate(-boxCenterX, -boxBottomY);
-
-    // Bubble shadow & warm translucent dark-cream card
-    ctx.shadowColor = "rgba(8, 10, 24, 0.42)";
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 4;
-
-    ctx.fillStyle = "rgba(255, 250, 242, 0.96)";
-    ctx.beginPath();
-    ctx.roundRect(boxLeftX, boxTopY, boxW, boxH, 14);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-
-    // Border tinted by speaker (rose for Esra, warm gold-navy for Alihan)
-    const accentCol = isEsra ? "#e85d82" : "#3a5a8c";
-    ctx.strokeStyle = accentCol;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Pointer tail toward speaker's head
-    const tailX = Math.max(boxLeftX + 18, Math.min(boxLeftX + boxW - 18, headAnchorX));
-    ctx.fillStyle = "rgba(255, 250, 242, 0.96)";
-    ctx.beginPath();
-    ctx.moveTo(tailX - 7, boxBottomY - 1);
-    ctx.lineTo(tailX, boxBottomY + 9);
-    ctx.lineTo(tailX + 7, boxBottomY - 1);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = accentCol;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(tailX - 7, boxBottomY);
-    ctx.lineTo(tailX, boxBottomY + 9);
-    ctx.lineTo(tailX + 7, boxBottomY);
-    ctx.stroke();
-
-    // Speaker label
-    ctx.font = "700 11px 'Quicksand', sans-serif";
-    ctx.fillStyle = accentCol;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillText(isEsra ? "Esra ♥" : "Alihan", boxLeftX + padX, boxTopY + padY - 1);
-
-    // Dialogue text lines
-    ctx.font = "600 13px 'Quicksand', sans-serif";
-    ctx.fillStyle = "#221c2e";
-    lines.forEach((line, idx) => {
-      ctx.fillText(line, boxLeftX + padX, boxTopY + padY + headerH + idx * lineH);
-    });
-
-    ctx.restore();
-  }
-
   function drawFireworks(ctx, fireworks) {
     ctx.save();
     fireworks.forEach((f) => {
@@ -1728,7 +1618,6 @@ window.WorldRenderer = (function () {
     drawPaintingFrame,
     drawMonthGate,
     drawCouple,
-    drawSpeechBubble,
     drawSpecialMonthDecorations,
     drawWeatherParticles,
     drawFireworks,
