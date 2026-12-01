@@ -7,6 +7,21 @@
  */
 
 window.WorldRenderer = (function () {
+  // Preloaded illustrated portrait head sprites for Esra & Alihan
+  const portraitCache = {};
+  function getPortraitSprite(src) {
+    if (!src) return null;
+    if (!portraitCache[src]) {
+      const entry = { img: new Image(), loaded: false };
+      entry.img.onload = () => {
+        if (entry.img.naturalWidth > 0) entry.loaded = true;
+      };
+      entry.img.src = src;
+      portraitCache[src] = entry;
+    }
+    return portraitCache[src].loaded ? portraitCache[src].img : null;
+  }
+
   function drawSky(ctx, w, h, month, time) {
     const p = month.palette;
     const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.8);
@@ -467,10 +482,15 @@ window.WorldRenderer = (function () {
       const scale = Math.max(targetW / sw, targetH / sh);
       const dw = sw * scale;
       const dh = sh * scale;
+      // Bias vertical crop slightly upward for portrait photos so faces stay cleanly centered
+      const topLimit = frameCenterY - targetH / 2;
+      const bottomLimit = frameCenterY + targetH / 2 - dh;
+      const idealY = sh > sw ? frameCenterY - dh * 0.40 : frameCenterY - dh / 2;
+      const drawY = Math.min(topLimit, Math.max(bottomLimit, idealY));
       ctx.drawImage(
         src,
         -dw / 2,
-        frameCenterY - dh / 2,
+        drawY,
         dw,
         dh
       );
@@ -654,23 +674,306 @@ window.WorldRenderer = (function () {
   }
 
   /**
-   * El Ele Tutuşmuş Esra & Alihan (Detaylı 2D İllüstrasyon & Animasyon)
-   * - Esra: Ortadan ayrık uzun dalgalı kumral saç, yeşil gözler, ince halka küpe, şık kaban
-   * - Alihan: Yana taranmış siyah saç, ince yuvarlak metal gözlük, kahverengi gözler, kısa sakal & bıyık, şık palto
+   * El Ele Tutuşmuş Esra & Alihan
+   * - Üst gövde, yüzler, saçlar, kabanlar ve kenetli eller: Tek parça yarı gerçekçi 2D illüstrasyon (couple-upper.png)
+   * - Bacaklar ve botlar: Kaban eteklerinin altından çıkan, diz bükülmeli gerçek 2 eklemli (thigh + shin) yürüyüş animasyonu!
    */
   function drawCouple(ctx, screenX, groundY, player, month, time, coupleCfg) {
+    const upperImg = getPortraitSprite(coupleCfg.upperSprite);
+    const isMoving = Math.abs(player.vx) > 6;
+    const moveBlend = Math.min(1, Math.abs(player.vx) / 145);
+    const walkPhase = player.walkCycle;
+    const dir = player.facing; // 1 = right, -1 = left
+
+    if (upperImg) {
+      ctx.save();
+      ctx.translate(screenX, groundY);
+
+      // Proportional sizing: total couple height ~188px (upper coat sprite ~130px + legs/boots ~58px)
+      const upperW = 142;
+      const upperH = upperW * (upperImg.naturalHeight / upperImg.naturalWidth); // ~135px
+
+      // Rhythmic walking step bounce & gentle torso sway
+      const stepBounce = isMoving ? -Math.abs(Math.sin(walkPhase)) * 5.2 * moveBlend : Math.sin(time * 2.1) * -0.8;
+      const torsoTilt = isMoving
+        ? Math.sin(walkPhase) * 0.024 * moveBlend + dir * 0.018 * moveBlend
+        : Math.sin(time * 1.4) * 0.006;
+
+      // Ground contact shadow under both characters
+      ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(-28 * dir, 4, 24, 6.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(26 * dir, 4, 26, 6.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle animated footstep puffs when walking (snow/leaves/petals)
+      if (moveBlend > 0.15) {
+        const puffCol =
+          month.season === "winter" || month.season === "newyear"
+            ? "rgba(240, 248, 255, 0.58)"
+            : month.season === "autumn"
+            ? "rgba(235, 165, 95, 0.45)"
+            : "rgba(255, 250, 235, 0.38)";
+        for (let p = 0; p < 3; p++) {
+          const cycle = (walkPhase * 0.42 + p * 0.33) % 1;
+          const px = -dir * (18 + cycle * 34) + (p - 1) * 16;
+          const py = 1 - cycle * 10;
+          const pr = (1 - cycle) * 4.2 + 1.4;
+          ctx.fillStyle = puffCol;
+          ctx.globalAlpha = (1 - cycle) * 0.68 * moveBlend;
+          ctx.beginPath();
+          ctx.arc(px, py, pr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Mirror cleanly when walking left (local +X is always forward walking direction!)
+      ctx.save();
+      ctx.scale(dir, 1);
+
+      // Helper: Draw a painted, ink-outlined 2-bone articulated leg + leather Chelsea boot
+      const drawArticulatedLeg = (opts) => {
+        const {
+          hipX,
+          hipY,
+          thighLen,
+          shinLen,
+          thighW,
+          kneeW,
+          ankleW,
+          phase,
+          idleAngle,
+          isBack,
+          topColor,
+          botColor,
+          bootLen,
+        } = opts;
+
+        // Forward/backward hip swing + real knee bend on the lift/recovery phase
+        const hipAngle = idleAngle * (1 - moveBlend) + Math.sin(phase) * 0.44 * moveBlend;
+        const kneeBend =
+          0.04 * (1 - moveBlend) + (Math.max(0, -Math.cos(phase + 0.3)) * 0.62 + 0.06) * moveBlend;
+        const shinAngle = hipAngle - kneeBend;
+        const footPitch = Math.max(0, -Math.sin(phase - 0.25)) * 0.24 * moveBlend;
+
+        const kneeX = hipX + Math.sin(hipAngle) * thighLen;
+        const kneeY = hipY + Math.cos(hipAngle) * thighLen;
+        const ankleX = kneeX + Math.sin(shinAngle) * shinLen;
+        const ankleY = kneeY + Math.cos(shinAngle) * shinLen;
+
+        // Compute smooth continuous 1-piece leg silhouette (hip -> knee -> ankle) with zero knee hole or seam
+        const u1x = (kneeX - hipX) / thighLen;
+        const u1y = (kneeY - hipY) / thighLen;
+        const u2x = (ankleX - kneeX) / shinLen;
+        const u2y = (ankleY - kneeY) / shinLen;
+
+        // Right-hand perpendicular normals (when leg points down (0,1), normal points right (+1,0))
+        const n1x = u1y;
+        const n1y = -u1x;
+        const n2x = u2y;
+        const n2y = -u2x;
+
+        // Smooth miter normal at the knee joint
+        let nkx = n1x + n2x;
+        let nky = n1y + n2y;
+        const nkLen = Math.hypot(nkx, nky) || 1;
+        nkx /= nkLen;
+        nky /= nkLen;
+
+        const legGrad = ctx.createLinearGradient(hipX - 8, hipY, ankleX + 8, ankleY);
+        legGrad.addColorStop(0, topColor);
+        legGrad.addColorStop(1, botColor);
+
+        ctx.fillStyle = legGrad;
+        ctx.strokeStyle = "#111218";
+        ctx.lineWidth = 1.45;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        // Back/left contour: hip -> knee -> ankle
+        ctx.moveTo(hipX - n1x * thighW, hipY - n1y * thighW);
+        ctx.lineTo(kneeX - nkx * kneeW, kneeY - nky * kneeW);
+        ctx.lineTo(ankleX - n2x * ankleW, ankleY - n2y * ankleW);
+        // Bottom across ankle into boot
+        ctx.lineTo(ankleX + n2x * ankleW, ankleY + n2y * ankleW);
+        // Front/right contour: ankle -> knee -> hip
+        ctx.lineTo(kneeX + nkx * kneeW, kneeY + nky * kneeW);
+        ctx.lineTo(hipX + n1x * thighW, hipY + n1y * thighW);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Leather Chelsea ankle boot matching the illustration style
+        ctx.save();
+        ctx.translate(ankleX, ankleY);
+        ctx.rotate(footPitch);
+
+        const bootGrad = ctx.createLinearGradient(-4, -9, bootLen, 8);
+        bootGrad.addColorStop(0, isBack ? "#1b1d26" : "#2b2f3d");
+        bootGrad.addColorStop(0.6, isBack ? "#12141b" : "#1c1f29");
+        bootGrad.addColorStop(1, "#0e1017");
+
+        ctx.fillStyle = bootGrad;
+        ctx.beginPath();
+        // Ankle cuff -> vamp -> sleek rounded toe -> flat sole -> slight heel
+        ctx.moveTo(-ankleW - 1.2, -9.5);
+        ctx.lineTo(ankleW + 0.8, -9.5);
+        ctx.lineTo(ankleW + 2.2, -1.5);
+        ctx.quadraticCurveTo(bootLen * 0.82, -1.2, bootLen, 3.2);
+        ctx.quadraticCurveTo(bootLen + 1, 6.8, bootLen - 3.2, 7.2);
+        ctx.lineTo(-ankleW - 2.6, 7.2);
+        ctx.lineTo(-ankleW - 2.6, 4.5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#0b0c12";
+        ctx.lineWidth = 1.45;
+        ctx.stroke();
+
+        // Subtle leather toe shine highlight
+        if (!isBack) {
+          ctx.strokeStyle = "rgba(185, 198, 225, 0.32)";
+          ctx.lineWidth = 1.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(ankleW + 2.5, 0.8);
+          ctx.quadraticCurveTo(bootLen * 0.65, 1.0, bootLen - 3.5, 3.4);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      // Exact hip anchors under Esra's burgundy coat hem & Alihan's dark overcoat hem
+      const coatBottomY = -56 + stepBounce;
+      const esraHipX = (0.236 - 0.5) * upperW; // ~ -37.5
+      const esraHipY = coatBottomY - 8;
+      const alihanHipX = (0.722 - 0.5) * upperW; // ~ +31.5
+      const alihanHipY = coatBottomY - 14;
+
+      // === 1. ESRA'S ARTICULATED LEGS (Dark translucent tights + sleek ankle boots) ===
+      // Back leg
+      drawArticulatedLeg({
+        hipX: esraHipX - 3,
+        hipY: esraHipY,
+        thighLen: 30,
+        shinLen: 29,
+        thighW: 6.4,
+        kneeW: 4.8,
+        ankleW: 3.3,
+        phase: walkPhase + Math.PI,
+        idleAngle: -0.07,
+        isBack: true,
+        topColor: "#241c1a",
+        botColor: "#1b1413",
+        bootLen: 15.5,
+      });
+      // Front leg
+      drawArticulatedLeg({
+        hipX: esraHipX + 3,
+        hipY: esraHipY,
+        thighLen: 30,
+        shinLen: 29,
+        thighW: 6.6,
+        kneeW: 5.0,
+        ankleW: 3.5,
+        phase: walkPhase,
+        idleAngle: 0.08,
+        isBack: false,
+        topColor: "#3d2f2a",
+        botColor: "#2b201d",
+        bootLen: 16.2,
+      });
+
+      // === 2. ALIHAN'S ARTICULATED LEGS (Tailored charcoal trousers + sleek leather boots) ===
+      // Back leg
+      drawArticulatedLeg({
+        hipX: alihanHipX - 4,
+        hipY: alihanHipY,
+        thighLen: 33,
+        shinLen: 32,
+        thighW: 7.8,
+        kneeW: 6.2,
+        ankleW: 4.9,
+        phase: walkPhase + 0.45 + Math.PI,
+        idleAngle: -0.08,
+        isBack: true,
+        topColor: "#161922",
+        botColor: "#12151d",
+        bootLen: 18.5,
+      });
+      // Front leg
+      drawArticulatedLeg({
+        hipX: alihanHipX + 4,
+        hipY: alihanHipY,
+        thighLen: 33,
+        shinLen: 32,
+        thighW: 8.2,
+        kneeW: 6.5,
+        ankleW: 5.1,
+        phase: walkPhase + 0.45,
+        idleAngle: 0.08,
+        isBack: false,
+        topColor: "#272d3b",
+        botColor: "#1c202b",
+        bootLen: 19.2,
+      });
+
+      // === 3. UNIFIED ILLUSTRATED UPPER BODY (Coats, Scarf, Clasped Hands & Exact Faces!) ===
+      ctx.save();
+      ctx.translate(0, coatBottomY);
+      ctx.rotate(torsoTilt * dir);
+
+      ctx.shadowColor = "rgba(10, 12, 24, 0.3)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.drawImage(upperImg, -upperW / 2, -upperH + 2, upperW, upperH);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Subtle rose-gold warm glow right over their clasped hands
+      const handGlowX = -upperW * 0.005;
+      const handGlowY = -upperH * 0.24;
+      const hGlow = ctx.createRadialGradient(handGlowX, handGlowY, 2, handGlowX, handGlowY, 22);
+      hGlow.addColorStop(0, "rgba(255, 185, 205, 0.38)");
+      hGlow.addColorStop(1, "rgba(255, 185, 205, 0)");
+      ctx.fillStyle = hGlow;
+      ctx.beginPath();
+      ctx.arc(handGlowX, handGlowY, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore(); // undo dir mirror
+
+      // Two gentle floating hearts rising between them
+      for (let h = 0; h < 2; h++) {
+        const heartCycle = (time * 0.45 + h * 0.5) % 1;
+        const hy = coatBottomY - upperH * 0.72 - heartCycle * 40;
+        const hx = Math.sin(time * 2.6 + h * 3) * 6;
+        const ha = Math.sin(heartCycle * Math.PI) * 0.85;
+        ctx.save();
+        ctx.translate(hx, hy);
+        ctx.globalAlpha = ha;
+        ctx.fillStyle = h === 0 ? "#ff7aa2" : "#ffd166";
+        const hs = h === 0 ? 5.6 : 4.0;
+        ctx.beginPath();
+        ctx.moveTo(0, hs * 0.35);
+        ctx.bezierCurveTo(-hs, -hs * 0.4, -hs * 1.1, hs * 0.65, 0, hs * 1.25);
+        ctx.bezierCurveTo(hs * 1.1, hs * 0.65, hs, -hs * 0.4, 0, hs * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+      return;
+    }
+
+    // Fallback while upperSprite is loading
     ctx.save();
     ctx.translate(screenX, groundY);
-
-    // Slightly larger scale so faces, eyes, glasses, and hair details really shine!
     const S = 1.24;
     ctx.scale(S, S);
-
-    const isMoving = Math.abs(player.vx) > 6;
-    const walkPhase = player.walkCycle;
     const bob1 = isMoving ? Math.abs(Math.sin(walkPhase)) * -3.6 : Math.sin(time * 2.1) * -1.1;
     const bob2 = isMoving ? Math.abs(Math.sin(walkPhase + 0.45)) * -3.6 : Math.sin(time * 2.1 + 0.5) * -1.1;
-    const dir = player.facing; // 1 = right, -1 = left
     const winterScarf = month.season === "winter" || month.season === "newyear" || month.id === 11;
     const lean = isMoving ? dir * 0.035 : 0;
 
@@ -758,6 +1061,7 @@ window.WorldRenderer = (function () {
     // === DRAW ESRA (LEFT) ===
     const drawEsra = () => {
       const cfg = coupleCfg.partner1;
+      const esraSprite = getPortraitSprite(cfg.headSprite);
       ctx.save();
       ctx.translate(p1X, bob1);
       ctx.rotate(lean);
@@ -767,190 +1071,135 @@ window.WorldRenderer = (function () {
       const hairSway = (isMoving ? -dir * 4.5 : 0) + Math.sin(time * 2.4) * 2.0;
       const headY = -69;
 
-      // 1. Flowing back kumral hair (wavy past shoulders)
-      const backHairGrad = ctx.createLinearGradient(0, headY - 12, 0, headY + 42);
-      backHairGrad.addColorStop(0, cfg.hairColor);
-      backHairGrad.addColorStop(0.55, "#5c4031");
-      backHairGrad.addColorStop(1, "#3d291f");
-      ctx.fillStyle = backHairGrad;
-      ctx.beginPath();
-      ctx.moveTo(-15, headY - 6);
-      ctx.bezierCurveTo(-22 + hairSway * 0.4, headY + 12, -23 + hairSway, headY + 28, -16 + hairSway, headY + 42);
-      ctx.quadraticCurveTo(-6 + hairSway * 0.8, headY + 45, 0 + hairSway * 0.7, headY + 40);
-      ctx.quadraticCurveTo(8 + hairSway * 0.8, headY + 45, 16 + hairSway * 0.8, headY + 41);
-      ctx.bezierCurveTo(22 + hairSway * 0.6, headY + 26, 21 + hairSway * 0.3, headY + 10, 15, headY - 6);
-      ctx.closePath();
-      ctx.fill();
-
-      // Soft wavy kumral hair highlight streaks on back hair
-      ctx.strokeStyle = cfg.hairHighlight;
-      ctx.lineWidth = 2.1;
-      ctx.globalAlpha = 0.45;
-      ctx.beginPath();
-      ctx.moveTo(-13, headY + 8);
-      ctx.quadraticCurveTo(-17 + hairSway * 0.6, headY + 22, -12 + hairSway * 0.9, headY + 36);
-      ctx.moveTo(13, headY + 8);
-      ctx.quadraticCurveTo(16 + hairSway * 0.5, headY + 22, 11 + hairSway * 0.8, headY + 35);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+      // 1. Back hair (only drawn as fallback when illustrated portrait isn't loaded yet)
+      if (!esraSprite) {
+        const backHairGrad = ctx.createLinearGradient(0, headY - 12, 0, headY + 42);
+        backHairGrad.addColorStop(0, cfg.hairColor);
+        backHairGrad.addColorStop(0.55, "#5c4031");
+        backHairGrad.addColorStop(1, "#3d291f");
+        ctx.fillStyle = backHairGrad;
+        ctx.beginPath();
+        ctx.moveTo(-15, headY - 6);
+        ctx.bezierCurveTo(-22 + hairSway * 0.4, headY + 12, -23 + hairSway, headY + 28, -16 + hairSway, headY + 42);
+        ctx.quadraticCurveTo(-6 + hairSway * 0.8, headY + 45, 0 + hairSway * 0.7, headY + 40);
+        ctx.quadraticCurveTo(8 + hairSway * 0.8, headY + 45, 16 + hairSway * 0.8, headY + 41);
+        ctx.bezierCurveTo(22 + hairSway * 0.6, headY + 26, 21 + hairSway * 0.3, headY + 10, 15, headY - 6);
+        ctx.closePath();
+        ctx.fill();
+      }
 
       // 2. Legs & cute boots
       ctx.strokeStyle = cfg.pantsColor;
       ctx.lineWidth = 6.2;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(-3.5, -24);
-      ctx.lineTo(-3.5 - legSwing, -3.5);
-      ctx.moveTo(3.5, -24);
-      ctx.lineTo(3.5 + legSwing, -3.5);
+      ctx.moveTo(-3.8, -25);
+      ctx.lineTo(-3.8 - legSwing, -3.5);
+      ctx.moveTo(3.8, -25);
+      ctx.lineTo(3.8 + legSwing, -3.5);
       ctx.stroke();
 
-      ctx.fillStyle = "#2b1d24";
+      ctx.fillStyle = "#241920";
       ctx.beginPath();
-      ctx.ellipse(-3.5 - legSwing + dir * 2, -2.2, 5.8, 3.3, 0, 0, Math.PI * 2);
-      ctx.ellipse(3.5 + legSwing + dir * 2, -2.2, 5.8, 3.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(-3.8 - legSwing + dir * 2, -2.2, 6.0, 3.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(3.8 + legSwing + dir * 2, -2.2, 6.0, 3.4, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // 3. Chic tailored A-line coat / dress
-      const coatGrad = ctx.createLinearGradient(-14, -54, 14, -18);
+      const coatGrad = ctx.createLinearGradient(-15, -56, 15, -18);
       coatGrad.addColorStop(0, cfg.coatColor);
       coatGrad.addColorStop(1, cfg.coatAccent);
       ctx.fillStyle = coatGrad;
       const skirtSway = isMoving ? -dir * 2.5 : 0;
       ctx.beginPath();
-      ctx.moveTo(-10.5, -52);
-      ctx.quadraticCurveTo(0, -55, 10.5, -52);
-      ctx.quadraticCurveTo(13, -38, 16.5 + skirtSway, -18);
-      ctx.quadraticCurveTo(0 + skirtSway * 0.5, -15, -16.5 + skirtSway, -18);
-      ctx.quadraticCurveTo(-13, -38, -10.5, -52);
+      ctx.moveTo(-11.5, -55);
+      ctx.quadraticCurveTo(0, -58, 11.5, -55);
+      ctx.quadraticCurveTo(14, -40, 17.5 + skirtSway, -18);
+      ctx.quadraticCurveTo(0 + skirtSway * 0.5, -15, -17.5 + skirtSway, -18);
+      ctx.quadraticCurveTo(-14, -40, -11.5, -55);
       ctx.closePath();
       ctx.fill();
 
-      // Coat lapel & belt accent
-      ctx.fillStyle = "rgba(255, 240, 232, 0.25)";
-      ctx.fillRect(-10.5, -37, 21, 3.2);
+      // Subtle shaded coat pleats & waist belt
+      ctx.strokeStyle = "rgba(30, 10, 18, 0.2)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-5, -35);
+      ctx.lineTo(-7 + skirtSway * 0.7, -17);
+      ctx.moveTo(5, -35);
+      ctx.lineTo(7 + skirtSway * 0.7, -17);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(255, 240, 232, 0.22)";
+      ctx.fillRect(-11.5, -38, 23, 3.4);
       ctx.fillStyle = "#f2cf7e";
       ctx.beginPath();
-      ctx.arc(0, -35.4, 1.8, 0, Math.PI * 2);
-      ctx.arc(0, -43, 1.5, 0, Math.PI * 2);
+      ctx.arc(0, -36.3, 1.9, 0, Math.PI * 2);
+      ctx.arc(0, -44.5, 1.5, 0, Math.PI * 2);
       ctx.fill();
 
       // Outer left swinging arm
       ctx.strokeStyle = cfg.coatColor;
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 6.2;
       ctx.beginPath();
-      ctx.moveTo(-10, -47);
-      ctx.lineTo(-14.5 + armSwing * 0.55, -29);
+      ctx.moveTo(-11, -49);
+      ctx.lineTo(-15.5 + armSwing * 0.55, -29);
       ctx.stroke();
       ctx.fillStyle = cfg.skinColor;
       ctx.beginPath();
-      ctx.arc(-14.5 + armSwing * 0.55, -28.5, 3.1, 0, Math.PI * 2);
+      ctx.arc(-15.5 + armSwing * 0.55, -28.5, 3.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Neck
-      ctx.fillStyle = "#ebd0bf";
-      ctx.fillRect(-3.2, -59, 6.4, 8);
-
-      // Cozy cream scarf (winter/late autumn)
+      // Cozy cream scarf (winter/late autumn) — sits neatly around collar
       if (winterScarf) {
         ctx.fillStyle = cfg.scarfColor;
         ctx.beginPath();
-        ctx.roundRect(-11.5, -56, 23, 8.5, 4.5);
+        ctx.roundRect(-12, -59, 24, 8.5, 4.5);
         ctx.fill();
         const tailSway = (isMoving ? -dir * 6 : 0) + Math.sin(time * 3.8) * 2;
         ctx.beginPath();
-        ctx.moveTo(-7, -50);
-        ctx.lineTo(-11 + tailSway, -34);
-        ctx.lineTo(-4 + tailSway, -34);
-        ctx.lineTo(-1.5, -50);
+        ctx.moveTo(-7, -53);
+        ctx.lineTo(-11 + tailSway, -35);
+        ctx.lineTo(-4 + tailSway, -35);
+        ctx.lineTo(-1.5, -53);
         ctx.closePath();
         ctx.fill();
       }
 
-      // 4. Subtle silver hoop earrings (from photo!)
-      if (cfg.earrings) {
-        ctx.strokeStyle = "#e6ebf5";
-        ctx.lineWidth = 1.3;
+      // 4. High-likeness illustrated portrait head + flowing kumral hair!
+      if (esraSprite) {
+        ctx.save();
+        const headTilt = isMoving
+          ? Math.sin(walkPhase) * 0.032
+          : glanceAtPartner
+          ? 0.045
+          : Math.sin(time * 1.6) * 0.015;
+        ctx.translate(0, -56);
+        ctx.rotate(headTilt);
+
+        const drawH = 62;
+        const drawW = drawH * (esraSprite.naturalWidth / esraSprite.naturalHeight);
+        // Subtle warm soft shadow behind head so it pops cleanly from every sky
+        ctx.shadowColor = "rgba(18, 12, 26, 0.35)";
+        ctx.shadowBlur = 8;
+        ctx.drawImage(esraSprite, -drawW / 2, -drawH * 0.80, drawW, drawH);
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      } else {
+        // Fallback vector head while image loads
+        ctx.fillStyle = "#ebd0bf";
+        ctx.fillRect(-3.2, -59, 6.4, 8);
+        const faceGrad = ctx.createRadialGradient(-2, headY - 3, 2, 0, headY, 15.5);
+        faceGrad.addColorStop(0, "#fff0e6");
+        faceGrad.addColorStop(1, cfg.skinColor);
+        ctx.fillStyle = faceGrad;
         ctx.beginPath();
-        ctx.arc(-13.2, headY + 5.5, 3.2, 0, Math.PI * 2);
-        ctx.arc(13.2, headY + 5.5, 3.2, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.ellipse(0, headY + 0.5, 13.5, 14.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const blink = Math.sin(time * 0.92 + 0.7) > 0.985;
+        const eyeLookX = glanceAtPartner ? 2.4 : player.nearPainting ? 0 : dir * 1.9;
+        drawExpressiveEyes(headY, cfg.eyeColor, eyeLookX, blink, true);
       }
-
-      // 5. Face (soft oval heart shape)
-      const faceGrad = ctx.createRadialGradient(-2, headY - 3, 2, 0, headY, 15.5);
-      faceGrad.addColorStop(0, "#fff0e6");
-      faceGrad.addColorStop(1, cfg.skinColor);
-      ctx.fillStyle = faceGrad;
-      ctx.beginPath();
-      ctx.ellipse(0, headY + 0.5, 13.5, 14.2, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 6. Eyes, eyebrows, blush, rose lips
-      const blink = Math.sin(time * 0.92 + 0.7) > 0.985;
-      const eyeLookX = glanceAtPartner ? 2.4 : player.nearPainting ? 0 : dir * 1.9;
-
-      // Neat arched eyebrows
-      ctx.strokeStyle = "#3f2b21";
-      ctx.lineWidth = 1.45;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-8.2 + eyeLookX * 0.4, headY - 3.6);
-      ctx.quadraticCurveTo(-5.2 + eyeLookX * 0.4, headY - 4.9, -2.4 + eyeLookX * 0.4, headY - 3.9);
-      ctx.moveTo(2.4 + eyeLookX * 0.4, headY - 3.9);
-      ctx.quadraticCurveTo(5.2 + eyeLookX * 0.4, headY - 4.9, 8.2 + eyeLookX * 0.4, headY - 3.6);
-      ctx.stroke();
-
-      drawExpressiveEyes(headY, cfg.eyeColor, eyeLookX, blink, true);
-
-      // Soft rosy cheeks
-      ctx.fillStyle = "rgba(242, 128, 145, 0.34)";
-      ctx.beginPath();
-      ctx.ellipse(-7.8 + eyeLookX * 0.3, headY + 4.8, 3.3, 1.9, 0, 0, Math.PI * 2);
-      ctx.ellipse(7.8 + eyeLookX * 0.3, headY + 4.8, 3.3, 1.9, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle rose-berry smile (matching her photo!)
-      ctx.strokeStyle = cfg.lipColor;
-      ctx.lineWidth = 1.9;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(eyeLookX * 0.4, headY + 5.6, 3.3, 0.16 * Math.PI, 0.84 * Math.PI);
-      ctx.stroke();
-
-      // 7. Center-parted kumral front crown & feathered face-framing waves
-      ctx.fillStyle = cfg.hairColor;
-      // Left parted wave
-      ctx.beginPath();
-      ctx.moveTo(0, headY - 14.5);
-      ctx.bezierCurveTo(-9, headY - 16, -16.5, headY - 9, -15.5, headY + 3);
-      ctx.bezierCurveTo(-15.5, headY + 12, -14 + hairSway * 0.35, headY + 21, -11.5 + hairSway * 0.4, headY + 27);
-      ctx.bezierCurveTo(-10.5, headY + 15, -11, headY + 2, -9.8, headY - 4);
-      ctx.quadraticCurveTo(-5, headY - 10, 0, headY - 11.2);
-      ctx.closePath();
-      ctx.fill();
-
-      // Right parted wave
-      ctx.beginPath();
-      ctx.moveTo(0, headY - 14.5);
-      ctx.bezierCurveTo(9, headY - 16, 16.5, headY - 9, 15.5, headY + 3);
-      ctx.bezierCurveTo(15.5, headY + 12, 14 + hairSway * 0.35, headY + 21, 11.5 + hairSway * 0.4, headY + 27);
-      ctx.bezierCurveTo(10.5, headY + 15, 11, headY + 2, 9.8, headY - 4);
-      ctx.quadraticCurveTo(5, headY - 10, 0, headY - 11.2);
-      ctx.closePath();
-      ctx.fill();
-
-      // Glossy kumral crown highlight arcs
-      ctx.strokeStyle = cfg.hairHighlight;
-      ctx.lineWidth = 1.8;
-      ctx.globalAlpha = 0.65;
-      ctx.beginPath();
-      ctx.arc(-6, headY - 8.5, 5.5, Math.PI * 1.15, Math.PI * 1.65);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(6, headY - 8.5, 5.5, Math.PI * 1.35, Math.PI * 1.85);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
 
       ctx.restore();
     };
@@ -958,6 +1207,7 @@ window.WorldRenderer = (function () {
     // === DRAW ALIHAN (RIGHT) ===
     const drawAlihan = () => {
       const cfg = coupleCfg.partner2;
+      const alihanSprite = getPortraitSprite(cfg.headSprite);
       ctx.save();
       ctx.translate(p2X, bob2);
       ctx.rotate(lean);
@@ -968,214 +1218,125 @@ window.WorldRenderer = (function () {
 
       // 1. Legs & sleek dark shoes
       ctx.strokeStyle = cfg.pantsColor;
-      ctx.lineWidth = 7.4;
+      ctx.lineWidth = 7.6;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(-4, -26);
-      ctx.lineTo(-4 - legSwing, -3.5);
-      ctx.moveTo(4, -26);
-      ctx.lineTo(4 + legSwing, -3.5);
+      ctx.moveTo(-4.2, -26);
+      ctx.lineTo(-4.2 - legSwing, -3.5);
+      ctx.moveTo(4.2, -26);
+      ctx.lineTo(4.2 + legSwing, -3.5);
       ctx.stroke();
 
       ctx.fillStyle = "#14161c";
       ctx.beginPath();
-      ctx.ellipse(-4 - legSwing + dir * 2.2, -2.2, 6.5, 3.5, 0, 0, Math.PI * 2);
-      ctx.ellipse(4 + legSwing + dir * 2.2, -2.2, 6.5, 3.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(-4.2 - legSwing + dir * 2.2, -2.2, 6.6, 3.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(4.2 + legSwing + dir * 2.2, -2.2, 6.6, 3.5, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // 2. Tailored dark coat / jacket
-      const coatGrad = ctx.createLinearGradient(-14, -58, 14, -22);
+      const coatGrad = ctx.createLinearGradient(-15, -62, 15, -22);
       coatGrad.addColorStop(0, cfg.coatColor);
       coatGrad.addColorStop(1, cfg.coatAccent);
       ctx.fillStyle = coatGrad;
       ctx.beginPath();
-      ctx.roundRect(-13.5, -58, 27, 35, 7);
+      ctx.roundRect(-14.5, -62, 29, 39, 7.5);
       ctx.fill();
 
-      // White shirt V-collar & subtle dark tie/lapel touch (matching his sharp look!)
+      // White shirt V-collar & sleek black tie (matching his photo style!)
       ctx.fillStyle = cfg.shirtColor || "#f5f6fa";
       ctx.beginPath();
-      ctx.moveTo(-5.5, -58);
-      ctx.lineTo(5.5, -58);
-      ctx.lineTo(0, -45);
+      ctx.moveTo(-6, -62);
+      ctx.lineTo(6, -62);
+      ctx.lineTo(0, -47);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#161922";
+      ctx.beginPath();
+      ctx.moveTo(-1.8, -60);
+      ctx.lineTo(1.8, -60);
+      ctx.lineTo(1.2, -48);
+      ctx.lineTo(0, -46.5);
+      ctx.lineTo(-1.2, -48);
       ctx.closePath();
       ctx.fill();
 
       // Coat lapels
-      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(-6.5, -57);
-      ctx.lineTo(-1, -44);
-      ctx.moveTo(6.5, -57);
-      ctx.lineTo(1, -44);
+      ctx.moveTo(-7.2, -61);
+      ctx.lineTo(-1.2, -46);
+      ctx.moveTo(7.2, -61);
+      ctx.lineTo(1.2, -46);
       ctx.stroke();
 
       // Outer right swinging arm
       ctx.strokeStyle = cfg.coatColor;
-      ctx.lineWidth = 6.6;
+      ctx.lineWidth = 6.8;
       ctx.beginPath();
-      ctx.moveTo(11.5, -52);
-      ctx.lineTo(16 + armSwing * 0.55, -32);
+      ctx.moveTo(12.5, -54);
+      ctx.lineTo(17 + armSwing * 0.55, -32);
       ctx.stroke();
       ctx.fillStyle = cfg.skinColor;
       ctx.beginPath();
-      ctx.arc(16 + armSwing * 0.55, -31.5, 3.3, 0, Math.PI * 2);
+      ctx.arc(17 + armSwing * 0.55, -31.5, 3.4, 0, Math.PI * 2);
       ctx.fill();
 
-      // Neck
-      ctx.fillStyle = "#d9a986";
-      ctx.fillRect(-3.8, -64, 7.6, 8);
+      // 3. High-likeness illustrated portrait head!
+      if (alihanSprite) {
+        ctx.save();
+        const headTilt = isMoving
+          ? Math.sin(walkPhase + 0.5) * 0.03
+          : glanceAtPartner
+          ? -0.045
+          : Math.sin(time * 1.6 + 1.1) * 0.014;
+        ctx.translate(0, -60);
+        ctx.rotate(headTilt);
 
-      // Cozy scarf in winter/late autumn
+        // Mirror slightly when walking right so his gentle 3/4 gaze looks forward along the path
+        if (dir === 1 && !glanceAtPartner) {
+          ctx.scale(-1, 1);
+        }
+
+        const drawH = 56;
+        const drawW = drawH * (alihanSprite.naturalWidth / alihanSprite.naturalHeight);
+        ctx.shadowColor = "rgba(18, 12, 26, 0.35)";
+        ctx.shadowBlur = 8;
+        ctx.drawImage(alihanSprite, -drawW / 2, -drawH * 0.94, drawW, drawH);
+        ctx.shadowBlur = 0;
+        ctx.restore();
+      } else {
+        // Fallback vector head while image loads
+        ctx.fillStyle = "#d9a986";
+        ctx.fillRect(-3.8, -66, 7.6, 8);
+        const faceGrad = ctx.createRadialGradient(-2, headY - 4, 2, 0, headY, 16);
+        faceGrad.addColorStop(0, "#f5cfb1");
+        faceGrad.addColorStop(1, cfg.skinColor);
+        ctx.fillStyle = faceGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, headY + 0.5, 13.8, 15.0, 0, 0, Math.PI * 2);
+        ctx.fill();
+        const blink = Math.sin(time * 0.88 + 2.3) > 0.985;
+        const eyeLookX = glanceAtPartner ? -2.4 : player.nearPainting ? 0 : dir * 1.9;
+        drawExpressiveEyes(headY, cfg.eyeColor, eyeLookX, blink, false);
+      }
+
+      // Cozy scarf in winter/late autumn (drawn over neck base for natural layering!)
       if (winterScarf) {
         ctx.fillStyle = cfg.scarfColor;
         ctx.beginPath();
-        ctx.roundRect(-12, -61, 24, 8.5, 4.5);
+        ctx.roundRect(-12.5, -64, 25, 8.5, 4.5);
         ctx.fill();
         const tailSway = (isMoving ? -dir * 6 : 0) + Math.sin(time * 3.8 + 1.2) * 2;
         ctx.beginPath();
-        ctx.moveTo(4, -55);
-        ctx.lineTo(8 + tailSway, -38);
-        ctx.lineTo(15 + tailSway, -38);
-        ctx.lineTo(10, -55);
+        ctx.moveTo(4, -58);
+        ctx.lineTo(8 + tailSway, -40);
+        ctx.lineTo(15 + tailSway, -40);
+        ctx.lineTo(10, -58);
         ctx.closePath();
         ctx.fill();
       }
-
-      // 3. Ears
-      ctx.fillStyle = "#dfa987";
-      ctx.beginPath();
-      ctx.ellipse(-13.8, headY + 1.5, 2.5, 3.8, 0, 0, Math.PI * 2);
-      ctx.ellipse(13.8, headY + 1.5, 2.5, 3.8, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 4. Face (structured warm skin tone)
-      const faceGrad = ctx.createRadialGradient(-2, headY - 4, 2, 0, headY, 16);
-      faceGrad.addColorStop(0, "#f5cfb1");
-      faceGrad.addColorStop(1, cfg.skinColor);
-      ctx.fillStyle = faceGrad;
-      ctx.beginPath();
-      ctx.ellipse(0, headY + 0.5, 13.8, 15.0, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 5. Neat short beard & mustache (matching his photo!)
-      if (cfg.beard) {
-        ctx.fillStyle = cfg.beardColor || "rgba(24, 20, 22, 0.56)";
-        // Jawline & chin beard contour
-        ctx.beginPath();
-        ctx.moveTo(-12.6, headY + 3.5);
-        ctx.quadraticCurveTo(-12.2, headY + 12.2, 0, headY + 15.6);
-        ctx.quadraticCurveTo(12.2, headY + 12.2, 12.6, headY + 3.5);
-        ctx.quadraticCurveTo(10.5, headY + 10.2, 0, headY + 11.4);
-        ctx.quadraticCurveTo(-10.5, headY + 10.2, -12.6, headY + 3.5);
-        ctx.closePath();
-        ctx.fill();
-
-        // Chin beard fill & mustache
-        ctx.beginPath();
-        ctx.ellipse(0, headY + 12.4, 5.2, 2.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-4.8, headY + 6.9);
-        ctx.quadraticCurveTo(0, headY + 4.9, 4.8, headY + 6.9);
-        ctx.quadraticCurveTo(0, headY + 7.4, -4.8, headY + 6.9);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // 6. Expressive thick dark eyebrows & brown eyes
-      const blink = Math.sin(time * 0.88 + 2.3) > 0.985;
-      const eyeLookX = glanceAtPartner ? -2.4 : player.nearPainting ? 0 : dir * 1.9;
-
-      ctx.strokeStyle = "#1b171a";
-      ctx.lineWidth = 2.1;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-8.8 + eyeLookX * 0.4, headY - 3.8);
-      ctx.quadraticCurveTo(-5.3 + eyeLookX * 0.4, headY - 4.8, -2.0 + eyeLookX * 0.4, headY - 3.9);
-      ctx.moveTo(2.0 + eyeLookX * 0.4, headY - 3.9);
-      ctx.quadraticCurveTo(5.3 + eyeLookX * 0.4, headY - 4.8, 8.8 + eyeLookX * 0.4, headY - 3.8);
-      ctx.stroke();
-
-      drawExpressiveEyes(headY, cfg.eyeColor, eyeLookX, blink, false);
-
-      // Warm smile
-      ctx.strokeStyle = "#8a4d42";
-      ctx.lineWidth = 1.6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(eyeLookX * 0.35, headY + 7.2, 3.0, 0.16 * Math.PI, 0.84 * Math.PI);
-      ctx.stroke();
-
-      // 7. Signature Thin Round Metal Glasses (from photo!)
-      if (cfg.glasses) {
-        const gx = eyeLookX * 0.55;
-        const gy = headY + 1.0;
-        // Subtle lens tint & sheen
-        ctx.fillStyle = "rgba(225, 240, 255, 0.14)";
-        ctx.beginPath();
-        ctx.arc(-5.3 + gx, gy, 4.7, 0, Math.PI * 2);
-        ctx.arc(5.3 + gx, gy, 4.7, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Thin silver wire rims
-        ctx.strokeStyle = "#cfd6e3";
-        ctx.lineWidth = 1.25;
-        ctx.beginPath();
-        ctx.arc(-5.3 + gx, gy, 4.7, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(5.3 + gx, gy, 4.7, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Nose bridge & side arms
-        ctx.beginPath();
-        ctx.moveTo(-0.6 + gx, gy - 0.5);
-        ctx.quadraticCurveTo(gx, gy - 1.5, 0.6 + gx, gy - 0.5);
-        ctx.moveTo(-10.0 + gx, gy - 0.5);
-        ctx.lineTo(-13.2, gy - 0.8);
-        ctx.moveTo(10.0 + gx, gy - 0.5);
-        ctx.lineTo(13.2, gy - 0.8);
-        ctx.stroke();
-
-        // Tiny diagonal glass reflection glint
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.moveTo(-7.3 + gx, gy - 2.3);
-        ctx.lineTo(-5.8 + gx, gy - 0.8);
-        ctx.moveTo(3.3 + gx, gy - 2.3);
-        ctx.lineTo(4.8 + gx, gy - 0.8);
-        ctx.stroke();
-      }
-
-      // 8. Styled voluminous side-parted jet black hair (from photo!)
-      ctx.fillStyle = cfg.hairColor;
-      ctx.beginPath();
-      // Tapered sides + full swept crown
-      ctx.moveTo(-13.8, headY - 1);
-      ctx.bezierCurveTo(-15.5, headY - 12, -10, headY - 19.5, 1, headY - 19.2);
-      ctx.bezierCurveTo(11.5, headY - 19, 15.8, headY - 12.5, 13.8, headY - 1);
-      ctx.lineTo(12.2, headY - 4);
-      ctx.quadraticCurveTo(11, headY - 11.5, 3, headY - 11.8);
-      ctx.quadraticCurveTo(-5, headY - 12.5, -11.5, headY - 6.5);
-      ctx.closePath();
-      ctx.fill();
-
-      // Soft swept top volume lock
-      ctx.beginPath();
-      ctx.ellipse(2, headY - 15.2, 10.5, 5.2, -0.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Glossy sheen highlight on black hair
-      ctx.strokeStyle = cfg.hairHighlight || "#3d4252";
-      ctx.lineWidth = 2.0;
-      ctx.globalAlpha = 0.65;
-      ctx.beginPath();
-      ctx.arc(2.5, headY - 12.5, 7.5, Math.PI * 1.15, Math.PI * 1.75);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
 
       ctx.restore();
     };
@@ -1226,7 +1387,7 @@ window.WorldRenderer = (function () {
     // Two gentle floating hearts rising between them
     for (let h = 0; h < 2; h++) {
       const heartCycle = (time * 0.48 + h * 0.5) % 1;
-      const hy = -64 - heartCycle * 36;
+      const hy = -82 - heartCycle * 42;
       const hx = Math.sin(time * 2.8 + h * 3) * 5;
       const ha = Math.sin(heartCycle * Math.PI) * 0.85;
       ctx.save();

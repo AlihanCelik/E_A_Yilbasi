@@ -21,8 +21,11 @@ window.GAME_CONFIG = {
   subtitle: "Esra & Alihan • Yılbaşı Özel",
   yearLabel: "2026 → 2027",
   couple: {
+    upperSprite: "assets/couple-upper.png",
+    fullSprite: "assets/couple-full.png",
     partner1: {
       name: "Esra",
+      headSprite: "assets/esra-head.png",
       hairColor: "#4e3629",       // Sıcak kumral
       hairHighlight: "#755543",   // Kumral ışık yansıması
       hairStyle: "long_wavy",     // Ortadan ayrık uzun dalgalı saç
@@ -37,6 +40,7 @@ window.GAME_CONFIG = {
     },
     partner2: {
       name: "Alihan",
+      headSprite: "assets/alihan-head.png",
       hairColor: "#15151a",       // Siyah saç
       hairHighlight: "#333642",
       hairStyle: "short_side",    // Yana taranmış hacimli siyah saç
@@ -102,41 +106,41 @@ window.MONTHS_DATA = [
       {
         id: "01-1",
         image: "photos/01-ocak-1.jpg",
-        title: "Ocak • Tablo I",
+        title: "Ocak • Şehir Işıkları ve Akşam Yemeği",
         date: "Ocak",
-        caption: "Yeni yılın ilk günlerinde seninle başlayan en güzel hikaye.",
+        caption: "Yeni yılın ilk günlerinde şehir ışıklarına karşı baş başa yediğimiz en güzel akşam yemeği.",
         artTheme: "snowy_cabin",
       },
       {
         id: "01-2",
         image: "photos/01-ocak-2.jpg",
-        title: "Ocak • Tablo II",
+        title: "Ocak • Bembeyaz Dağlarda Yanak Yanağa",
         date: "Ocak",
-        caption: "Soğuk havalarda içimizi ısıtan iki fincan kahve ve bitmeyen sohbetler.",
-        artTheme: "warm_coffee",
+        caption: "Karlı çam ormanlarının arasında yanak yanağa verdiğimiz o sıcacık gülümseme.",
+        artTheme: "snow_walk",
       },
       {
         id: "01-3",
         image: "photos/01-ocak-3.jpg",
-        title: "Ocak • Tablo III",
+        title: "Ocak • Donmuş Göl Kıyısında Göz Göze",
         date: "Ocak",
-        caption: "Kar tanelerinin altında attığımız sıcacık adımlar.",
-        artTheme: "snow_walk",
+        caption: "Buz tutmuş gölün kenarında birbirimize baktığımız o an, kışın en sıcak karesi oldu.",
+        artTheme: "lantern_night",
       },
       {
         id: "01-4",
         image: "photos/01-ocak-4.jpg",
-        title: "Ocak • Tablo IV",
+        title: "Ocak • Baş Başa Bir Kış Günü",
         date: "Ocak",
-        caption: "Buz gibi akşamları gülüşünle ısıttığın o güzel an.",
-        artTheme: "lantern_night",
+        caption: "Hava serin ama başını omzuma yasladığın her an içim bahar gibi ısınıyor.",
+        artTheme: "warm_coffee",
       },
       {
         id: "01-5",
         image: "photos/01-ocak-5.jpg",
-        title: "Ocak • Tablo V",
+        title: "Ocak • Karda Közde Mısır & Sıcak Çay",
         date: "Ocak",
-        caption: "Ocak ayından kalbimizde kalan son tatlı hatıra.",
+        caption: "Karların ortasında bir elinde közde mısır, benim elimde sıcak çay; bakışlarımızdaki neşeyi hiç unutmayacağım.",
         artTheme: "snowy_cabin",
       },
     ],
