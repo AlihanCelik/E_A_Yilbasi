@@ -97,7 +97,7 @@ window.MONTHS_DATA = [
       "Dışarıda ne kadar kar yağarsa yağsın, elini tuttuğum an dünyanın en sıcak mevsimi başlıyor.",
     music: {
       src: "music/01-ocak.mp3",
-      title: "Ocak Şarkımız",
+      title: "Sana Aşık Oluyorum",
       artist: "",
       volume: 0.65,
       startAt: 0,
@@ -113,6 +113,14 @@ window.MONTHS_DATA = [
       },
       {
         id: "01-2",
+        image: "photos/01-ocak-4.jpg",
+        title: "Ocak • Baş Başa Bir Kış Günü",
+        date: "Ocak",
+        caption: "Hava serin ama başını omzuma yasladığın her an içim bahar gibi ısınıyor.",
+        artTheme: "warm_coffee",
+      },
+      {
+        id: "01-3",
         image: "photos/01-ocak-2.jpg",
         title: "Ocak • Bembeyaz Dağlarda Yanak Yanağa",
         date: "Ocak",
@@ -120,20 +128,12 @@ window.MONTHS_DATA = [
         artTheme: "snow_walk",
       },
       {
-        id: "01-3",
+        id: "01-4",
         image: "photos/01-ocak-3.jpg",
         title: "Ocak • Donmuş Göl Kıyısında Göz Göze",
         date: "Ocak",
         caption: "Buz tutmuş gölün kenarında birbirimize baktığımız o an, kışın en sıcak karesi oldu.",
         artTheme: "lantern_night",
-      },
-      {
-        id: "01-4",
-        image: "photos/01-ocak-4.jpg",
-        title: "Ocak • Baş Başa Bir Kış Günü",
-        date: "Ocak",
-        caption: "Hava serin ama başını omzuma yasladığın her an içim bahar gibi ısınıyor.",
-        artTheme: "warm_coffee",
       },
       {
         id: "01-5",
