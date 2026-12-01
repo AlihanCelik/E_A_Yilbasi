@@ -61,10 +61,10 @@
         </p>
 
         <div class="title-features">
-          <span class="feat-chip">🗓️ 12 Ay</span>
-          <span id="titleTotalMemories" class="feat-chip">🖼️ 63 Anı</span>
-          <span class="feat-chip">🎵 12 Şarkı</span>
-          <span class="feat-chip">💌 Özel Sözler</span>
+          <span class="feat-chip">12 Ay</span>
+          <span id="titleTotalMemories" class="feat-chip">63 Anı</span>
+          <span class="feat-chip">12 Şarkı</span>
+          <span class="feat-chip">Özel Sözler</span>
         </div>
 
         <button id="btnStartGame" class="btn-primary btn-start-hero">
@@ -97,46 +97,87 @@
 
       <div class="hud-actions">
         <div id="nowPlayingBadge" class="now-playing hidden" title="Çalan şarkı">
-          <span class="np-icon">♪</span>
+          <svg class="hud-svg np-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
           <span id="nowPlayingText">Ocak Şarkımız</span>
         </div>
-        <button id="btnMonthsDrawer" class="hud-btn" title="Aylar arası geçiş">📅 Aylar</button>
-        <button id="btnAlbum" class="hud-btn" title="Tüm tablolar ve sözler">🖼️ Albüm</button>
-        <button id="btnMute" class="hud-btn" title="Müzik aç/kapat">🔊 Ses</button>
+        <button id="btnMonthsDrawer" class="hud-btn" title="Aylar arası geçiş">
+          <svg class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Aylar</span>
+        </button>
+        <button id="btnAlbum" class="hud-btn" title="Tüm tablolar ve sözler">
+          <svg class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Albüm</span>
+        </button>
+        <button id="btnMute" class="hud-btn" title="Müzik aç/kapat">
+          <svg id="muteSvgOn" class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="muteSvgOff" class="hud-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span>Ses</span>
+        </button>
       </div>
     </header>
 
     <!-- Kısa Bilgilendirme Bildirimi -->
     <div id="reminderToast" class="toast" role="status"></div>
 
-    <!-- Tablo İnceleme Görünümü (Kutusuz büyüyen gerçek tablo + sağ üstte zarif şiir notu) -->
+    <!-- Tablo İnceleme Görünümü (Büyüyen altın tablo + hemen sağ yanında müze şiir kartı) -->
     <div id="paintingModal" class="modal-overlay painting-overlay" role="dialog" aria-modal="true">
-      <!-- Ortada kutusuz büyüyen altın şövaleli tablo -->
-      <div class="painting-easel-zoom">
-        <div class="painting-spotlight" aria-hidden="true"></div>
-        <div class="easel-lamp-bar" aria-hidden="true"></div>
-        <div class="painting-frame-outer">
-          <div class="painting-frame-mat">
-            <img id="paintingModalImg" src="" alt="Anı Tablosu" />
+      <div class="painting-showcase-group">
+        <!-- Kutusuz büyüyen altın şövaleli tablo -->
+        <div class="painting-easel-zoom">
+          <div class="painting-spotlight" aria-hidden="true"></div>
+          <div class="easel-lamp-bar" aria-hidden="true"></div>
+          <div class="painting-frame-outer">
+            <div class="painting-frame-mat">
+              <img id="paintingModalImg" src="" alt="Anı Tablosu" />
+            </div>
+          </div>
+          <div class="easel-ledge" aria-hidden="true"></div>
+          <div class="easel-plaque-bar">
+            <span id="paintingModalTitle">Ocak • Tablo I</span>
+          </div>
+          <div class="easel-legs" aria-hidden="true">
+            <span class="easel-leg leg-left"></span>
+            <span class="easel-leg leg-center"></span>
+            <span class="easel-leg leg-right"></span>
+            <span class="easel-crossbar"></span>
+            <span class="easel-shadow"></span>
           </div>
         </div>
-        <div class="easel-plaque-bar">
-          <span id="paintingModalTitle">Ocak • Tablo I</span>
-        </div>
-        <div class="easel-legs" aria-hidden="true">
-          <span class="easel-leg leg-left"></span>
-          <span class="easel-leg leg-center"></span>
-          <span class="easel-leg leg-right"></span>
-        </div>
-      </div>
 
-      <!-- Sağ üstte küçük zarif şair notu -->
-      <aside class="painting-note-floating">
-        <span id="paintingModalDate" class="painting-date">Ocak</span>
-        <p id="paintingModalCaption" class="painting-poem"></p>
-        <span id="paintingModalPoet" class="painting-poet"></span>
-        <button id="btnClosePainting" class="btn-note-close">Devam Et ♥</button>
-      </aside>
+        <!-- Tablonun hemen sağ yanında zarif krem keten müze şiir kartı -->
+        <aside class="painting-note-floating">
+          <div class="note-header-row">
+            <span id="paintingModalDate" class="painting-date">Ocak</span>
+            <span class="note-flourish" aria-hidden="true">✦</span>
+          </div>
+          <p id="paintingModalCaption" class="painting-poem"></p>
+          <div class="note-footer-row">
+            <span id="paintingModalPoet" class="painting-poet"></span>
+            <button id="btnClosePainting" class="btn-note-close">Devam Et</button>
+          </div>
+        </aside>
+      </div>
     </div>
 
     <!-- Ay Sonu Güzel Söz Modalı -->
@@ -169,21 +210,30 @@
     <div id="monthsModal" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="drawer-card">
         <div class="drawer-header">
-          <h3>12 Ayın Yolculuğu</h3>
-          <button id="btnCloseMonths" class="btn-secondary">Kapat</button>
+          <div>
+            <h3>12 Ayın Yolculuğu</h3>
+            <p class="drawer-sub">İstediğin aya doğrudan geçiş yapabilirsin</p>
+          </div>
+          <button id="btnCloseMonths" class="btn-icon-close" aria-label="Kapat">✕</button>
         </div>
         <div id="monthsGrid" class="months-grid"></div>
       </div>
     </div>
 
-    <!-- Tüm Anılar Albümü -->
+    <!-- Tüm Anılar Albümü (Modern Editorial Lookbook) -->
     <div id="albumModal" class="modal-overlay" role="dialog" aria-modal="true">
       <div class="album-card">
-        <div class="drawer-header">
-          <h3>Anılar Albümümüz</h3>
-          <button id="btnCloseAlbum" class="btn-secondary">Kapat</button>
+        <div class="album-topbar">
+          <div class="drawer-header album-head-row">
+            <div>
+              <h3>Anılar Albümümüz</h3>
+              <p id="albumSubCount" class="drawer-sub">Esra &amp; Alihan • 12 Ay</p>
+            </div>
+            <button id="btnCloseAlbum" class="btn-icon-close" aria-label="Kapat">✕</button>
+          </div>
+          <div id="albumFilterBar" class="album-filter-bar" role="tablist" aria-label="Ay filtresi"></div>
         </div>
-        <div id="albumGrid"></div>
+        <div id="albumGrid" class="album-scroll-body"></div>
       </div>
     </div>
 

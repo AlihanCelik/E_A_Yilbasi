@@ -81,7 +81,10 @@
 
   const albumModal = document.getElementById("albumModal");
   const albumGrid = document.getElementById("albumGrid");
+  const albumFilterBar = document.getElementById("albumFilterBar");
+  const albumSubCount = document.getElementById("albumSubCount");
   const btnCloseAlbum = document.getElementById("btnCloseAlbum");
+  let activeAlbumFilter = "all";
 
   const touchControls = document.getElementById("touchControls");
   const btnTouchLeft = document.getElementById("btnTouchLeft");
@@ -274,14 +277,13 @@
     hudSeasonLabel.textContent = month.seasonLabel;
     hudMonthIndex.textContent = `${month.id} / 12`;
 
-    // Update 3 painting pips
+    // Update painting progress jewel dots
     hudPips.innerHTML = "";
-    month.paintings.forEach((p, idx) => {
+    month.paintings.forEach((p) => {
       const viewed = viewedPaintings.has(p.id);
       const pip = document.createElement("span");
       pip.className = "pip" + (viewed ? " viewed" : "");
       pip.title = p.title;
-      pip.textContent = viewed ? "♥" : String(idx + 1);
       hudPips.appendChild(pip);
     });
   }
@@ -336,7 +338,19 @@
     player.targetX = null;
     player.facing = 1; // Face right toward the enlarged gallery painting!
 
-    paintingModalImg.src = window.ArtworkManager.getDisplayDataURL(painting.id);
+    const displayUrl = window.ArtworkManager.getDisplayDataURL(painting.id);
+    paintingModalImg.src = displayUrl;
+    // If real photo finishes loading a moment later, swap immediately
+    const entry = window.ArtworkManager.getEntry(painting.id);
+    if (entry && entry.type === "fallback" && entry.photoSrc) {
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.naturalWidth > 0 && activePainting && activePainting.id === painting.id) {
+          paintingModalImg.src = entry.photoSrc;
+        }
+      };
+      probe.src = entry.photoSrc;
+    }
     paintingModalTitle.textContent = painting.title;
     paintingModalDate.textContent = painting.date || getCurrentMonth().name;
     paintingModalCaption.textContent = painting.poet ? `“${painting.caption}”` : painting.caption;
@@ -344,8 +358,8 @@
 
     const alreadyViewed = viewedPaintings.has(painting.id);
     btnClosePainting.textContent = alreadyViewed
-      ? "Devam Et ♥"
-      : "Anıyı Kaydet ♥";
+      ? "Devam Et"
+      : "Kaydet & Devam";
 
     paintingModal.classList.add("open");
     if (painting.isSpecial) {
@@ -463,27 +477,54 @@
     monthsModal.classList.add("open");
   }
 
-  function openAlbumModal() {
-    modalOpen = "album";
+  function renderAlbumContent(filterMonthId) {
+    activeAlbumFilter = filterMonthId || "all";
     albumGrid.innerHTML = "";
-    window.MONTHS_DATA.forEach((m) => {
+    albumGrid.scrollTop = 0;
+
+    // Update filter pills active state
+    albumFilterBar.querySelectorAll(".album-filter-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filter === String(activeAlbumFilter));
+    });
+
+    const list =
+      activeAlbumFilter === "all"
+        ? window.MONTHS_DATA
+        : window.MONTHS_DATA.filter((m) => String(m.id) === String(activeAlbumFilter));
+
+    list.forEach((m) => {
       const section = document.createElement("div");
       section.className = "album-month";
+      const songLabel =
+        m.music && m.music.title
+          ? `<span class="album-song-tag">♪ ${m.music.title}${m.music.artist ? " — " + m.music.artist : ""}</span>`
+          : "";
       section.innerHTML = `
         <div class="album-month-header">
-          <h4>${m.name} <span>— ${m.seasonLabel}</span></h4>
+          <div class="album-month-top">
+            <div class="album-month-title-wrap">
+              <span class="album-month-num">${String(m.id).padStart(2, "0")}</span>
+              <h4>${m.name} <span>${m.seasonLabel}</span></h4>
+            </div>
+            ${songLabel}
+          </div>
           <p class="album-quote">“${m.quote}”</p>
         </div>
-        <div class="album-photos"></div>
+        <div class="album-photos ${m.paintings.length === 8 || m.paintings.length === 4 ? "cols-4" : ""}"></div>
       `;
       const row = section.querySelector(".album-photos");
       m.paintings.forEach((p) => {
         const item = document.createElement("div");
         item.className = "album-item";
         const imgSrc = window.ArtworkManager.getDisplayDataURL(p.id);
-        const capText = p.poet ? `“${p.caption}” — ${p.poet}` : p.caption;
+        const capText = p.poet ? `${p.poet}` : p.caption;
+        const badgeHtml =
+          p.isSpecial && p.specialBadge
+            ? `<span class="album-special-pill">${p.specialBadge}</span>`
+            : "";
         item.innerHTML = `
-          <img src="${imgSrc}" alt="${p.title}" />
+          <img src="${imgSrc}" alt="${p.title}" loading="lazy" />
+          ${badgeHtml}
           <div class="album-item-cap">
             <strong>${p.title}</strong>
             <span>${capText}</span>
@@ -497,6 +538,34 @@
       });
       albumGrid.appendChild(section);
     });
+  }
+
+  function openAlbumModal() {
+    modalOpen = "album";
+    const totalCount = window.MONTHS_DATA.reduce((sum, m) => sum + m.paintings.length, 0);
+    if (albumSubCount) {
+      albumSubCount.textContent = `Esra & Alihan • 12 Ay • ${totalCount} Anı Tablosu`;
+    }
+
+    // Build sleek month filter bar
+    albumFilterBar.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.className = "album-filter-pill";
+    allBtn.dataset.filter = "all";
+    allBtn.textContent = "Tümü";
+    allBtn.addEventListener("click", () => renderAlbumContent("all"));
+    albumFilterBar.appendChild(allBtn);
+
+    window.MONTHS_DATA.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.className = "album-filter-pill";
+      btn.dataset.filter = String(m.id);
+      btn.textContent = m.name;
+      btn.addEventListener("click", () => renderAlbumContent(m.id));
+      albumFilterBar.appendChild(btn);
+    });
+
+    renderAlbumContent("all");
     albumModal.classList.add("open");
   }
 
@@ -544,9 +613,9 @@
 
     if (!started || modalOpen) {
       player.vx = 0;
-      // When viewing a painting on desktop, smoothly frame Esra & Alihan on the LEFT side of the screen!
-      if (modalOpen === "painting" && width > 820) {
-        const showcaseCam = Math.max(0, Math.min(layout.worldWidth - width, player.x - width * 0.16));
+      // When viewing a painting on desktop, keep Esra & Alihan nicely visible on the left side
+      if (modalOpen === "painting" && width > 900) {
+        const showcaseCam = Math.max(0, Math.min(layout.worldWidth - width, player.x - width * 0.13));
         cameraX += (showcaseCam - cameraX) * Math.min(1, dt * 6.0);
       }
       return;
@@ -830,7 +899,7 @@
 
   btnClosePainting.addEventListener("click", closePaintingModal);
   paintingModal.addEventListener("click", (e) => {
-    if (e.target === paintingModal) {
+    if (e.target === paintingModal || e.target.classList.contains("painting-showcase-group")) {
       closePaintingModal();
     }
   });
@@ -860,9 +929,14 @@
     }
   });
 
+  const muteSvgOn = document.getElementById("muteSvgOn");
+  const muteSvgOff = document.getElementById("muteSvgOff");
   btnMute.addEventListener("click", () => {
     const isMuted = window.SoundEngine.toggleMute();
-    btnMute.textContent = isMuted ? "🔇 Ses" : "🔊 Ses";
+    if (muteSvgOn && muteSvgOff) {
+      muteSvgOn.classList.toggle("hidden", isMuted);
+      muteSvgOff.classList.toggle("hidden", !isMuted);
+    }
   });
 
   btnOpenAlbumFromFinale.addEventListener("click", () => {
@@ -883,7 +957,7 @@
   document.getElementById("titleSubtitle").textContent = "Esra & Alihan";
   document.getElementById("titleYearBadge").textContent = `✦ ${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL ✦`;
   const titleTotalEl = document.getElementById("titleTotalMemories");
-  if (titleTotalEl) titleTotalEl.textContent = `🖼️ ${totalMemories} Anı`;
+  if (titleTotalEl) titleTotalEl.textContent = `${totalMemories} Anı`;
   window.GAME_CONFIG.finale.subheading = `12 Ay, ${totalMemories} Anı, Sonsuz Sevgi...`;
 
   window.SoundEngine.onTrackChange((info) => {
