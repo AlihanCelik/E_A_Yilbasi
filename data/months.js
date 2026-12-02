@@ -57,11 +57,20 @@ window.GAME_CONFIG = {
     },
   },
   finale: {
-    heading: "Mutlu Yıllar Sevgilim!",
-    subheading: "12 Ay, 60 Anı, Sonsuz Sevgi...",
-    letter:
-      "Seninle geçen her ay, hayatımın en güzel tablosu oldu. Karlı kış akşamlarından 8 Nisan'daki doğum gününe, yıldızlı yaz gecelerinden 29 Eylül'deki ilk yıl dönümümüze, 30 Ekim'den bu yılbaşı gecesine kadar elimi hiç bırakmadığın için teşekkür ederim. Yeni yılda da el ele, yan yana, nice güzel anılar biriktirmek dileğiyle... Seni çok seviyorum.",
-    signature: "Daima el ele — Esra & Alihan ♥",
+    eyebrow: "2026 → 2027 • YILBAŞI MEKTUBUM",
+    heading: "Mutlu Yıllar, Esra’m",
+    subheading: "12 Ay • 76 Anı • Tek Bir Hikaye",
+    salutation: "Canım Sevgilim Esra,",
+    paragraphs: [
+      "Az önce el ele yürüdüğümüz bu on iki ayın her bir karesine baktığımda, içimde kelimelere sığmayan kocaman bir şükür büyüyor. Ocak ayının karlı dağlarından ve buz tutmuş göl kıyısındaki o sıcacık bakışından, Şubat ve Mart’ın huzurlu akşamlarına kadar seninle geçirdiğim her gün, hayatıma bambaşka bir anlam kattı.",
+      "8 Nisan’da doğum gününü kutlarken yüzündeki o çocuksu ışıltı, Galata’nın ve Kuzguncuk’un sokaklarında elini sımsıkı tutarak yürümek, Mayıs’ın bahar kokusunu seninle içine çekmek... Hepsi dün gibi aklımda. Haziran’da mezuniyet gururumuzu paylaşmak, yağmurun altında sırılsıklam ıslanırken bile kahkahalarla şarkılara eşlik etmek, Temmuz ve Ağustos’un güneşli yollarında, çimenlerin üzerinde, boyalı ellerle ve bitmeyen sohbetlerle yazı yaşamak bana seninle her mevsimin ayrı güzel olduğunu öğretti.",
+      "Ve 29 Eylül... Birlikte ilk yılımızı geride bıraktığımız o akşam, sana bakarken kalbim hâlâ ilk günkü gibi hızlı atıyordu. 30 Ekim’de yeni yaşıma girerken yanımda gülümseyişini gördüğümde bir kez daha anladım: Hayatta alabileceğim en büyük hediye hiçbir pakete sığmaz, çünkü o zaten elimi tutan sensin.",
+      "Ama bu yılı benim için eşsiz kılan sadece büyük günler ya da özel kutlamalar değil; evde en doğal halimizle güldüğümüz akşamlar, anlamsız şakalaşmalarımız, karşılıklı içtiğimiz çaylar, yolda yürürken göz göze gelip durduk yere gülümsemelerimiz... Seninle en sıradan an bile ömür boyu saklamak isteyeceğim bir tabloya dönüşüyor.",
+      "Şimdi koca bir yılı anı defterimize sığdırıp yeni bir yıla adım atıyoruz. Önümüzdeki yılda da yeni şehirler görelim, yeni şarkılar biriktirelim, bazen yağmurda ıslanalım, bazen sıcacık bir odada sessizce birbirimize sarılalım. Nereye gidersek gidelim, hangi mevsimde olursak olalım, yürümek istediğim tek yol seninle el ele yürüdüğüm yol.",
+      "Hayatıma kattığın her renk, yüzüme kondurduğun her gülüş ve kalbime verdiğin bu eşsiz huzur için sana binlerce kez teşekkür ederim. İyi ki varsın, iyi ki benimsin, iyi ki her yeni yıla seninle giriyorum. Mutlu yıllar sevgilim; seni her geçen gün daha da çok seviyorum."
+    ],
+    signature: "Daima el ele, sonsuza dek senin",
+    signatureName: "Alihan ♥",
     music: {
       src: "music/finale.mp3",
       title: "Yılbaşı Finali",
@@ -959,7 +968,7 @@ window.MONTHS_DATA = [
     "slug": "aralik",
     "name": "Aralık",
     "season": "newyear",
-    "seasonLabel": "Yılbaşı Büyüsü",
+    "seasonLabel": "Yılın Anı Defteri • Yılbaşı",
     "weather": "snow_magic",
     "timeOfDay": "night",
     "palette": {
@@ -973,8 +982,8 @@ window.MONTHS_DATA = [
       "accent": "#ffd86b",
       "lampGlow": "rgba(255, 224, 128, 0.6)"
     },
-    "quoteTitle": "Aralık & Yılbaşı Gecesi...",
-    "quote": "Bir yılı daha el ele bitiriyoruz sevgilim. Yeni yılın bana verebileceği en büyük hediye zaten yanımda: Sensin.",
+    "quoteTitle": "Aralık • Koca Bir Yılın Anı Defteri...",
+    "quote": "Koca bir yıldan geriye kalan en güzel kareleri bu anı defterinde topladık. Her gülüşümüzde, her yolculuğumuzda, her sessiz akşamımızda hep sen varsın. Yeni yılın bana verebileceği en büyük hediye zaten yanımda: Sensin.",
     "music": {
       "src": "music/12-aralik.mp3",
       "title": "Aralık Şarkımız",
@@ -985,45 +994,171 @@ window.MONTHS_DATA = [
     "paintings": [
       {
         "id": "12-1",
-        "image": "photos/12-aralik-1.jpg",
-        "title": "Aralık • Tablo I",
-        "date": "Aralık",
+        "image": "photos/12-aralik-16.jpg",
+        "title": "Anı Defteri • Aynadaki Yansımamız",
+        "date": "Yılın Anı Defteri • 1 / 19",
         "caption": "Seni sevmek, yaşamanın en güzel biçimidir.",
         "artTheme": "holiday_lights",
         "poet": "Nazım Hikmet"
       },
       {
         "id": "12-2",
-        "image": "photos/12-aralik-2.jpg",
-        "title": "Aralık • Tablo II",
-        "date": "Aralık",
+        "image": "photos/12-aralik-7.jpg",
+        "title": "Anı Defteri • Saray Işıklarında Göz Göze",
+        "date": "Yılın Anı Defteri • 2 / 19",
+        "caption": "Gözlerinle bakınca dünya başka türlü güzelleşiyor.",
+        "artTheme": "christmas_tree",
+        "poet": "Özdemir Asaf"
+      },
+      {
+        "id": "12-3",
+        "image": "photos/12-aralik-17.jpg",
+        "title": "Anı Defteri • Palmiyeler & Minik Dostumuz",
+        "date": "Yılın Anı Defteri • 3 / 19",
+        "caption": "Seninle her anım bayram, her gülüşün bahar.",
+        "artTheme": "snow_walk",
+        "poet": "Cemal Süreya"
+      },
+      {
+        "id": "12-4",
+        "image": "photos/12-aralik-11.jpg",
+        "title": "Anı Defteri • Saha Kenarında Mola",
+        "date": "Yılın Anı Defteri • 4 / 19",
+        "caption": "Yan yana olunca en sıradan gün bile unutulmaz olur.",
+        "artTheme": "warm_coffee",
+        "poet": "Can Yücel"
+      },
+      {
+        "id": "12-5",
+        "image": "photos/12-aralik-9.jpg",
+        "title": "Anı Defteri • Güneşli Sahil Gülüşü",
+        "date": "Yılın Anı Defteri • 5 / 19",
+        "caption": "Gülüşün yüzüme vurduğunda bütün dünya aydınlanır.",
+        "artTheme": "holiday_lights",
+        "poet": "Turgut Uyar"
+      },
+      {
+        "id": "12-6",
+        "image": "photos/12-aralik-3.jpg",
+        "title": "Anı Defteri • Pembe Balon & Mutlu Tebessüm",
+        "date": "Yılın Anı Defteri • 6 / 19",
+        "caption": "Sevgiyle bakan iki göz, dünyanın en güzel manzarasıdır.",
+        "artTheme": "snow_walk",
+        "poet": "Sabahattin Ali"
+      },
+      {
+        "id": "12-7",
+        "image": "photos/12-aralik-8.jpg",
+        "title": "Anı Defteri • Mezuniyet Gururumuz",
+        "date": "Yılın Anı Defteri • 7 / 19",
+        "caption": "Seninle omuz omuza yürüdüğüm her yol güzeldir.",
+        "artTheme": "christmas_tree",
+        "poet": "Ahmed Arif"
+      },
+      {
+        "id": "12-8",
+        "image": "photos/12-aralik-10.jpg",
+        "title": "Anı Defteri • Yağmur Altında Konser",
+        "date": "Yılın Anı Defteri • 8 / 19",
+        "caption": "Seninle ıslanmak bile dünyanın en güzel şarkısıdır.",
+        "artTheme": "holiday_lights",
+        "poet": "Ümit Yaşar Oğuzcan"
+      },
+      {
+        "id": "12-9",
+        "image": "photos/12-aralik-13.jpg",
+        "title": "Anı Defteri • Sahne Işıkları Altında Biz",
+        "date": "Yılın Anı Defteri • 9 / 19",
+        "caption": "Kalbim senin adını her söylediğinde bir melodi başlar.",
+        "artTheme": "newyear_fireworks",
+        "poet": "Attila İlhan"
+      },
+      {
+        "id": "12-10",
+        "image": "photos/12-aralik-12.jpg",
+        "title": "Anı Defteri • Gece Işıklarında Deniz Kıyısı",
+        "date": "Yılın Anı Defteri • 10 / 19",
+        "caption": "Yıldızlar kadar çok değil, bir tek sensin gökyüzüm.",
+        "artTheme": "holiday_lights",
+        "poet": "Edip Cansever"
+      },
+      {
+        "id": "12-11",
+        "image": "photos/12-aralik-14.jpg",
+        "title": "Anı Defteri • Denize Karşı En İçten Kahkaha",
+        "date": "Yılın Anı Defteri • 11 / 19",
+        "caption": "Sen güldüğünde içimde bütün çiçekler aynı anda açar.",
+        "artTheme": "snow_walk",
+        "poet": "Orhan Veli"
+      },
+      {
+        "id": "12-12",
+        "image": "photos/12-aralik-15.jpg",
+        "title": "Anı Defteri • Mavi Dillerle Çocukça Neşe",
+        "date": "Yılın Anı Defteri • 12 / 19",
+        "caption": "Seninle çocuk gibi gülmek, ömrümün en tatlı hediyesi.",
+        "artTheme": "warm_coffee",
+        "poet": "Cahit Zarifoğlu"
+      },
+      {
+        "id": "12-13",
+        "image": "photos/12-aralik-1.jpg",
+        "title": "Anı Defteri • Evde En Doğal Halimiz",
+        "date": "Yılın Anı Defteri • 13 / 19",
         "caption": "Baktığım her yerde senin yüzün, tuttuğum her elde senin sıcaklığın.",
         "artTheme": "christmas_tree",
         "poet": "Turgut Uyar"
       },
       {
-        "id": "12-3",
-        "image": "photos/12-aralik-3.jpg",
-        "title": "Aralık • Tablo III",
-        "date": "Aralık",
-        "caption": "Gözlerinle bakınca dünya başka türlü güzelleşiyor.",
-        "artTheme": "snow_walk",
-        "poet": "Özdemir Asaf"
+        "id": "12-14",
+        "image": "photos/12-aralik-19.jpg",
+        "title": "Anı Defteri • Sıcacık Ev Akşamı",
+        "date": "Yılın Anı Defteri • 14 / 19",
+        "caption": "Seninle aynı çatı altında susmak bile aşktır.",
+        "artTheme": "warm_coffee",
+        "poet": "Şükrü Erbaş"
       },
       {
-        "id": "12-4",
-        "image": "photos/12-aralik-4.jpg",
-        "title": "Aralık • Tablo IV",
-        "date": "Aralık",
-        "caption": "Kalbinde ne taşıdığını ancak o kalbi en çok seven bilir.",
+        "id": "12-15",
+        "image": "photos/12-aralik-18.jpg",
+        "title": "Anı Defteri • Gün Batımında Şakalaşmalar",
+        "date": "Yılın Anı Defteri • 15 / 19",
+        "caption": "Hayat seninle hep biraz daha neşeli, hep biraz daha güzel.",
+        "artTheme": "holiday_lights",
+        "poet": "İlhan Berk"
+      },
+      {
+        "id": "12-16",
+        "image": "photos/12-aralik-5.jpg",
+        "title": "Anı Defteri • Çay & Tatlı Sohbetimiz",
+        "date": "Yılın Anı Defteri • 16 / 19",
+        "caption": "Bir fincan çay, bir de sen; dünyadan başka ne isterim.",
         "artTheme": "warm_coffee",
+        "poet": "Bedri Rahmi Eyüboğlu"
+      },
+      {
+        "id": "12-17",
+        "image": "photos/12-aralik-6.jpg",
+        "title": "Anı Defteri • Çiçeklerin En Güzeline",
+        "date": "Yılın Anı Defteri • 17 / 19",
+        "caption": "Dünyanın bütün çiçekleri toplansa, bir gülüşüne denk olmaz.",
+        "artTheme": "christmas_tree",
+        "poet": "Sezai Karakoç"
+      },
+      {
+        "id": "12-18",
+        "image": "photos/12-aralik-4.jpg",
+        "title": "Anı Defteri • Tek Mum, Bin Dilek",
+        "date": "Yılın Anı Defteri • 18 / 19",
+        "caption": "Kalbinde ne taşıdığını ancak o kalbi en çok seven bilir.",
+        "artTheme": "holiday_lights",
         "poet": "Cahit Zarifoğlu"
       },
       {
-        "id": "12-5",
-        "image": "photos/12-aralik-5.jpg",
-        "title": "Aralık • Tablo V",
-        "date": "Aralık",
+        "id": "12-19",
+        "image": "photos/12-aralik-2.jpg",
+        "title": "Anı Defteri • El Ele Yeni Yıla Doğru",
+        "date": "Yılın Anı Defteri • 19 / 19",
         "caption": "Sen benim en güzel şiirimsin; gözlerin ise en derin dizesi.",
         "artTheme": "newyear_fireworks",
         "poet": "Cemal Süreya"

@@ -188,18 +188,79 @@
       </div>
     </div>
 
-    <!-- Yılbaşı Finali Modalı -->
-    <div id="finaleModal" class="modal-overlay" role="dialog" aria-modal="true">
-      <div class="finale-card">
-        <div class="year-badge">✨ MUTLU YILLAR ✨</div>
-        <h2 id="finaleHeading">Mutlu Yıllar Sevgilim!</h2>
-        <p id="finaleSubheading" class="finale-sub">12 Ay, 60 Anı, Sonsuz Sevgi...</p>
-        <p id="finaleLetter" class="finale-letter"></p>
-        <p id="finaleSignature" class="finale-sig"></p>
-        <div class="finale-actions">
-          <button id="btnOpenAlbumFromFinale" class="btn-primary">Anılar Albümünü Aç 🖼️</button>
-          <button id="btnRestartFromFinale" class="btn-secondary">Baştan Oyna ↺</button>
-        </div>
+    <!-- Yılbaşı Finali — Hatıra Mektubu & Koleksiyon Ekranı -->
+    <div id="finaleModal" class="modal-overlay finale-overlay" role="dialog" aria-modal="true" aria-label="Yılbaşı Mektubu">
+      <div class="finale-spread">
+        <!-- Sol Vitrin: Başlık, Hatıra Polaroid Yelpazesi, Özel Günler & Butonlar -->
+        <aside class="finale-showcase">
+          <div class="finale-showcase-top">
+            <span id="finaleEyebrow" class="finale-eyebrow">2026 → 2027 • YILBAŞI MEKTUBUM</span>
+            <h2 id="finaleHeading">Mutlu Yıllar, Esra’m</h2>
+            <p id="finaleSubheading" class="finale-sub">12 Ay • 76 Anı • Tek Bir Hikaye</p>
+          </div>
+
+          <div class="finale-collage" aria-hidden="true">
+            <figure class="fin-pol fp-1">
+              <img src="photos/04-nisan-2.jpg" alt="" />
+              <figcaption>8 Nisan</figcaption>
+            </figure>
+            <figure class="fin-pol fp-2">
+              <img src="photos/09-eylul-2.jpg" alt="" />
+              <figcaption>29 Eylül</figcaption>
+            </figure>
+            <figure class="fin-pol fp-3">
+              <img src="photos/12-aralik-2.jpg" alt="" />
+              <figcaption>Yeni Yıla</figcaption>
+            </figure>
+            <img src="assets/couple-upper.png" alt="Esra & Alihan" class="finale-couple-art" />
+          </div>
+
+          <div class="finale-milestones" aria-hidden="true">
+            <span class="fm-chip"><em>08 Nis</em> Doğum Günün</span>
+            <span class="fm-chip"><em>29 Eyl</em> 1. Yılımız</span>
+            <span class="fm-chip"><em>30 Eki</em> En Güzel Hediyem</span>
+          </div>
+
+          <div class="finale-actions">
+            <button id="btnOpenAlbumFromFinale" class="btn-primary finale-btn-main">
+              <svg class="hud-svg finale-svg-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <circle cx="8.5" cy="9.5" r="1.5" />
+                <path d="M21 15l-5-5L5 20" />
+              </svg>
+              <span>Anılar Albümünü Aç</span>
+            </button>
+            <button id="btnRestartFromFinale" class="btn-secondary finale-btn-sub">
+              <svg class="hud-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Baştan Gez</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Sağ Sayfa: Krem Keten El Yazısı Yılbaşı Mektubu & Balmumu Mühür -->
+        <article class="finale-paper">
+          <div class="paper-inner-border" aria-hidden="true"></div>
+          <div class="paper-header">
+            <div class="paper-meta">
+              <span class="paper-date">31 ARALIK • YILBAŞI GECESİ</span>
+              <span id="finaleSalutation" class="paper-salutation">Canım Sevgilim Esra,</span>
+            </div>
+            <div class="wax-seal" aria-hidden="true" title="Esra & Alihan">
+              <span class="wax-seal-ring">E ♥ A</span>
+            </div>
+          </div>
+
+          <div id="finaleLetter" class="finale-letter-body"></div>
+
+          <footer class="paper-footer">
+            <div class="paper-divider" aria-hidden="true"><span>✦</span></div>
+            <p id="finaleSignature" class="finale-sig"></p>
+            <p id="finaleSignatureName" class="finale-sig-name"></p>
+          </footer>
+        </article>
       </div>
     </div>
 

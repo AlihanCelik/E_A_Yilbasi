@@ -5,11 +5,12 @@
 (function () {
   const STORAGE_KEY = "esra_alihan_yilbasi_progress_v1";
 
-  // Dynamic world layout per month so months can have 5, 8, or any number of paintings seamlessly!
+  // Dynamic world layout per month so months can have 4, 5, 8, or 19 scrapbook paintings seamlessly!
   function getMonthLayout(month) {
     const count = (month && month.paintings && month.paintings.length) || 5;
-    const spacing = 620;
-    const firstX = 600;
+    const isDense = count > 10;
+    const spacing = isDense ? 480 : 620;
+    const firstX = isDense ? 520 : 600;
     const paintingXs = [];
     for (let i = 0; i < count; i++) {
       paintingXs.push(firstX + i * spacing);
@@ -17,17 +18,19 @@
     const gateX = firstX + (count - 1) * spacing + 400;
     const worldWidth = gateX + 200;
 
-    const treeXs = [90, 340];
+    const treeXs = [90, 320];
     for (let i = 0; i < count; i++) {
       const base = firstX + i * spacing;
-      treeXs.push(base + 270);
-      if (i < count - 1) treeXs.push(base + 440);
+      treeXs.push(base + Math.round(spacing * 0.48));
+      if (!isDense && i < count - 1) treeXs.push(base + 440);
     }
     treeXs.push(gateX + 110);
 
     const lampXs = [220];
     for (let i = 0; i < count; i++) {
-      lampXs.push(firstX + i * spacing + 160);
+      if (!isDense || i % 2 === 0 || i === count - 1) {
+        lampXs.push(firstX + i * spacing + Math.round(spacing * 0.34));
+      }
     }
     lampXs.push(gateX + 80);
 
@@ -68,10 +71,13 @@
   const reminderToast = document.getElementById("reminderToast");
 
   const finaleModal = document.getElementById("finaleModal");
+  const finaleEyebrow = document.getElementById("finaleEyebrow");
   const finaleHeading = document.getElementById("finaleHeading");
   const finaleSubheading = document.getElementById("finaleSubheading");
+  const finaleSalutation = document.getElementById("finaleSalutation");
   const finaleLetter = document.getElementById("finaleLetter");
   const finaleSignature = document.getElementById("finaleSignature");
+  const finaleSignatureName = document.getElementById("finaleSignatureName");
   const btnOpenAlbumFromFinale = document.getElementById("btnOpenAlbumFromFinale");
   const btnRestartFromFinale = document.getElementById("btnRestartFromFinale");
 
@@ -253,7 +259,7 @@
   }
 
   function updateFireworks(dt) {
-    if (isFinaleScene || (getCurrentMonth().id === 12 && player.x > 2600)) {
+    if (isFinaleScene || (getCurrentMonth().id === 12 && player.x > Math.max(2400, layout.gateX - 2400))) {
       fireworkCooldown -= dt;
       if (fireworkCooldown <= 0) {
         spawnFireworkBurst();
@@ -277,15 +283,27 @@
     hudSeasonLabel.textContent = month.seasonLabel;
     hudMonthIndex.textContent = `${month.id} / 12`;
 
-    // Update painting progress jewel dots
+    // Update painting progress indicator (jewel dots for <=10, sleek gold bar + counter for large scrapbook months)
     hudPips.innerHTML = "";
-    month.paintings.forEach((p) => {
-      const viewed = viewedPaintings.has(p.id);
-      const pip = document.createElement("span");
-      pip.className = "pip" + (viewed ? " viewed" : "");
-      pip.title = p.title;
-      hudPips.appendChild(pip);
-    });
+    const total = month.paintings.length;
+    if (total > 10) {
+      const viewedCount = month.paintings.filter((p) => viewedPaintings.has(p.id)).length;
+      const pct = Math.round((viewedCount / total) * 100);
+      hudPips.classList.add("hud-pips-compact");
+      hudPips.innerHTML = `
+        <span class="hud-bar-track" aria-hidden="true"><span class="hud-bar-fill" style="width:${pct}%"></span></span>
+        <span class="hud-bar-count">${viewedCount} / ${total}</span>
+      `;
+    } else {
+      hudPips.classList.remove("hud-pips-compact");
+      month.paintings.forEach((p) => {
+        const viewed = viewedPaintings.has(p.id);
+        const pip = document.createElement("span");
+        pip.className = "pip" + (viewed ? " viewed" : "");
+        pip.title = p.title;
+        hudPips.appendChild(pip);
+      });
+    }
   }
 
   function showToast(message) {
@@ -408,7 +426,7 @@
       const nextMonth = window.MONTHS_DATA[month.id];
       btnNextMonth.textContent = `${nextMonth.name} Ayına Geç →`;
     } else {
-      btnNextMonth.textContent = "Yılbaşı Sürprizini Aç ✨";
+      btnNextMonth.textContent = "Yılbaşı Mektubunu Aç →";
     }
 
     quoteModal.classList.add("open");
@@ -431,10 +449,27 @@
     isFinaleScene = true;
     modalOpen = "finale";
     const f = window.GAME_CONFIG.finale;
+    const totalCount = window.MONTHS_DATA.reduce((sum, m) => sum + m.paintings.length, 0);
+
+    if (finaleEyebrow && f.eyebrow) finaleEyebrow.textContent = f.eyebrow;
     finaleHeading.textContent = f.heading;
-    finaleSubheading.textContent = f.subheading;
-    finaleLetter.textContent = f.letter;
-    finaleSignature.textContent = f.signature;
+    finaleSubheading.textContent = `12 Ay • ${totalCount} Anı • Tek Bir Hikaye`;
+    if (finaleSalutation && f.salutation) finaleSalutation.textContent = f.salutation;
+
+    finaleLetter.innerHTML = "";
+    const paragraphs = Array.isArray(f.paragraphs)
+      ? f.paragraphs
+      : String(f.letter || "").split(/\n+/).filter(Boolean);
+    paragraphs.forEach((text) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      finaleLetter.appendChild(p);
+    });
+    finaleLetter.scrollTop = 0;
+
+    finaleSignature.textContent = f.signature || "";
+    if (finaleSignatureName) finaleSignatureName.textContent = f.signatureName || "";
+
     finaleModal.classList.add("open");
     if (f.music && f.music.src) {
       window.SoundEngine.playMonthMusic({ id: 12, name: "Yılbaşı Finali", music: f.music }, { keepCurrentOnError: true });
