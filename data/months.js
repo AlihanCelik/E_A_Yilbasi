@@ -21,7 +21,7 @@ window.GAME_CONFIG = {
   subtitle: "Esra & Alihan • Yılbaşı Özel",
   yearLabel: "2026 → 2027",
   couple: {
-    upperSprite: "assets/couple-upper.png",
+    upperSprite: "assets/couple-upper.png?v=2",
     fullSprite: "assets/couple-full.png",
     partner1: {
       name: "Esra",
