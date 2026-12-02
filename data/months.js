@@ -910,8 +910,8 @@ window.MONTHS_DATA = [
     "quote": "Sisli ve serin Kasım akşamlarında bile kalbimin en parlak ışığı sensin.",
     "music": {
       "src": "music/11-kasim.mp3",
-      "title": "Kasım Şarkımız",
-      "artist": "",
+      "title": "Aşk",
+      "artist": "Gökhan Türkmen",
       "volume": 0.65,
       "startAt": 0
     },
@@ -919,7 +919,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-1",
         "image": "photos/11-kasim-1.jpg",
-        "title": "Kasım • Tablo I",
+        "title": "Kasım • Sıcak Akşam Gülüşü",
         "date": "Kasım",
         "caption": "Aşkın gözleri kör değildir; aksine sevdiğini herkesten güzel görür.",
         "artTheme": "rainy_window",
@@ -928,7 +928,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-2",
         "image": "photos/11-kasim-2.jpg",
-        "title": "Kasım • Tablo II",
+        "title": "Kasım • Cam Kenarında Baş Başa",
         "date": "Kasım",
         "caption": "Bana seni sevmek yakışır; sana da hep gülümsemek.",
         "artTheme": "lantern_bridge",
@@ -937,7 +937,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-3",
         "image": "photos/11-kasim-3.jpg",
-        "title": "Kasım • Tablo III",
+        "title": "Kasım • Yolda En Tatlı Şımarıklık",
         "date": "Kasım",
         "caption": "Sen yanımda olunca kalbimde kocaman bir bahar açıyor.",
         "artTheme": "cozy_books",
@@ -946,20 +946,11 @@ window.MONTHS_DATA = [
       {
         "id": "11-4",
         "image": "photos/11-kasim-4.jpg",
-        "title": "Kasım • Tablo IV",
+        "title": "Kasım • Sonbahar Güneşinde Biz",
         "date": "Kasım",
         "caption": "İçimdeki bütün güzel şeylerin sebebi sensin.",
         "artTheme": "warm_coffee",
         "poet": "Sabahattin Ali"
-      },
-      {
-        "id": "11-5",
-        "image": "photos/11-kasim-5.jpg",
-        "title": "Kasım • Tablo V",
-        "date": "Kasım",
-        "caption": "Seninle her akşam bir masal gibi başlar, hiç bitmez.",
-        "artTheme": "lantern_night",
-        "poet": "Attila İlhan"
       }
     ]
   },
