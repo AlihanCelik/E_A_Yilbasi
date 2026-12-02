@@ -756,58 +756,58 @@ window.MONTHS_DATA = [
     "quote": "29 Eylül'de başlayan hikayemiz bir yılı geride bıraktı ama sana olan heyecanım ilk günkü gibi taze. İlk yıl dönümümüz kutlu olsun sevgilim, nice ömür boyu yıl dönümlerine...",
     "music": {
       "src": "music/09-eylul.mp3",
-      "title": "Eylül Şarkımız",
-      "artist": "",
+      "title": "Eylül Akşamı",
+      "artist": "Pilli Bebek",
       "volume": 0.65,
       "startAt": 0
     },
     "paintings": [
       {
         "id": "09-1",
-        "image": "photos/09-eylul-1.jpg",
-        "title": "Eylül • Tablo I",
+        "image": "photos/09-eylul-3.jpg",
+        "title": "Eylül • Sonbahar Güneşinde Biz",
         "date": "Eylül",
         "caption": "Seninle her yer vatan, seninle her mevsim bahar.",
-        "artTheme": "autumn_lane",
-        "poet": "Sezai Karakoç"
+        "poet": "Sezai Karakoç",
+        "artTheme": "autumn_lane"
       },
       {
         "id": "09-2",
-        "image": "photos/09-eylul-2.jpg",
-        "title": "Eylül • Tablo II",
+        "image": "photos/09-eylul-4.jpg",
+        "title": "Eylül • Tablomuzu Tamamlarken",
         "date": "Eylül",
         "caption": "İnsan bir kez sevdi mi, bütün mevsimler o olur.",
-        "artTheme": "park_bench",
-        "poet": "Cahit Zarifoğlu"
+        "poet": "Cahit Zarifoğlu",
+        "artTheme": "park_bench"
       },
       {
         "id": "09-3",
-        "image": "photos/09-eylul-3.jpg",
-        "title": "Eylül • Tablo III",
+        "image": "photos/09-eylul-5.jpg",
+        "title": "Eylül • Huzurlu Bir Eylül Günü",
         "date": "Eylül",
         "caption": "Tek hecelik aşk: Sen.",
-        "artTheme": "autumn_tea",
-        "poet": "Cemal Safi"
+        "poet": "Cemal Safi",
+        "artTheme": "autumn_tea"
       },
       {
         "id": "09-4",
-        "image": "photos/09-eylul-4.jpg",
-        "title": "Eylül • Tablo IV",
+        "image": "photos/09-eylul-1.jpg",
+        "title": "Eylül • Yıl Dönümü Akşamı",
         "date": "Eylül",
         "caption": "Öyle güzelsin ki, baktıkça ömrüm uzuyor.",
-        "artTheme": "golden_hour",
-        "poet": "Ahmed Arif"
+        "poet": "Ahmed Arif",
+        "artTheme": "golden_hour"
       },
       {
         "id": "09-5",
-        "image": "photos/09-eylul-5.jpg",
+        "image": "photos/09-eylul-2.jpg",
         "title": "29 Eylül • İlk Yıl Dönümümüz ♥",
         "date": "29 Eylül • 1. Yıl Dönümü",
         "caption": "Tesadüf seni önüme çıkarmasaydı, her şeyden habersiz yaşayıp gidecektim.",
+        "poet": "Sabahattin Ali",
         "artTheme": "anniversary_hearts",
         "isSpecial": true,
-        "specialBadge": "♥ 29 Eylül",
-        "poet": "Sabahattin Ali"
+        "specialBadge": "♥ 29 Eylül"
       }
     ]
   },
@@ -841,8 +841,8 @@ window.MONTHS_DATA = [
     "quote": "30 Ekim'de yeni bir yaşa girerken dilediğim tek şey, bundan sonraki bütün yaşlarımda elimi senin tutman. En güzel hediyem sensin.",
     "music": {
       "src": "music/10-ekim.mp3",
-      "title": "Ekim Şarkımız",
-      "artist": "",
+      "title": "Kırmızı Vosvos",
+      "artist": "Böyleyken Böyle",
       "volume": 0.65,
       "startAt": 0
     },
@@ -850,7 +850,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-1",
         "image": "photos/10-ekim-1.jpg",
-        "title": "Ekim • Tablo I",
+        "title": "Ekim • Aynadaki Yansımamız",
         "date": "Ekim",
         "caption": "Seninle geçen her gün, ömrümün en güzel şiiri.",
         "artTheme": "maple_tree",
@@ -859,7 +859,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-2",
         "image": "photos/10-ekim-2.jpg",
-        "title": "Ekim • Tablo II",
+        "title": "Ekim • Şehre Karşı En Tatlı Öpücük",
         "date": "Ekim",
         "caption": "Sen benim yazdığım en güzel şiir, yaşadığım en güzel aşksın.",
         "artTheme": "cozy_street",
@@ -868,24 +868,15 @@ window.MONTHS_DATA = [
       {
         "id": "10-3",
         "image": "photos/10-ekim-3.jpg",
-        "title": "Ekim • Tablo III",
+        "title": "Ekim • Sımsıkı Sarıldığımız Akşam",
         "date": "Ekim",
-        "caption": "Hayatta en büyük mutluluk, sevildiğimizi bilmektir.",
+        "caption": "İnsanın insana verebileceği en güzel şey, kalbinin sıcaklığıdır.",
         "artTheme": "autumn_moon",
-        "poet": "Victor Hugo"
+        "poet": "Şükrü Erbaş"
       },
       {
         "id": "10-4",
         "image": "photos/10-ekim-4.jpg",
-        "title": "Ekim • Tablo IV",
-        "date": "Ekim",
-        "caption": "İnsanın insana verebileceği en güzel şey, kalbinin sıcaklığıdır.",
-        "artTheme": "warm_coffee",
-        "poet": "Şükrü Erbaş"
-      },
-      {
-        "id": "10-5",
-        "image": "photos/10-ekim-5.jpg",
         "title": "30 Ekim • Alihan'ın Doğum Günü 🎉",
         "date": "30 Ekim • Alihan'ın Doğum Günü",
         "caption": "Aşk, birbirine bakmak değil, birlikte aynı yöne bakmaktır.",
