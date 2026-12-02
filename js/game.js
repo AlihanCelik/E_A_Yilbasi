@@ -74,7 +74,9 @@
   const finaleEyebrow = document.getElementById("finaleEyebrow");
   const finaleHeading = document.getElementById("finaleHeading");
   const finaleSubheading = document.getElementById("finaleSubheading");
+  const finalePaperDate = document.getElementById("finalePaperDate");
   const finaleSalutation = document.getElementById("finaleSalutation");
+  const finalePaperScroll = document.getElementById("finalePaperScroll");
   const finaleLetter = document.getElementById("finaleLetter");
   const finaleSignature = document.getElementById("finaleSignature");
   const finaleSignatureName = document.getElementById("finaleSignatureName");
@@ -454,6 +456,7 @@
     if (finaleEyebrow && f.eyebrow) finaleEyebrow.textContent = f.eyebrow;
     finaleHeading.textContent = f.heading;
     finaleSubheading.textContent = `12 Ay • ${totalCount} Anı • Tek Bir Hikaye`;
+    if (finalePaperDate && f.paperDate) finalePaperDate.textContent = f.paperDate;
     if (finaleSalutation && f.salutation) finaleSalutation.textContent = f.salutation;
 
     finaleLetter.innerHTML = "";
@@ -465,7 +468,7 @@
       p.textContent = text;
       finaleLetter.appendChild(p);
     });
-    finaleLetter.scrollTop = 0;
+    if (finalePaperScroll) finalePaperScroll.scrollTop = 0;
 
     finaleSignature.textContent = f.signature || "";
     if (finaleSignatureName) finaleSignatureName.textContent = f.signatureName || "";
@@ -995,7 +998,13 @@
   document.getElementById("titleSubtitle").textContent = "Esra & Alihan";
   const yearTextEl = document.getElementById("titleYearText");
   if (yearTextEl) yearTextEl.textContent = `${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL`;
-  window.GAME_CONFIG.finale.subheading = `12 Ay, ${totalMemories} Anı, Sonsuz Sevgi...`;
+  if (window.MEKTUPLAR && window.MEKTUPLAR.giris) {
+    const descEl = document.getElementById("titleDesc");
+    const epiEl = document.getElementById("titleEpigraph");
+    if (descEl && window.MEKTUPLAR.giris.aciklama) descEl.textContent = window.MEKTUPLAR.giris.aciklama;
+    if (epiEl && window.MEKTUPLAR.giris.not) epiEl.textContent = `“${window.MEKTUPLAR.giris.not}”`;
+  }
+  window.GAME_CONFIG.finale.subheading = `12 Ay • ${totalMemories} Anı • Tek Bir Hikaye`;
 
   window.SoundEngine.onTrackChange((info) => {
     if (!info || !info.title) {

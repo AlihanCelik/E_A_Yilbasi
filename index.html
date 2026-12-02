@@ -30,11 +30,11 @@
           <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
           <p id="titleSubtitle" class="title-couple-sig">Esra &amp; Alihan</p>
 
-          <p class="title-desc">
+          <p id="titleDesc" class="title-desc">
             El ele yürüdüğümüz 12 ay, en güzel anılarımız, şarkılarımız ve her ayın sonunda seni bekleyen sözlerle dolu yılbaşı hikayemiz.
           </p>
 
-          <blockquote class="title-epigraph">
+          <blockquote id="titleEpigraph" class="title-epigraph">
             “Bir yılı daha el ele bitiriyoruz; yeni yılın bana vereceği en güzel hediye zaten yanımda: Sensin.”
           </blockquote>
 
@@ -245,7 +245,7 @@
           <div class="paper-inner-border" aria-hidden="true"></div>
           <div class="paper-header">
             <div class="paper-meta">
-              <span class="paper-date">31 ARALIK • YILBAŞI GECESİ</span>
+              <span id="finalePaperDate" class="paper-date">31 ARALIK • YILBAŞI GECESİ</span>
               <span id="finaleSalutation" class="paper-salutation">Canım Sevgilim Esra,</span>
             </div>
             <div class="wax-seal" aria-hidden="true" title="Esra & Alihan">
@@ -253,13 +253,15 @@
             </div>
           </div>
 
-          <div id="finaleLetter" class="finale-letter-body"></div>
+          <div id="finalePaperScroll" class="paper-scroll">
+            <div id="finaleLetter" class="finale-letter-body"></div>
 
-          <footer class="paper-footer">
-            <div class="paper-divider" aria-hidden="true"><span>✦</span></div>
-            <p id="finaleSignature" class="finale-sig"></p>
-            <p id="finaleSignatureName" class="finale-sig-name"></p>
-          </footer>
+            <footer class="paper-footer">
+              <div class="paper-divider" aria-hidden="true"><span>✦</span></div>
+              <p id="finaleSignature" class="finale-sig"></p>
+              <p id="finaleSignatureName" class="finale-sig-name"></p>
+            </footer>
+          </div>
         </article>
       </div>
     </div>
@@ -305,6 +307,7 @@
     </div>
 
     <script src="data/months.js"></script>
+    <script src="data/mektuplar.js"></script>
     <script src="js/audio.js"></script>
     <script src="js/artworks.js"></script>
     <script src="js/renderer.js"></script>
