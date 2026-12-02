@@ -588,16 +588,25 @@ window.MONTHS_DATA = [
     "quote": "Deniz kıyısındaki en güzel gün batımı bile, senin gözlerindeki ışıltıyla yarışamaz.",
     "music": {
       "src": "music/07-temmuz.mp3",
-      "title": "Temmuz Şarkımız",
-      "artist": "",
+      "title": "Küskün Yengeç",
+      "artist": "Narda Afrika",
       "volume": 0.65,
       "startAt": 0
     },
     "paintings": [
       {
+        "id": "07-0",
+        "image": "photos/07-temmuz-0.jpg",
+        "title": "Temmuz • El Ele Yeni Yolculuğa Merhaba",
+        "date": "Temmuz",
+        "caption": "Seninle her yolculuk bir masal; elin elimde oldukça bütün yollar güzel.",
+        "poet": "Cemal Süreya",
+        "artTheme": "summer_sun"
+      },
+      {
         "id": "07-1",
         "image": "photos/07-temmuz-1.jpg",
-        "title": "Temmuz • Tablo I",
+        "title": "Temmuz • Tatlı Bir Donut Molası",
         "date": "Temmuz",
         "caption": "Karadutum, çatal karam, çingenem; daha nem olacaktın bir tanem.",
         "artTheme": "beach_sunset",
@@ -606,7 +615,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-2",
         "image": "photos/07-temmuz-2.jpg",
-        "title": "Temmuz • Tablo II",
+        "title": "Temmuz • Kırmızı Klasikler ve Biz",
         "date": "Temmuz",
         "caption": "Sen benim sarhoşluğumsun; ne ayıldım, ne ayılabilirim, ne ayılmak isterim.",
         "artTheme": "ice_cream",
@@ -615,7 +624,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-3",
         "image": "photos/07-temmuz-3.jpg",
-        "title": "Temmuz • Tablo III",
+        "title": "Temmuz • Gözlükleri Değiş Tokuş",
         "date": "Temmuz",
         "caption": "Ne kadar yaşarsan yaşa, sevdiğin kadardır ömrün.",
         "artTheme": "pier_evening",
@@ -624,7 +633,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-4",
         "image": "photos/07-temmuz-4.jpg",
-        "title": "Temmuz • Tablo IV",
+        "title": "Temmuz • Ahşap Çatı Katında Göz Göze",
         "date": "Temmuz",
         "caption": "Seninle yan yana olmak, masmavi bir denize karşı uyanmak gibi.",
         "artTheme": "sailboat",
@@ -633,7 +642,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-5",
         "image": "photos/07-temmuz-5.jpg",
-        "title": "Temmuz • Tablo V",
+        "title": "Temmuz • Minik Ördeğimizle Selfie",
         "date": "Temmuz",
         "caption": "Bir gün değil, her gün yeniden aşık oluyorum sana.",
         "artTheme": "golden_hour",
@@ -664,8 +673,8 @@ window.MONTHS_DATA = [
     "quote": "Gökyüzünden bir yıldız kaysa dileyeceğim tek şey belli: Her mevsimi seninle yaşamak.",
     "music": {
       "src": "music/08-agustos.mp3",
-      "title": "Ağustos Şarkımız",
-      "artist": "",
+      "title": "Ne Güzel Güldün",
+      "artist": "Pinhâni",
       "volume": 0.65,
       "startAt": 0
     },
@@ -673,7 +682,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-1",
         "image": "photos/08-agustos-1.jpg",
-        "title": "Ağustos • Tablo I",
+        "title": "Ağustos • Çimenlerde Yaz Güneşi",
         "date": "Ağustos",
         "caption": "Yüreğim hep sende durur; her atışı senin adını fısıldar.",
         "artTheme": "starry_sky",
@@ -682,7 +691,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-2",
         "image": "photos/08-agustos-2.jpg",
-        "title": "Ağustos • Tablo II",
+        "title": "Ağustos • Ellerinin Arasında Huzur",
         "date": "Ağustos",
         "caption": "Sana söylemek istediğim en güzel söz: henüz söylememiş olduğum sözdür.",
         "artTheme": "moon_lake",
@@ -691,7 +700,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-3",
         "image": "photos/08-agustos-3.jpg",
-        "title": "Ağustos • Tablo III",
+        "title": "Ağustos • Altın Saatte Yanak Yanağa",
         "date": "Ağustos",
         "caption": "İnsan sevdiğini gözlerinden tanır, karanlıkta bile.",
         "artTheme": "campfire",
@@ -700,7 +709,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-4",
         "image": "photos/08-agustos-4.jpg",
-        "title": "Ağustos • Tablo IV",
+        "title": "Ağustos • Kedili Tuval & Boyalı Burun",
         "date": "Ağustos",
         "caption": "Gece yıldızlara bak; gülen bir yıldız görürsen bil ki sana gülümsüyorum.",
         "artTheme": "heart_moon",
@@ -709,7 +718,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-5",
         "image": "photos/08-agustos-5.jpg",
-        "title": "Ağustos • Tablo V",
+        "title": "Ağustos • Mavi Örtüde Yaz Pikniği",
         "date": "Ağustos",
         "caption": "Seni, nasıl ve ne zaman başladığını bilmeden, doğrudan ve tereddütsüz seviyorum.",
         "artTheme": "starry_sky",

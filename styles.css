@@ -1417,6 +1417,10 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.album-photos.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .album-item {
   position: relative;
   border-radius: 16px;

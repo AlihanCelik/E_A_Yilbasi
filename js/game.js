@@ -510,7 +510,13 @@
           </div>
           <p class="album-quote">“${m.quote}”</p>
         </div>
-        <div class="album-photos ${m.paintings.length === 8 || m.paintings.length === 4 ? "cols-4" : ""}"></div>
+        <div class="album-photos ${
+          m.paintings.length === 8 || m.paintings.length === 4
+            ? "cols-4"
+            : m.paintings.length === 6 || m.paintings.length === 3
+            ? "cols-3"
+            : ""
+        }"></div>
       `;
       const row = section.querySelector(".album-photos");
       m.paintings.forEach((p) => {
