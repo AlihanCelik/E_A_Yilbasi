@@ -613,11 +613,6 @@
 
     if (!started || modalOpen) {
       player.vx = 0;
-      // When viewing a painting on desktop, keep Esra & Alihan nicely visible on the left side
-      if (modalOpen === "painting" && width > 900) {
-        const showcaseCam = Math.max(0, Math.min(layout.worldWidth - width, player.x - width * 0.13));
-        cameraX += (showcaseCam - cameraX) * Math.min(1, dt * 6.0);
-      }
       return;
     }
 
@@ -741,16 +736,18 @@
       R.drawMonthGate(ctx, gateScreenX, groundY, month, allViewed, started && player.nearGate, time);
     }
 
-    // Hand-holding couple characters!
-    R.drawCouple(
-      ctx,
-      player.x - cameraX,
-      groundY,
-      player,
-      month,
-      time,
-      window.GAME_CONFIG.couple
-    );
+    // Hand-holding couple characters (hidden in background while speaking beside zoomed painting on desktop)
+    if (!(modalOpen === "painting" && width > 1020)) {
+      R.drawCouple(
+        ctx,
+        player.x - cameraX,
+        groundY,
+        player,
+        month,
+        time,
+        window.GAME_CONFIG.couple
+      );
+    }
 
     // Weather particles & fireworks
     R.drawWeatherParticles(ctx, particles, month, time);
@@ -899,7 +896,7 @@
 
   btnClosePainting.addEventListener("click", closePaintingModal);
   paintingModal.addEventListener("click", (e) => {
-    if (e.target === paintingModal || e.target.classList.contains("painting-showcase-group")) {
+    if (e.target === paintingModal) {
       closePaintingModal();
     }
   });
@@ -955,9 +952,8 @@
   const totalMemories = window.MONTHS_DATA.reduce((sum, m) => sum + m.paintings.length, 0);
   document.getElementById("titleHeading").textContent = window.GAME_CONFIG.title;
   document.getElementById("titleSubtitle").textContent = "Esra & Alihan";
-  document.getElementById("titleYearBadge").textContent = `✦ ${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL ✦`;
-  const titleTotalEl = document.getElementById("titleTotalMemories");
-  if (titleTotalEl) titleTotalEl.textContent = `${totalMemories} Anı`;
+  const yearTextEl = document.getElementById("titleYearText");
+  if (yearTextEl) yearTextEl.textContent = `${window.GAME_CONFIG.yearLabel} • YILBAŞI ÖZEL`;
   window.GAME_CONFIG.finale.subheading = `12 Ay, ${totalMemories} Anı, Sonsuz Sevgi...`;
 
   window.SoundEngine.onTrackChange((info) => {

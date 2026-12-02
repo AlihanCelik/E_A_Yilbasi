@@ -15,69 +15,63 @@
   <body>
     <canvas id="gameCanvas"></canvas>
 
-    <!-- Giriş Ekranı -->
+    <!-- Giriş Ekranı — Modern Widescreen Editorial Hero -->
     <div id="titleScreen" class="title-screen">
-      <!-- Üst yılbaşı ışık dizisi -->
-      <div class="title-garland" aria-hidden="true">
-        <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span>
-        <span class="bulb b4"></span><span class="bulb b1"></span><span class="bulb b2"></span>
-        <span class="bulb b3"></span><span class="bulb b4"></span><span class="bulb b1"></span>
-        <span class="bulb b2"></span><span class="bulb b3"></span><span class="bulb b4"></span>
-      </div>
+      <div class="title-stage">
+        <div class="title-stage-glow" aria-hidden="true"></div>
 
-      <!-- Arka plan yumuşak parıltılar -->
-      <div class="title-sparkles" aria-hidden="true">
-        <span class="sp sp1">✦</span>
-        <span class="sp sp2">♥</span>
-        <span class="sp sp3">✦</span>
-        <span class="sp sp4">✧</span>
-        <span class="sp sp5">♥</span>
-        <span class="sp sp6">✦</span>
-      </div>
+        <!-- Sol: Modern tipografi, özet ve başla butonu -->
+        <div class="title-left">
+          <div id="titleYearBadge" class="title-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span id="titleYearText">2026 — 2027 • YILBAŞI ÖZEL</span>
+          </div>
 
-      <div class="title-card">
-        <div class="title-card-glow" aria-hidden="true"></div>
+          <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
+          <p id="titleSubtitle" class="title-couple-sig">Esra &amp; Alihan</p>
 
-        <div id="titleYearBadge" class="year-badge">✦ 2026 → 2027 • YILBAŞI ÖZEL ✦</div>
+          <p class="title-desc">
+            El ele yürüdüğümüz 12 ay, en güzel anılarımız, şarkılarımız ve her ayın sonunda seni bekleyen sözlerle dolu yılbaşı hikayemiz.
+          </p>
 
-        <!-- El ele tutuşan Esra & Alihan kemer portresi -->
-        <div class="title-cameo">
-          <div class="cameo-halo"></div>
-          <img src="assets/couple-upper.png" alt="Esra & Alihan" class="cameo-couple" />
-          <span class="cameo-spark cs1">✦</span>
-          <span class="cameo-spark cs2">♥</span>
-          <span class="cameo-spark cs3">✦</span>
+          <blockquote class="title-epigraph">
+            “Bir yılı daha el ele bitiriyoruz; yeni yılın bana vereceği en güzel hediye zaten yanımda: Sensin.”
+          </blockquote>
+
+          <div class="title-cta-row">
+            <button id="btnStartGame" class="btn-primary btn-start-hero">
+              <span>Yolculuğa Başla</span>
+              <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="title-hint">
+            <span><kbd>←</kbd> <kbd>→</kbd> Yürü</span>
+            <span class="hint-dot">·</span>
+            <span><kbd>E</kbd> İncele</span>
+            <span class="hint-dot">·</span>
+            <span>Mobilde dokunmatik</span>
+          </div>
         </div>
 
-        <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
-        <div class="title-divider">
-          <span class="div-line"></span>
-          <p id="titleSubtitle" class="title-subtitle">Esra &amp; Alihan</p>
-          <span class="div-line"></span>
-        </div>
-
-        <p class="title-desc">
-          El ele tutuşup 12 ay boyunca yürüyeceğimiz, her ayda bizi anlatan 5 tablo, özel şarkılarımız ve güzel sözlerle anılarımızı tazeleyeceğimiz yılbaşı yolculuğumuza hoş geldin sevgilim.
-        </p>
-
-        <div class="title-features">
-          <span class="feat-chip">12 Ay</span>
-          <span id="titleTotalMemories" class="feat-chip">63 Anı</span>
-          <span class="feat-chip">12 Şarkı</span>
-          <span class="feat-chip">Özel Sözler</span>
-        </div>
-
-        <button id="btnStartGame" class="btn-primary btn-start-hero">
-          <span>Yolculuğa Başla</span>
-          <span class="btn-heart">♥</span>
-        </button>
-
-        <div class="title-hint">
-          <span><kbd>←</kbd> <kbd>→</kbd> Yürü</span>
-          <span class="hint-dot">•</span>
-          <span><kbd>E</kbd> Tabloya Bak</span>
-          <span class="hint-dot">•</span>
-          <span>Telefonda dokunmatik kontrol</span>
+        <!-- Sağ: Gerçek anı kartpostalları + el ele Esra & Alihan vitrini -->
+        <div class="title-right" aria-hidden="true">
+          <div class="hero-visual">
+            <div class="hero-orb"></div>
+            <figure class="hero-polaroid hp-1">
+              <img src="photos/01-ocak-3.jpg" alt="" />
+            </figure>
+            <figure class="hero-polaroid hp-2">
+              <img src="photos/04-nisan-2.jpg" alt="" />
+            </figure>
+            <figure class="hero-polaroid hp-3">
+              <img src="photos/06-haziran-6.jpg" alt="" />
+            </figure>
+            <img src="assets/couple-upper.png" alt="Esra & Alihan" class="hero-couple-art" />
+          </div>
         </div>
       </div>
     </div>
@@ -140,44 +134,47 @@
     <!-- Kısa Bilgilendirme Bildirimi -->
     <div id="reminderToast" class="toast" role="status"></div>
 
-    <!-- Tablo İnceleme Görünümü (Büyüyen altın tablo + hemen sağ yanında müze şiir kartı) -->
+    <!-- Tablo İnceleme Görünümü (Ortada büyüyen tablo + sağda karakterlerimiz ve konuşma balonu) -->
     <div id="paintingModal" class="modal-overlay painting-overlay" role="dialog" aria-modal="true">
-      <div class="painting-showcase-group">
-        <!-- Kutusuz büyüyen altın şövaleli tablo -->
-        <div class="painting-easel-zoom">
-          <div class="painting-spotlight" aria-hidden="true"></div>
-          <div class="easel-lamp-bar" aria-hidden="true"></div>
-          <div class="painting-frame-outer">
-            <div class="painting-frame-mat">
-              <img id="paintingModalImg" src="" alt="Anı Tablosu" />
-            </div>
-          </div>
-          <div class="easel-ledge" aria-hidden="true"></div>
-          <div class="easel-plaque-bar">
-            <span id="paintingModalTitle">Ocak • Tablo I</span>
-          </div>
-          <div class="easel-legs" aria-hidden="true">
-            <span class="easel-leg leg-left"></span>
-            <span class="easel-leg leg-center"></span>
-            <span class="easel-leg leg-right"></span>
-            <span class="easel-crossbar"></span>
-            <span class="easel-shadow"></span>
+      <!-- Tam ekranın ortasında büyüyen altın şövaleli tablo -->
+      <div class="painting-easel-zoom">
+        <div class="painting-spotlight" aria-hidden="true"></div>
+        <div class="easel-lamp-bar" aria-hidden="true"></div>
+        <div class="painting-frame-outer">
+          <div class="painting-frame-mat">
+            <img id="paintingModalImg" src="" alt="Anı Tablosu" />
           </div>
         </div>
+        <div class="easel-ledge" aria-hidden="true"></div>
+        <div class="easel-plaque-bar">
+          <span id="paintingModalTitle">Ocak • Tablo I</span>
+        </div>
+        <div class="easel-legs" aria-hidden="true">
+          <span class="easel-leg leg-left"></span>
+          <span class="easel-leg leg-center"></span>
+          <span class="easel-leg leg-right"></span>
+          <span class="easel-crossbar"></span>
+          <span class="easel-shadow"></span>
+        </div>
+      </div>
 
-        <!-- Tablonun hemen sağ yanında zarif krem keten müze şiir kartı -->
-        <aside class="painting-note-floating">
+      <!-- Sağ kenarda tabloyu izleyen Esra & Alihan + konuşma balonu -->
+      <aside class="painting-speaker-stage">
+        <div class="painting-speech-bubble">
           <div class="note-header-row">
             <span id="paintingModalDate" class="painting-date">Ocak</span>
-            <span class="note-flourish" aria-hidden="true">✦</span>
+            <span class="note-flourish" aria-hidden="true">♥</span>
           </div>
           <p id="paintingModalCaption" class="painting-poem"></p>
           <div class="note-footer-row">
             <span id="paintingModalPoet" class="painting-poet"></span>
             <button id="btnClosePainting" class="btn-note-close">Devam Et</button>
           </div>
-        </aside>
-      </div>
+        </div>
+        <div class="speaker-couple-wrap" aria-hidden="true">
+          <img src="assets/couple-upper.png" alt="Esra & Alihan" class="speaker-couple-img" />
+        </div>
+      </aside>
     </div>
 
     <!-- Ay Sonu Güzel Söz Modalı -->

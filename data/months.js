@@ -107,7 +107,7 @@ window.MONTHS_DATA = [
         "image": "photos/01-ocak-1.jpg",
         "title": "Ocak • Şehir Işıkları ve Akşam Yemeği",
         "date": "Ocak",
-        "caption": "Yemek yemek üstüne ne düşünürsünüz bilmem, ama seninle bir masada oturmanın mutlulukla bir ilgisi olmalı.",
+        "caption": "Gözlerin diyorum, dünyaya açılan en güzel pencere.",
         "artTheme": "snowy_cabin",
         "poet": "Cemal Süreya"
       },
@@ -116,7 +116,7 @@ window.MONTHS_DATA = [
         "image": "photos/01-ocak-4.jpg",
         "title": "Ocak • Baş Başa Bir Kış Günü",
         "date": "Ocak",
-        "caption": "Sana gitme demeyeceğim, üşüyorsun ceketimi al.",
+        "caption": "Ellerini tuttuğum an içimdeki bütün soğuklar eriyip bahara dönüyor.",
         "artTheme": "warm_coffee",
         "poet": "Özdemir Asaf"
       },
@@ -125,9 +125,9 @@ window.MONTHS_DATA = [
         "image": "photos/01-ocak-2.jpg",
         "title": "Ocak • Bembeyaz Dağlarda Yanak Yanağa",
         "date": "Ocak",
-        "caption": "Kardır yağan üstümüze geceden, yağmurlu karanlık bir düşünceden.",
+        "caption": "İçimi ısıtan bir güneş gibisin, bütün kışlarıma inat.",
         "artTheme": "snow_walk",
-        "poet": "Ahmet Muhip Dıranas"
+        "poet": "Attila İlhan"
       },
       {
         "id": "01-4",
@@ -183,27 +183,27 @@ window.MONTHS_DATA = [
         "image": "photos/02-subat-1.jpg",
         "title": "Şubat • Yağmur Altında En Güzel Gülüş",
         "date": "Şubat",
-        "caption": "Beni bu güzel havalar mahvetti; böyle havada aşık oldum.",
+        "caption": "Bir gülüşünle dünyanın bütün karanlığı dağılır.",
         "artTheme": "lantern_night",
-        "poet": "Orhan Veli Kanık"
+        "poet": "Edip Cansever"
       },
       {
         "id": "02-2",
         "image": "photos/02-subat-2.jpg",
         "title": "Şubat • Nergis Kokulu Bir Gün",
         "date": "Şubat",
-        "caption": "Çiçekli şiirler yazmak istiyorum bayım.",
+        "caption": "Gül kokuyorsun, bir de amansız güzel.",
         "artTheme": "roses",
-        "poet": "Didem Madak"
+        "poet": "Edip Cansever"
       },
       {
         "id": "02-3",
         "image": "photos/02-subat-3.jpg",
         "title": "Şubat • En Tatlı Öpücük Karesi",
         "date": "Şubat",
-        "caption": "Gül kokuyorsun, bir de amansız güzel.",
+        "caption": "Beni öp, sonra doğur beni.",
         "artTheme": "heart_moon",
-        "poet": "Edip Cansever"
+        "poet": "Cemal Süreya"
       },
       {
         "id": "02-4",
@@ -219,9 +219,9 @@ window.MONTHS_DATA = [
         "image": "photos/02-subat-5.jpg",
         "title": "Şubat • Metro Camındaki Yansımamız",
         "date": "Şubat",
-        "caption": "Ne içindeyim zamanın, ne de büsbütün dışında.",
+        "caption": "Başını göğsüme yasladığında bütün dünya susuyor, sadece kalbimiz konuşuyor.",
         "artTheme": "snow_walk",
-        "poet": "Ahmet Hamdi Tanpınar"
+        "poet": "Sabahattin Ali"
       }
     ]
   },
@@ -259,9 +259,9 @@ window.MONTHS_DATA = [
         "image": "photos/03-mart-1.jpg",
         "title": "Mart • Çiçekli Bahçede İlk Bahar",
         "date": "Mart",
-        "caption": "Bütün çiçekleri koparabilirsiniz ama baharın gelişini engelleyemezsiniz.",
+        "caption": "Sen çıkardın karşıma, bütün mevsimler bahar oldu.",
         "artTheme": "spring_branch",
-        "poet": "Pablo Neruda"
+        "poet": "Edip Cansever"
       },
       {
         "id": "03-2",
@@ -286,18 +286,18 @@ window.MONTHS_DATA = [
         "image": "photos/03-mart-4.jpg",
         "title": "Mart • Kampüs Koridorlarında Biz",
         "date": "Mart",
-        "caption": "Hayat kısa, kuşlar uçuyor.",
+        "caption": "Öyle güzelsin ki, kuş koysunlar yoluna.",
         "artTheme": "daisy_field",
-        "poet": "Cemal Süreya"
+        "poet": "Nilgün Marmara"
       },
       {
         "id": "03-5",
         "image": "photos/03-mart-5.jpg",
         "title": "Mart • Çiçeklerin En Güzeli Yanımda",
         "date": "Mart",
-        "caption": "Kuş koysunlar yoluna.",
+        "caption": "Kalbimde açan en güzel çiçek hep senin adınla anılır.",
         "artTheme": "butterflies",
-        "poet": "Nilgün Marmara"
+        "poet": "Edip Cansever"
       }
     ]
   },
@@ -351,7 +351,7 @@ window.MONTHS_DATA = [
         "image": "photos/04-nisan-2.jpg",
         "title": "8 Nisan • İyi ki Doğdun Esra!",
         "date": "8 Nisan • Esra'nın Doğum Günü",
-        "caption": "Tesadüf seni önüme çıkarmasaydı, gene aynı şekilde fakat her şeyden habersiz yaşayıp gidecektim.",
+        "caption": "Bana dünyada en büyük iyiliği sen yaptın: Var oldun.",
         "artTheme": "birthday_cake",
         "isSpecial": true,
         "specialBadge": "🎂 8 Nisan",
@@ -362,25 +362,25 @@ window.MONTHS_DATA = [
         "image": "photos/04-nisan-3.jpg",
         "title": "Nisan • Galata'da Göz Göze",
         "date": "Nisan",
-        "caption": "İstanbul'u dinliyorum, gözlerim kapalı.",
+        "caption": "Dünyada hiçbir şey, senin yüzündeki bir tebessüm kadar değerli değildir.",
         "artTheme": "rainbow_hills",
-        "poet": "Orhan Veli Kanık"
+        "poet": "Sabahattin Ali"
       },
       {
         "id": "04-4",
         "image": "photos/04-nisan-4.jpg",
         "title": "Nisan • Renkli Sokaklarda Biz",
         "date": "Nisan",
-        "caption": "Sana dün bir tepeden baktım aziz İstanbul.",
+        "caption": "Büyüdükçe büyüyor gözlerin, ben sana mecburum bilemezsin.",
         "artTheme": "wildflowers",
-        "poet": "Yahya Kemal Beyatlı"
+        "poet": "Attila İlhan"
       },
       {
         "id": "04-5",
         "image": "photos/04-nisan-5.jpg",
         "title": "Nisan • Kız Kulesi'nde Gün Batımı",
         "date": "Nisan",
-        "caption": "En güzel deniz: henüz gidilmemiş olanıdır.",
+        "caption": "Gözlerine baktıkça bütün güzel yarınlarımı orada görüyorum.",
         "artTheme": "blossom_path",
         "poet": "Nazım Hikmet"
       }
@@ -438,9 +438,9 @@ window.MONTHS_DATA = [
         "image": "photos/05-mayis-3.jpg",
         "title": "Mayıs • Deniz Kıyısında Piknik",
         "date": "Mayıs",
-        "caption": "Gün eksilmesin penceremden.",
+        "caption": "Bir incecik tebessümün, bütün yorgunluğumu alır gider.",
         "artTheme": "butterflies",
-        "poet": "Cahit Sıtkı Tarancı"
+        "poet": "Cahit Zarifoğlu"
       },
       {
         "id": "05-4",
@@ -496,7 +496,7 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-1.jpg",
         "title": "Haziran • Mezuniyet Gururumuz",
         "date": "Haziran",
-        "caption": "Güzel günler göreceğiz çocuklar, güneşli günler göreceğiz.",
+        "caption": "En güzel günlerimiz: henüz birlikte yaşamadıklarımız.",
         "artTheme": "summer_sun",
         "poet": "Nazım Hikmet"
       },
@@ -505,7 +505,7 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-2.jpg",
         "title": "Haziran • Festivalde Göz Göze",
         "date": "Haziran",
-        "caption": "Güzelliğin on par'etmez, bu bendeki aşk olmasa.",
+        "caption": "Sevdanla güzelleşiyor bu dünya; seninle her şey daha anlamlı.",
         "artTheme": "golden_hour",
         "poet": "Aşık Veysel"
       },
@@ -523,7 +523,7 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-4.jpg",
         "title": "Haziran • Vahşi Batı'da İkimiz",
         "date": "Haziran",
-        "caption": "Tuttukça güçleniyorum, kalabalık oluyorum.",
+        "caption": "Tuttukça güçleniyorum, kalabalık oluyorum; bırakma ellerimi.",
         "artTheme": "sunny_park",
         "poet": "Turgut Uyar"
       },
@@ -532,16 +532,16 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-5.jpg",
         "title": "Haziran • Sahilde Kızıl Gün Batımı",
         "date": "Haziran",
-        "caption": "Bir yer var, biliyorum; her şeyi söylemek mümkün.",
+        "caption": "Gözlerin bana her baktığında yeniden doğuyorum.",
         "artTheme": "beach_sunset",
-        "poet": "Orhan Veli Kanık"
+        "poet": "Ümit Yaşar Oğuzcan"
       },
       {
         "id": "06-6",
         "image": "photos/06-haziran-6.jpg",
         "title": "Haziran • Mezuniyet Balosu",
         "date": "Haziran",
-        "caption": "Yeryüzü aşkın yüzü oluncaya dek.",
+        "caption": "Yeryüzü aşkın yüzü oluncaya dek, hep el ele.",
         "artTheme": "pier_evening",
         "poet": "Adnan Yücel"
       },
@@ -550,18 +550,18 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-7.jpg",
         "title": "Haziran • Sarı Çiçekli Yaylada El Ele",
         "date": "Haziran",
-        "caption": "Memleket isterim; gök mavi, dal yeşil, tarla sarı olsun.",
+        "caption": "Ellerini tuttuğumda zamanın durmasını diliyorum.",
         "artTheme": "daisy_field",
-        "poet": "Cahit Sıtkı Tarancı"
+        "poet": "Cahit Zarifoğlu"
       },
       {
         "id": "06-8",
         "image": "photos/06-haziran-8.jpg",
         "title": "Haziran • Diplomalar Havaya! 🎓",
         "date": "Haziran",
-        "caption": "En güzel günlerimiz: henüz yaşamadıklarımız.",
+        "caption": "Aşk, iki kişinin dünyayı yeniden kurmasıdır.",
         "artTheme": "summer_sun",
-        "poet": "Nazım Hikmet"
+        "poet": "İlhan Berk"
       }
     ]
   },
@@ -608,36 +608,36 @@ window.MONTHS_DATA = [
         "image": "photos/07-temmuz-2.jpg",
         "title": "Temmuz • Tablo II",
         "date": "Temmuz",
-        "caption": "Her şey sende gizli; yerin seni çektiği kadar ağırsın, kanatların çırpındığı kadar hafif.",
+        "caption": "Sen benim sarhoşluğumsun; ne ayıldım, ne ayılabilirim, ne ayılmak isterim.",
         "artTheme": "ice_cream",
-        "poet": "Can Yücel"
+        "poet": "Nazım Hikmet"
       },
       {
         "id": "07-3",
         "image": "photos/07-temmuz-3.jpg",
         "title": "Temmuz • Tablo III",
         "date": "Temmuz",
-        "caption": "Bütün mümkünlerin kıyısındayım.",
+        "caption": "Ne kadar yaşarsan yaşa, sevdiğin kadardır ömrün.",
         "artTheme": "pier_evening",
-        "poet": "Turgut Uyar"
+        "poet": "Can Yücel"
       },
       {
         "id": "07-4",
         "image": "photos/07-temmuz-4.jpg",
         "title": "Temmuz • Tablo IV",
         "date": "Temmuz",
-        "caption": "Ne kadar yaşarsan yaşa, sevdiğin kadardır ömrün.",
+        "caption": "Seninle yan yana olmak, masmavi bir denize karşı uyanmak gibi.",
         "artTheme": "sailboat",
-        "poet": "Can Yücel"
+        "poet": "İlhan Berk"
       },
       {
         "id": "07-5",
         "image": "photos/07-temmuz-5.jpg",
         "title": "Temmuz • Tablo V",
         "date": "Temmuz",
-        "caption": "Denize bakan evler gibiydim seninle.",
+        "caption": "Bir gün değil, her gün yeniden aşık oluyorum sana.",
         "artTheme": "golden_hour",
-        "poet": "İlhan Berk"
+        "poet": "Ümit Yaşar Oğuzcan"
       }
     ]
   },
@@ -675,7 +675,7 @@ window.MONTHS_DATA = [
         "image": "photos/08-agustos-1.jpg",
         "title": "Ağustos • Tablo I",
         "date": "Ağustos",
-        "caption": "Bir bozuk saattir yüreğim, hep sende durur.",
+        "caption": "Yüreğim hep sende durur; her atışı senin adını fısıldar.",
         "artTheme": "starry_sky",
         "poet": "Turgut Uyar"
       },
@@ -693,9 +693,9 @@ window.MONTHS_DATA = [
         "image": "photos/08-agustos-3.jpg",
         "title": "Ağustos • Tablo III",
         "date": "Ağustos",
-        "caption": "Büyüdükçe büyüyor gözlerin, ben sana mecburum bilemezsin.",
+        "caption": "İnsan sevdiğini gözlerinden tanır, karanlıkta bile.",
         "artTheme": "campfire",
-        "poet": "Attila İlhan"
+        "poet": "Mevlana"
       },
       {
         "id": "08-4",
@@ -711,9 +711,9 @@ window.MONTHS_DATA = [
         "image": "photos/08-agustos-5.jpg",
         "title": "Ağustos • Tablo V",
         "date": "Ağustos",
-        "caption": "Tahir olmak da ayıp değil, Zühre olmak da.",
+        "caption": "Seni, nasıl ve ne zaman başladığını bilmeden, doğrudan ve tereddütsüz seviyorum.",
         "artTheme": "starry_sky",
-        "poet": "Nazım Hikmet"
+        "poet": "Pablo Neruda"
       }
     ]
   },
@@ -758,7 +758,7 @@ window.MONTHS_DATA = [
         "image": "photos/09-eylul-1.jpg",
         "title": "Eylül • Tablo I",
         "date": "Eylül",
-        "caption": "Mona Rosa, siyah güller, ak güller.",
+        "caption": "Seninle her yer vatan, seninle her mevsim bahar.",
         "artTheme": "autumn_lane",
         "poet": "Sezai Karakoç"
       },
@@ -767,25 +767,25 @@ window.MONTHS_DATA = [
         "image": "photos/09-eylul-2.jpg",
         "title": "Eylül • Tablo II",
         "date": "Eylül",
-        "caption": "Sevelim, sevilelim; dünya kimseye kalmaz.",
+        "caption": "İnsan bir kez sevdi mi, bütün mevsimler o olur.",
         "artTheme": "park_bench",
-        "poet": "Yunus Emre"
+        "poet": "Cahit Zarifoğlu"
       },
       {
         "id": "09-3",
         "image": "photos/09-eylul-3.jpg",
         "title": "Eylül • Tablo III",
         "date": "Eylül",
-        "caption": "Gökyüzü gibi bir şey bu çocukluk, hiçbir yere gitmiyor.",
+        "caption": "Tek hecelik aşk: Sen.",
         "artTheme": "autumn_tea",
-        "poet": "Edip Cansever"
+        "poet": "Cemal Safi"
       },
       {
         "id": "09-4",
         "image": "photos/09-eylul-4.jpg",
         "title": "Eylül • Tablo IV",
         "date": "Eylül",
-        "caption": "Seni anlatabilmek seni; iyi çocuklara, kahramanlara.",
+        "caption": "Öyle güzelsin ki, baktıkça ömrüm uzuyor.",
         "artTheme": "golden_hour",
         "poet": "Ahmed Arif"
       },
@@ -794,11 +794,11 @@ window.MONTHS_DATA = [
         "image": "photos/09-eylul-5.jpg",
         "title": "29 Eylül • İlk Yıl Dönümümüz ♥",
         "date": "29 Eylül • 1. Yıl Dönümü",
-        "caption": "Seninle olmak, bir ömrü aynı şarkıda yürümek gibi; nice yıllarımıza.",
+        "caption": "Tesadüf seni önüme çıkarmasaydı, her şeyden habersiz yaşayıp gidecektim.",
         "artTheme": "anniversary_hearts",
         "isSpecial": true,
         "specialBadge": "♥ 29 Eylül",
-        "poet": "Esra & Alihan • 29 Eylül"
+        "poet": "Sabahattin Ali"
       }
     ]
   },
@@ -843,7 +843,7 @@ window.MONTHS_DATA = [
         "image": "photos/10-ekim-1.jpg",
         "title": "Ekim • Tablo I",
         "date": "Ekim",
-        "caption": "Ömür dediğin bir gündür, o da bugündür.",
+        "caption": "Seninle geçen her gün, ömrümün en güzel şiiri.",
         "artTheme": "maple_tree",
         "poet": "Can Yücel"
       },
@@ -852,9 +852,9 @@ window.MONTHS_DATA = [
         "image": "photos/10-ekim-2.jpg",
         "title": "Ekim • Tablo II",
         "date": "Ekim",
-        "caption": "İnsan sevdiğini gözlerinden tanır, karanlıkta bile.",
+        "caption": "Sen benim yazdığım en güzel şiir, yaşadığım en güzel aşksın.",
         "artTheme": "cozy_street",
-        "poet": "Mevlana"
+        "poet": "Ümit Yaşar Oğuzcan"
       },
       {
         "id": "10-3",
@@ -870,9 +870,9 @@ window.MONTHS_DATA = [
         "image": "photos/10-ekim-4.jpg",
         "title": "Ekim • Tablo IV",
         "date": "Ekim",
-        "caption": "Bir tek güle, bir tek gülüşe değer bazen bütün bir mevsim.",
+        "caption": "İnsanın insana verebileceği en güzel şey, kalbinin sıcaklığıdır.",
         "artTheme": "warm_coffee",
-        "poet": "Özdemir Asaf"
+        "poet": "Şükrü Erbaş"
       },
       {
         "id": "10-5",
@@ -921,7 +921,7 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-1.jpg",
         "title": "Kasım • Tablo I",
         "date": "Kasım",
-        "caption": "Aşkın gözleri kör değildir; aksine her şeyi daha güzel görür.",
+        "caption": "Aşkın gözleri kör değildir; aksine sevdiğini herkesten güzel görür.",
         "artTheme": "rainy_window",
         "poet": "Mevlana"
       },
@@ -930,7 +930,7 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-2.jpg",
         "title": "Kasım • Tablo II",
         "date": "Kasım",
-        "caption": "Yalnızlık paylaşılmaz, paylaşılırsa yalnızlık olmaz.",
+        "caption": "Bana seni sevmek yakışır; sana da hep gülümsemek.",
         "artTheme": "lantern_bridge",
         "poet": "Özdemir Asaf"
       },
@@ -939,7 +939,7 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-3.jpg",
         "title": "Kasım • Tablo III",
         "date": "Kasım",
-        "caption": "Hasretinden prangalar eskittim.",
+        "caption": "Sen yanımda olunca kalbimde kocaman bir bahar açıyor.",
         "artTheme": "cozy_books",
         "poet": "Ahmed Arif"
       },
@@ -948,18 +948,18 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-4.jpg",
         "title": "Kasım • Tablo IV",
         "date": "Kasım",
-        "caption": "Kalp bir bahçedir; içinde yalnızca sevgi açar.",
+        "caption": "İçimdeki bütün güzel şeylerin sebebi sensin.",
         "artTheme": "warm_coffee",
-        "poet": "Yunus Emre"
+        "poet": "Sabahattin Ali"
       },
       {
         "id": "11-5",
         "image": "photos/11-kasim-5.jpg",
         "title": "Kasım • Tablo V",
         "date": "Kasım",
-        "caption": "Sevgi bir güneştir, karanlığı dağıtan.",
+        "caption": "Seninle her akşam bir masal gibi başlar, hiç bitmez.",
         "artTheme": "lantern_night",
-        "poet": "Sabahattin Ali"
+        "poet": "Attila İlhan"
       }
     ]
   },
@@ -1006,16 +1006,16 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-2.jpg",
         "title": "Aralık • Tablo II",
         "date": "Aralık",
-        "caption": "Bir gülüşün yeter, bütün kışı bahara çevirmeye.",
+        "caption": "Baktığım her yerde senin yüzün, tuttuğum her elde senin sıcaklığın.",
         "artTheme": "christmas_tree",
-        "poet": "Cemal Süreya"
+        "poet": "Turgut Uyar"
       },
       {
         "id": "12-3",
         "image": "photos/12-aralik-3.jpg",
         "title": "Aralık • Tablo III",
         "date": "Aralık",
-        "caption": "Gözlerin diyorum, kalbimin en güzel sığınağı.",
+        "caption": "Gözlerinle bakınca dünya başka türlü güzelleşiyor.",
         "artTheme": "snow_walk",
         "poet": "Özdemir Asaf"
       },
@@ -1024,18 +1024,18 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-4.jpg",
         "title": "Aralık • Tablo IV",
         "date": "Aralık",
-        "caption": "Sen varsan, her yeni yıl bir mucizedir.",
+        "caption": "Kalbinde ne taşıdığını ancak o kalbi en çok seven bilir.",
         "artTheme": "warm_coffee",
-        "poet": "Can Yücel"
+        "poet": "Cahit Zarifoğlu"
       },
       {
         "id": "12-5",
         "image": "photos/12-aralik-5.jpg",
         "title": "Aralık • Tablo V",
         "date": "Aralık",
-        "caption": "Ve en güzel şiir, henüz el ele yazacağımız yıllardır.",
+        "caption": "Sen benim en güzel şiirimsin; gözlerin ise en derin dizesi.",
         "artTheme": "newyear_fireworks",
-        "poet": "Esra & Alihan • Yılbaşı"
+        "poet": "Cemal Süreya"
       }
     ]
   }
