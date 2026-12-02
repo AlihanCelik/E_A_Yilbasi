@@ -494,8 +494,8 @@ window.MONTHS_DATA = [
     "quote": "Güneşin en uzun kaldığı günler bile seninle bana hep kısa geliyor.",
     "music": {
       "src": "music/06-haziran.mp3",
-      "title": "Dilerim Ki",
-      "artist": "Dolu Kadehi Ters Tut",
+      "title": "Toprak Yağmura",
+      "artist": "Can Ozan",
       "volume": 0.65,
       "startAt": 0
     },
@@ -766,7 +766,7 @@ window.MONTHS_DATA = [
     "music": {
       "src": "music/09-eylul.mp3",
       "title": "Eylül Akşamı",
-      "artist": "Pilli Bebek",
+      "artist": "",
       "volume": 0.65,
       "startAt": 0
     },
@@ -850,8 +850,8 @@ window.MONTHS_DATA = [
     "quote": "30 Ekim'de yeni bir yaşa girerken dilediğim tek şey, bundan sonraki bütün yaşlarımda elimi senin tutman. En güzel hediyem sensin.",
     "music": {
       "src": "music/10-ekim.mp3",
-      "title": "Kırmızı Vosvos",
-      "artist": "Böyleyken Böyle",
+      "title": "Kadın",
+      "artist": "",
       "volume": 0.65,
       "startAt": 0
     },
@@ -986,8 +986,8 @@ window.MONTHS_DATA = [
     "quote": "Koca bir yıldan geriye kalan en güzel kareleri bu anı defterinde topladık. Her gülüşümüzde, her yolculuğumuzda, her sessiz akşamımızda hep sen varsın. Yeni yılın bana verebileceği en büyük hediye zaten yanımda: Sensin.",
     "music": {
       "src": "music/12-aralik.mp3",
-      "title": "Aralık Şarkımız",
-      "artist": "",
+      "title": "Dilerim Ki",
+      "artist": "Dolu Kadehi Ters Tut",
       "volume": 0.65,
       "startAt": 0
     },
