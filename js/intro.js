@@ -629,7 +629,7 @@ window.IntroCutscene = (function () {
       ctx.fill();
     });
 
-    // 9. Cozy snowy pine trees, romantic park bench & warm vintage streetlamp
+    // 9. Cozy snowy holiday pine trees, romantic park bench & warm vintage streetlamps
     if (window.WorldRenderer) {
       const treePositions = [
         Math.round(w * 0.07),
@@ -637,7 +637,7 @@ window.IntroCutscene = (function () {
         Math.round(portalX + 115),
       ];
       treePositions.forEach((tx, idx) => {
-        window.WorldRenderer.drawSeasonalTree(ctx, tx, groundY, sceneMonth, 0.9 + (idx % 2) * 0.16, time, idx + 3);
+        window.WorldRenderer.drawSeasonalTree(ctx, tx, groundY, 0.92 + (idx % 2) * 0.16, sceneMonth, time, idx + 3);
       });
 
       // Romantic wooden bench right next to the streetlamp
@@ -655,9 +655,11 @@ window.IntroCutscene = (function () {
       ctx.restore();
 
       const lampX = stopX - 102;
+      const rightLampX = portalX - 66;
       window.WorldRenderer.drawLampPost(ctx, lampX, groundY, sceneMonth, time);
-      if (portalX - lampX > 180) {
-        window.WorldRenderer.drawFairyLights(ctx, lampX, portalX - 58, groundY - 122, time, "#ffd88a");
+      if (rightLampX - lampX > 180) {
+        window.WorldRenderer.drawLampPost(ctx, rightLampX, groundY, sceneMonth, time);
+        window.WorldRenderer.drawFairyLights(ctx, [lampX, rightLampX], groundY, 0, w, time);
       }
       window.WorldRenderer.drawGround(ctx, w, h, groundY, 0, sceneMonth);
 

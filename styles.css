@@ -51,10 +51,10 @@ body {
   padding: 24px;
   background: radial-gradient(
     ellipse at 50% 45%,
-    rgba(14, 22, 42, 0.34) 0%,
-    rgba(8, 12, 24, 0.72) 100%
+    rgba(28, 14, 38, 0.14) 0%,
+    rgba(12, 8, 24, 0.44) 100%
   );
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(2.5px);
   z-index: 30;
   overflow: hidden;
   transition: opacity 0.65s ease, transform 0.65s ease;

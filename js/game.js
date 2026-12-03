@@ -108,6 +108,7 @@
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   let started = false;
+  let introPlaying = false;
   let currentMonthIdx = 0;
   let unlockedMonthIdx = 0;
   let viewedPaintings = new Set(); // painting.id
@@ -142,6 +143,304 @@
   let finaleFxTimers = [];
   let paintingHitboxes = [];
   let toastTimeout = null;
+
+  // Romantic animated backdrop state for the opening Title Screen
+  let titleLanterns = [];
+  let titleStars = [];
+  let titleBokeh = [];
+  let titleSnow = [];
+  let titleShootingStar = null;
+  let titleShootCd = 2.4;
+
+  function initTitleBackdrop() {
+    titleLanterns = [];
+    for (let i = 0; i < 16; i++) {
+      const depth = 0.45 + Math.random() * 0.72;
+      titleLanterns.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        depth,
+        vy: -(8 + depth * 12),
+        swayAmp: 9 + Math.random() * 14,
+        swaySpd: 0.45 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+    titleStars = [];
+    for (let i = 0; i < 85; i++) {
+      titleStars.push({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.58,
+        r: 0.7 + Math.random() * 1.6,
+        phase: Math.random() * Math.PI * 2,
+        spd: 1.4 + Math.random() * 2.4,
+      });
+    }
+    titleBokeh = [];
+    for (let i = 0; i < 20; i++) {
+      titleBokeh.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 18 + Math.random() * 44,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -(4 + Math.random() * 8),
+        alpha: 0.05 + Math.random() * 0.09,
+        hue: i % 3 === 0 ? "255, 168, 194" : "255, 220, 148",
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+    titleSnow = [];
+    for (let i = 0; i < 56; i++) {
+      titleSnow.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.1 + Math.random() * 2.2,
+        vy: 14 + Math.random() * 24,
+        vx: (Math.random() - 0.5) * 14,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.5,
+      });
+    }
+  }
+
+  function updateTitleBackdrop(dt) {
+    titleLanterns.forEach((l) => {
+      l.y += l.vy * dt;
+      if (l.y < -30) {
+        l.y = height + 25;
+        l.x = Math.random() * width;
+      }
+    });
+    titleBokeh.forEach((b) => {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.y < -60) {
+        b.y = height + 50;
+        b.x = Math.random() * width;
+      }
+    });
+    titleSnow.forEach((s) => {
+      s.x += (s.vx + Math.sin(time * 1.1 + s.phase) * 12) * dt;
+      s.y += s.vy * dt;
+      if (s.y > height + 10) {
+        s.y = -10;
+        s.x = Math.random() * width;
+      }
+      if (s.x > width + 15) s.x = -10;
+      if (s.x < -15) s.x = width + 10;
+    });
+    if (titleShootingStar) {
+      titleShootingStar.x += titleShootingStar.vx * dt;
+      titleShootingStar.y += titleShootingStar.vy * dt;
+      titleShootingStar.life -= dt * 1.3;
+      if (titleShootingStar.life <= 0) titleShootingStar = null;
+    } else {
+      titleShootCd -= dt;
+      if (titleShootCd <= 0) {
+        titleShootingStar = {
+          x: width * (0.14 + Math.random() * 0.65),
+          y: height * (0.06 + Math.random() * 0.24),
+          vx: 380 + Math.random() * 140,
+          vy: 100 + Math.random() * 55,
+          life: 1,
+        };
+        titleShootCd = 3.4 + Math.random() * 3.2;
+      }
+    }
+  }
+
+  function drawRomanticTitleBackdrop() {
+    const waterTopY = Math.round(height * 0.72);
+
+    // 1. Rich velvety romantic twilight sky (midnight plum -> rose dusk -> warm peach-gold horizon)
+    const sky = ctx.createLinearGradient(0, 0, 0, waterTopY);
+    sky.addColorStop(0, "#0f0b22");
+    sky.addColorStop(0.32, "#28153b");
+    sky.addColorStop(0.64, "#672e53");
+    sky.addColorStop(0.88, "#be6c74");
+    sky.addColorStop(1, "#f0b090");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    // Dreamy warm horizon bloom
+    const bloom = ctx.createRadialGradient(width * 0.5, waterTopY, 20, width * 0.5, waterTopY, width * 0.68);
+    bloom.addColorStop(0, "rgba(255, 202, 152, 0.36)");
+    bloom.addColorStop(0.48, "rgba(235, 128, 156, 0.16)");
+    bloom.addColorStop(1, "rgba(235, 128, 156, 0)");
+    ctx.fillStyle = bloom;
+    ctx.fillRect(0, 0, width, height);
+
+    // 2. Twinkling stars
+    titleStars.forEach((s) => {
+      const tw = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(time * s.spd + s.phase));
+      ctx.fillStyle = `rgba(255, 246, 232, ${tw * 0.88})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Shooting star
+    if (titleShootingStar) {
+      ctx.save();
+      const sg = ctx.createLinearGradient(
+        titleShootingStar.x,
+        titleShootingStar.y,
+        titleShootingStar.x - titleShootingStar.vx * 0.14,
+        titleShootingStar.y - titleShootingStar.vy * 0.14
+      );
+      sg.addColorStop(0, `rgba(255, 250, 232, ${titleShootingStar.life})`);
+      sg.addColorStop(1, "rgba(255, 210, 175, 0)");
+      ctx.strokeStyle = sg;
+      ctx.lineWidth = 2.1;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(titleShootingStar.x, titleShootingStar.y);
+      ctx.lineTo(
+        titleShootingStar.x - titleShootingStar.vx * 0.14,
+        titleShootingStar.y - titleShootingStar.vy * 0.14
+      );
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Luminous warm pearl-gold full moon in upper-left sky
+    const moonX = width * 0.14;
+    const moonY = height * 0.2;
+    const mHalo = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 150);
+    mHalo.addColorStop(0, "rgba(255, 236, 198, 0.48)");
+    mHalo.addColorStop(0.42, "rgba(255, 184, 186, 0.18)");
+    mHalo.addColorStop(1, "rgba(255, 184, 186, 0)");
+    ctx.fillStyle = mHalo;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 150, 0, Math.PI * 2);
+    ctx.fill();
+
+    const mDisk = ctx.createRadialGradient(moonX - 7, moonY - 7, 3, moonX, moonY, 32);
+    mDisk.addColorStop(0, "#fffdf6");
+    mDisk.addColorStop(0.72, "#ffeac2");
+    mDisk.addColorStop(1, "#f0ca8e");
+    ctx.fillStyle = mDisk;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 31, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Distant dark-plum skyline & hills + twinkling shore lights
+    ctx.fillStyle = "#221434";
+    ctx.beginPath();
+    ctx.moveTo(0, waterTopY + 4);
+    for (let x = 0; x <= width + 40; x += 36) {
+      const hy = waterTopY - 28 - Math.sin(x * 0.0045 + 0.5) * 26 - Math.cos(x * 0.01) * 11;
+      ctx.lineTo(x, hy);
+    }
+    ctx.lineTo(width, waterTopY + 4);
+    ctx.closePath();
+    ctx.fill();
+
+    for (let i = 0; i < 48; i++) {
+      const cx = (i * 79) % (width + 30);
+      const cy = waterTopY - 5 - ((i * 19) % 16);
+      const tw = 0.45 + 0.55 * Math.sin(time * 2.2 + i * 1.1);
+      ctx.fillStyle = i % 4 === 0 ? `rgba(255, 178, 198, ${tw * 0.65})` : `rgba(255, 224, 152, ${tw * 0.72})`;
+      ctx.fillRect(cx, cy, 2.2, 2.2);
+    }
+
+    // 5. Calm shimmering twilight sea with golden moon reflection
+    const sea = ctx.createLinearGradient(0, waterTopY, 0, height);
+    sea.addColorStop(0, "#43254b");
+    sea.addColorStop(0.45, "#231637");
+    sea.addColorStop(1, "#110d24");
+    ctx.fillStyle = sea;
+    ctx.fillRect(0, waterTopY, width, height - waterTopY);
+
+    for (let r = 0; r < 14; r++) {
+      const ry = waterTopY + 7 + r * ((height - waterTopY - 14) / 14);
+      const rw = (42 - r * 1.4) + Math.sin(time * 2.2 + r * 1.1) * 10;
+      const rx = moonX + Math.sin(time * 1.5 + r * 0.8) * 6;
+      ctx.fillStyle = `rgba(255, 222, 165, ${0.32 - r * 0.018})`;
+      ctx.beginPath();
+      ctx.roundRect(rx - rw / 2, ry, rw, 2.4, 2);
+      ctx.fill();
+    }
+
+    // 6. Floating warm Sky Lanterns (Dilek Fenerleri) rising across the scene
+    titleLanterns.forEach((l) => {
+      const lx = l.x + Math.sin(time * l.swaySpd + l.phase) * l.swayAmp;
+      const ly = l.y;
+      const lw = 9.5 * l.depth;
+      const lh = 13.5 * l.depth;
+      const flk = 0.86 + 0.14 * Math.sin(time * 4.8 + l.phase);
+
+      const lg = ctx.createRadialGradient(lx, ly, 1, lx, ly, lh * 3.1);
+      lg.addColorStop(0, `rgba(255, 206, 122, ${0.46 * l.depth * flk})`);
+      lg.addColorStop(0.55, `rgba(255, 148, 96, ${0.15 * l.depth})`);
+      lg.addColorStop(1, "rgba(255, 148, 96, 0)");
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lh * 3.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(lx, ly);
+      const bg = ctx.createLinearGradient(0, -lh * 0.5, 0, lh * 0.5);
+      bg.addColorStop(0, `rgba(255, 178, 102, ${0.88 * l.depth})`);
+      bg.addColorStop(0.65, `rgba(255, 224, 152, ${0.95 * l.depth})`);
+      bg.addColorStop(1, `rgba(255, 250, 226, ${0.95 * l.depth})`);
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(-lw * 0.5, -lh * 0.5, lw, lh, lw * 0.35);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 7. Delicate overhead champagne fairy-light garland draping gently across the top
+    const sag = 34;
+    ctx.save();
+    ctx.strokeStyle = "rgba(255, 226, 172, 0.22)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 10);
+    ctx.quadraticCurveTo(width * 0.25, 10 + sag, width * 0.5, 14);
+    ctx.quadraticCurveTo(width * 0.75, 10 + sag, width, 10);
+    ctx.stroke();
+    for (let i = 1; i < 20; i++) {
+      const t = i / 20;
+      const gx = width * t;
+      const localT = t < 0.5 ? t * 2 : (t - 0.5) * 2;
+      const gy = 10 + Math.sin(localT * Math.PI) * (sag * 0.54);
+      const tw = 0.55 + 0.45 * Math.sin(time * 3.2 + i * 0.8);
+      const fg = ctx.createRadialGradient(gx, gy, 1, gx, gy, 14);
+      fg.addColorStop(0, `rgba(255, 232, 168, ${0.62 * tw})`);
+      fg.addColorStop(1, "rgba(255, 200, 140, 0)");
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(255, 248, 220, ${0.92 * tw})`;
+      ctx.beginPath();
+      ctx.arc(gx, gy, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 8. Soft golden & rose bokeh light orbs + delicate drifting snow/stardust
+    titleBokeh.forEach((b) => {
+      const p = 0.75 + 0.25 * Math.sin(time * 1.4 + b.phase);
+      const bg = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r);
+      bg.addColorStop(0, `rgba(${b.hue}, ${b.alpha * p})`);
+      bg.addColorStop(1, `rgba(${b.hue}, 0)`);
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    titleSnow.forEach((s) => {
+      ctx.fillStyle = `rgba(255, 250, 244, ${s.alpha})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
 
   let layout = getMonthLayout(window.MONTHS_DATA[0]);
 
@@ -193,6 +492,7 @@
     }
     groundY = Math.round(height * 0.78);
     initParticles();
+    initTitleBackdrop();
   }
 
   function initParticles() {
@@ -814,6 +1114,9 @@
 
   function update(dt) {
     time += dt;
+    if (!started && !introPlaying) {
+      updateTitleBackdrop(dt);
+    }
     updateParticles(dt);
     updateFireworks(dt);
 
@@ -899,6 +1202,11 @@
   }
 
   function render() {
+    if (!started && !introPlaying) {
+      drawRomanticTitleBackdrop();
+      return;
+    }
+
     const month = getCurrentMonth();
     const R = window.WorldRenderer;
 
@@ -1099,7 +1407,6 @@
   btnTouchAction.addEventListener("click", triggerInteraction);
 
   // UI buttons
-  let introPlaying = false;
   btnStartGame.addEventListener("click", () => {
     if (started || introPlaying) return;
     introPlaying = true;
