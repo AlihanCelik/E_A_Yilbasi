@@ -1099,17 +1099,31 @@
   btnTouchAction.addEventListener("click", triggerInteraction);
 
   // UI buttons
+  let introPlaying = false;
   btnStartGame.addEventListener("click", () => {
-    if (started) return;
-    started = true;
+    if (started || introPlaying) return;
+    introPlaying = true;
     titleScreen.classList.add("leaving");
     setTimeout(() => {
       titleScreen.classList.add("hidden");
     }, 620);
-    hud.classList.remove("hidden");
-    touchControls.classList.remove("hidden");
+
+    // Start Ocak's soft romantic music right away so the animated cutscene has music & snow ambience!
     window.SoundEngine.playMonthMusic(getCurrentMonth());
     window.SoundEngine.playOpenPainting();
+
+    const enterGameWorld = () => {
+      introPlaying = false;
+      started = true;
+      hud.classList.remove("hidden");
+      touchControls.classList.remove("hidden");
+    };
+
+    if (window.IntroCutscene && typeof window.IntroCutscene.start === "function") {
+      window.IntroCutscene.start(enterGameWorld);
+    } else {
+      enterGameWorld();
+    }
   });
 
   btnClosePainting.addEventListener("click", closePaintingModal);

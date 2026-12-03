@@ -618,6 +618,30 @@ window.SoundEngine = (function () {
     onTrackChangeCb = cb;
   }
 
+  function playDialogueChime(speaker) {
+    if (muted) return;
+    ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const isEsra = speaker === "esra";
+    const baseFreq = isEsra ? 659.25 : 493.88; // E5 for Esra (bright & sweet), B4 for Alihan (warm & gentle)
+    const secondFreq = isEsra ? 783.99 : 587.33; // G5 / D5
+
+    [baseFreq, secondFreq].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+      gain.gain.exponentialRampToValueAtTime(0.036, now + idx * 0.055 + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.055);
+      osc.stop(now + idx * 0.055 + 0.26);
+    });
+  }
+
   return {
     playMonthMusic,
     beginTransitionFade,
@@ -626,6 +650,7 @@ window.SoundEngine = (function () {
     playMonthComplete,
     playFireworkPop,
     playFootstep,
+    playDialogueChime,
     toggleMute,
     isMuted,
     onTrackChange,

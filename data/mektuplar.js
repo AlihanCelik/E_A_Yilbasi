@@ -24,6 +24,45 @@ window.MEKTUPLAR = {
   },
 
   // --------------------------------------------------------------------------
+  // 1.5) AÇILIŞ SAHNESİ DİYALOGLARI (Oyuna başlarken oynayan animasyon sahnesi)
+  // kim: "esra" veya "alihan" — İstediğin gibi düzenleyebilir, satır ekleyebilirsin!
+  // --------------------------------------------------------------------------
+  acilisDiyaloglari: [
+    {
+      kim: "esra",
+      soz: "Hava ne kadar güzel soğumuş… Bu kadar yürüyüp beni nereye getirdin bakalım?",
+    },
+    {
+      kim: "alihan",
+      soz: "Sana küçük bir yılbaşı sürprizim var prensesim. Gözlerini ayırma, hemen ileride.",
+    },
+    {
+      kim: "esra",
+      soz: "Yine neler karıştırdın? Şu ışıklı kapı ne öyle, masal gibi görünüyor!",
+      efekt: "portal",
+    },
+    {
+      kim: "alihan",
+      soz: "Koca bir yılı geride bırakıyoruz ya aşkım… Ocak’tan Aralık’a bütün anılarımızı, şarkılarımızı bu yola tek tek dizdim.",
+    },
+    {
+      kim: "esra",
+      soz: "Gerçekten mi?! Bütün yılımızı baştan mı yürüyeceğiz yani?",
+      efekt: "hearts",
+    },
+    {
+      kim: "alihan",
+      soz: "Hem de el ele, hiç bırakmadan… Hazırsan başlayalım mı ballı turtam?",
+      efekt: "hearts",
+    },
+    {
+      kim: "esra",
+      soz: "Hazırım! Hadi gel, ilk aya gidelim!",
+      efekt: "sparkle",
+    },
+  ],
+
+  // --------------------------------------------------------------------------
   // 2) YILBAŞI FİNAL MEKTUBU (Aralık bitince açılan uzun mektup)
   // --------------------------------------------------------------------------
   yilbasiMektubu: {

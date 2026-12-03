@@ -420,6 +420,279 @@ body {
   opacity: 0.4;
 }
 
+/* === Açılış Animasyon Sahnesi (Diyalog & Konuşma Baloncukları) === */
+.intro-cutscene {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  background: #070d1e;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.intro-cutscene.active {
+  opacity: 1;
+}
+
+.intro-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-letterbox {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 60px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(6, 10, 22, 0.92), rgba(6, 10, 22, 0.72));
+  border-color: rgba(231, 201, 139, 0.16);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+  cursor: default;
+}
+
+.intro-bar-top {
+  top: 0;
+  border-bottom: 1px solid rgba(231, 201, 139, 0.16);
+}
+
+.intro-bar-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(6, 10, 22, 0.94), rgba(6, 10, 22, 0.74));
+  border-top: 1px solid rgba(231, 201, 139, 0.16);
+}
+
+.intro-scene-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(246, 232, 206, 0.8);
+}
+
+.intro-skip-btn {
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 232, 206, 0.24);
+  background: rgba(255, 250, 240, 0.06);
+  color: rgba(246, 232, 206, 0.85);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.intro-skip-btn:hover {
+  background: rgba(255, 250, 240, 0.14);
+  border-color: rgba(231, 201, 139, 0.55);
+  color: var(--gold-soft);
+}
+
+/* Karakterin tam üzerinde açılan krem keten konuşma balonu */
+.intro-bubble {
+  position: fixed;
+  z-index: 6;
+  width: min(350px, 84vw);
+  padding: 16px 20px 17px;
+  border-radius: 20px;
+  background: linear-gradient(166deg, #fdf9f1 0%, #f3e8d6 100%);
+  border: 1.5px solid rgba(212, 175, 114, 0.65);
+  color: var(--ink);
+  box-shadow:
+    0 20px 50px rgba(4, 6, 18, 0.62),
+    0 0 28px rgba(231, 201, 139, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -100%) translateY(10px) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-bubble.visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) translateY(0) scale(1);
+}
+
+.intro-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: var(--tail-x, 50%);
+  transform: translateX(-50%);
+  border-width: 13px 11px 0 11px;
+  border-style: solid;
+  border-color: rgba(212, 175, 114, 0.72) transparent transparent transparent;
+}
+
+.intro-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10.5px;
+  left: var(--tail-x, 50%);
+  transform: translateX(-50%);
+  border-width: 11px 9.5px 0 9.5px;
+  border-style: solid;
+  border-color: #f3e8d6 transparent transparent transparent;
+}
+
+.intro-bubble-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.intro-speaker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a43b54;
+  box-shadow: 0 0 8px rgba(164, 59, 84, 0.55);
+}
+
+.intro-bubble.speaker-alihan .intro-speaker-dot {
+  background: #2f4a7d;
+  box-shadow: 0 0 8px rgba(47, 74, 125, 0.55);
+}
+
+.intro-speaker-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8f3249;
+}
+
+.intro-bubble.speaker-alihan .intro-speaker-name {
+  color: #29416c;
+}
+
+.intro-bubble-text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+  line-height: 1.56;
+  color: #241b17;
+  min-height: 1.56em;
+}
+
+.intro-bubble-text.typing::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  color: #b58643;
+  animation: caretBlink 0.7s steps(2, end) infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.intro-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.intro-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(246, 232, 206, 0.22);
+  border: 1px solid rgba(246, 232, 206, 0.4);
+  transition: all 0.25s ease;
+}
+
+.intro-dot.active {
+  width: 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff4db, #e0ba73);
+  border-color: #fffaf0;
+  box-shadow: 0 0 10px rgba(231, 201, 139, 0.8);
+}
+
+.intro-dot.done {
+  background: rgba(231, 201, 139, 0.6);
+  border-color: rgba(231, 201, 139, 0.85);
+}
+
+.intro-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-key-hint {
+  font-size: 0.76rem;
+  color: rgba(246, 232, 206, 0.58);
+}
+
+.intro-key-hint kbd {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 224, 165, 0.28);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.intro-next-btn {
+  padding: 8px 20px;
+  font-size: 0.84rem;
+}
+
+.intro-fade-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: #080d1e;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.72s ease;
+}
+
+.intro-fade-curtain.on {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .intro-letterbox {
+    height: 54px;
+    padding: 0 14px;
+  }
+  .intro-scene-tag span:last-child {
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+  }
+  .intro-key-hint {
+    display: none;
+  }
+  .intro-bubble {
+    width: min(310px, 88vw);
+    padding: 13px 16px 14px;
+  }
+}
+
 /* === Top HUD — Editorial Frosted Glass === */
 .hud {
   position: fixed;

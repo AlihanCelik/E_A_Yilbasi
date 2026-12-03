@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=intro1" />
   </head>
   <body>
     <canvas id="gameCanvas"></canvas>
@@ -74,6 +74,38 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Açılış Animasyon Sahnesi (Diyaloglu & Konuşma Baloncuklu Sinematik Giriş) -->
+    <div id="introCutscene" class="intro-cutscene hidden" role="dialog" aria-modal="true" aria-label="Açılış Sahnesi">
+      <canvas id="introCanvas" class="intro-canvas"></canvas>
+
+      <div class="intro-letterbox intro-bar-top">
+        <div class="intro-scene-tag">
+          <span class="eyebrow-dot"></span>
+          <span>BİR YILIN HİKAYESİ • AÇILIŞ SAHNESİ</span>
+        </div>
+        <button id="btnSkipIntro" class="intro-skip-btn" type="button">Atla →</button>
+      </div>
+
+      <!-- Karakterlerin tam üzerinde konumlanan konuşma balonu -->
+      <div id="introBubble" class="intro-bubble hidden" aria-live="polite">
+        <div class="intro-bubble-head">
+          <span id="introSpeakerDot" class="intro-speaker-dot"></span>
+          <span id="introSpeakerName" class="intro-speaker-name">ESRA</span>
+        </div>
+        <p id="introBubbleText" class="intro-bubble-text"></p>
+      </div>
+
+      <div class="intro-letterbox intro-bar-bottom">
+        <div id="introDots" class="intro-dots" aria-hidden="true"></div>
+        <div class="intro-controls-right">
+          <span class="intro-key-hint">Tıkla veya <kbd>Space</kbd></span>
+          <button id="btnIntroNext" class="btn-primary intro-next-btn" type="button">Devam →</button>
+        </div>
+      </div>
+
+      <div id="introFadeCurtain" class="intro-fade-curtain" aria-hidden="true"></div>
     </div>
 
     <!-- Üst Bilgi Çubuğu (HUD) -->
@@ -307,11 +339,12 @@
       <button id="btnTouchAction" class="touch-btn touch-action-btn">İncele</button>
     </div>
 
-    <script src="data/months.js"></script>
-    <script src="data/mektuplar.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/artworks.js"></script>
-    <script src="js/renderer.js"></script>
-    <script src="js/game.js"></script>
+    <script src="data/months.js?v=intro1"></script>
+    <script src="data/mektuplar.js?v=intro1"></script>
+    <script src="js/audio.js?v=intro1"></script>
+    <script src="js/artworks.js?v=intro1"></script>
+    <script src="js/renderer.js?v=intro1"></script>
+    <script src="js/intro.js?v=intro1"></script>
+    <script src="js/game.js?v=intro1"></script>
   </body>
 </html>
