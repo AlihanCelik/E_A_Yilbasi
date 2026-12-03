@@ -48,15 +48,20 @@ window.IntroCutscene = (function () {
   let activeSpeaker = null; // "esra" | "alihan" | null
   let speakerPop = 0;
 
-  // Kokina bouquet sprite & animated hand-off state ("hidden" | "offering" | "passing" | "held")
+  // Cutscene sprites: kneeling Kokina proposal pose, Esra cradling Kokina pose, & walking bouquet
   const kokinaImg = new Image();
   kokinaImg.src = "assets/kokina-bouquet.png";
-  let kokina = {
-    stage: "hidden",
-    offerT: 0,
-    passT: 0,
-    receiveBounce: 0,
-  };
+  const kneelPoseImg = new Image();
+  kneelPoseImg.src = "assets/cutscene-kneel-kokina.png";
+  const holdPoseImg = new Image();
+  holdPoseImg.src = "assets/cutscene-esra-kokina.png";
+
+  // Smooth crossfading pose state: "walk" | "kneel" | "hold"
+  let currentPose = "walk";
+  let prevPose = "walk";
+  let poseBlend = 1;
+  let hasReceivedKokina = false;
+  let kokinaBounce = 0;
 
   let snowflakes = [];
   let floatingHearts = [];
@@ -218,12 +223,30 @@ window.IntroCutscene = (function () {
     });
   }
 
+  function setPose(nextPose) {
+    if (nextPose === currentPose) return;
+    prevPose = currentPose;
+    currentPose = nextPose;
+    poseBlend = 0;
+  }
+
   function getHeadScreenPos(speaker) {
-    // Matches Renderer.drawCouple upperSprite geometry scaled by coupleScale
     const isEsra = speaker === "esra";
-    const headX = coupleX + (isEsra ? -34 : 34) * coupleScale;
-    const headY = groundY - (isEsra ? 182 : 198) * coupleScale;
-    return { x: headX, y: headY };
+    if (currentPose === "kneel") {
+      return isEsra
+        ? { x: coupleX - 38 * coupleScale, y: groundY - 182 * coupleScale }
+        : { x: coupleX + 48 * coupleScale, y: groundY - 150 * coupleScale };
+    }
+    if (currentPose === "hold") {
+      return isEsra
+        ? { x: coupleX - 24 * coupleScale, y: groundY - 182 * coupleScale }
+        : { x: coupleX + 24 * coupleScale, y: groundY - 198 * coupleScale };
+    }
+    // Default "walk" pose (Renderer.drawCouple geometry)
+    return {
+      x: coupleX + (isEsra ? -34 : 34) * coupleScale,
+      y: groundY - (isEsra ? 182 : 198) * coupleScale,
+    };
   }
 
   function positionBubble() {
@@ -279,24 +302,29 @@ window.IntroCutscene = (function () {
     }
 
     if (item.efekt === "kokina_offer") {
-      kokina.stage = "offering";
-      kokina.offerT = 0;
-      kokina.passT = 0;
-      kokina.receiveBounce = 0;
-      spawnPortalSparkles(coupleX + 18 * coupleScale, groundY - 108 * coupleScale, 26);
-      spawnHearts(5);
+      setPose("kneel");
+      kokinaBounce = 1.0;
+      positionBubble();
+      spawnPortalSparkles(coupleX + 6 * coupleScale, groundY - 110 * coupleScale, 32);
+      spawnHearts(7);
+      if (window.SoundEngine && window.SoundEngine.playOpenPainting) {
+        window.SoundEngine.playOpenPainting();
+      }
     } else if (item.efekt === "kokina_receive") {
-      kokina.stage = "passing";
-      kokina.passT = 0;
-      kokina.receiveBounce = 0;
-      spawnHearts(10);
-      spawnPortalSparkles(coupleX - 10 * coupleScale, groundY - 115 * coupleScale, 24);
+      hasReceivedKokina = true;
+      setPose("hold");
+      kokinaBounce = 1.0;
+      positionBubble();
+      spawnHearts(12);
+      spawnPortalSparkles(coupleX - 16 * coupleScale, groundY - 115 * coupleScale, 28);
       if (window.SoundEngine && window.SoundEngine.playSaveMemory) {
         window.SoundEngine.playSaveMemory();
       }
     } else if (item.efekt === "portal") {
-      if (kokina.stage === "offering" || kokina.stage === "passing") {
-        kokina.stage = "held";
+      if (currentPose === "kneel") {
+        hasReceivedKokina = true;
+        setPose("hold");
+        positionBubble();
       }
       targetPortalGlow = 1.0;
       spawnPortalSparkles(portalX, groundY - 105, 34);
@@ -341,6 +369,7 @@ window.IntroCutscene = (function () {
   function beginWalkOut() {
     phase = "walk_out";
     activeSpeaker = null;
+    setPose("walk");
     targetPortalGlow = 1.35;
     bubbleEl.classList.remove("visible");
     spawnHearts(10);
@@ -716,35 +745,8 @@ window.IntroCutscene = (function () {
     time += dt;
     portalGlow += (targetPortalGlow - portalGlow) * Math.min(1, dt * 2.4);
     if (speakerPop > 0) speakerPop = Math.max(0, speakerPop - dt * 3.2);
-
-    // Kokina hand-off animation progression
-    if (kokina.stage === "offering") {
-      kokina.offerT = Math.min(1, kokina.offerT + dt * 1.75);
-    } else if (kokina.stage === "passing") {
-      kokina.passT = Math.min(1, kokina.passT + dt * 1.22);
-      if (Math.random() < dt * 22) {
-        const t = kokina.passT;
-        const arcX = coupleX + (20 - 63 * t) * coupleScale;
-        const arcY = groundY - (108 + Math.sin(t * Math.PI) * 24 - 8 * t) * coupleScale;
-        sparkles.push({
-          x: arcX + (Math.random() - 0.5) * 14,
-          y: arcY + (Math.random() - 0.5) * 14,
-          vx: (Math.random() - 0.5) * 24,
-          vy: -(12 + Math.random() * 24),
-          r: 1.5 + Math.random() * 2.2,
-          life: 1,
-          decay: 1.1,
-          color: Math.random() < 0.5 ? "#ffd88a" : "#ff6b8b",
-        });
-      }
-      if (kokina.passT >= 1) {
-        kokina.stage = "held";
-        kokina.receiveBounce = 1.0;
-        spawnHearts(6);
-      }
-    } else if (kokina.stage === "held" && kokina.receiveBounce > 0) {
-      kokina.receiveBounce = Math.max(0, kokina.receiveBounce - dt * 2.6);
-    }
+    if (poseBlend < 1) poseBlend = Math.min(1, poseBlend + dt * 2.5);
+    if (kokinaBounce > 0) kokinaBounce = Math.max(0, kokinaBounce - dt * 2.2);
 
     // 1. Couple choreography
     if (phase === "walk_in") {
@@ -895,23 +897,19 @@ window.IntroCutscene = (function () {
       ctx.fill();
     }
 
-    // Draw Esra & Alihan slightly larger (cinematic medium shot) with gentle speaker pop bounce
+    // Draw Esra & Alihan with smooth crossfading between walking, Alihan kneeling with Kokina, and Esra cradling Kokina!
     if (window.WorldRenderer && window.GAME_CONFIG) {
-      ctx.save();
-      const popLift = Math.sin(speakerPop * Math.PI) * -5;
-      // Softly fade the couple into the golden archway at the very end of walk_out
+      const popLift = Math.sin(speakerPop * Math.PI) * -4.5;
       let coupleAlpha = 1;
       if (phase === "walk_out" && coupleX > portalX - 70) {
         coupleAlpha = Math.max(0, (portalX + 20 - coupleX) / 90);
-        ctx.globalAlpha = coupleAlpha;
       }
-      ctx.translate(coupleX, groundY + popLift);
-      ctx.scale(coupleScale, coupleScale);
-      window.WorldRenderer.drawCouple(ctx, 0, 0, couplePlayer, sceneMonth, time, window.GAME_CONFIG.couple);
-      ctx.restore();
 
-      // Draw animated Kokina bouquet being offered by Alihan, gliding across, and cradled by Esra!
-      drawKokinaBouquet(coupleAlpha, popLift);
+      const ease = 1 - Math.pow(1 - poseBlend, 3);
+      if (poseBlend < 1 && prevPose !== currentPose) {
+        drawCouplePose(prevPose, coupleAlpha * (1 - ease), popLift);
+      }
+      drawCouplePose(currentPose, coupleAlpha * ease, popLift);
     }
 
     // Floating reaction hearts
@@ -950,72 +948,116 @@ window.IntroCutscene = (function () {
     });
   }
 
-  function drawKokinaBouquet(coupleAlpha, popLift) {
-    if (kokina.stage === "hidden" || !kokinaImg.complete || kokinaImg.naturalWidth === 0) return;
+  function drawCouplePose(poseName, alpha, popLift) {
+    if (alpha <= 0.01) return;
 
-    // Anchor positions relative to couple center & groundY
-    const offerX = coupleX + 20 * coupleScale;
-    const offerY = groundY - 106 * coupleScale;
-    const holdX = coupleX - 43 * coupleScale;
-    const holdY = groundY - 98 * coupleScale;
+    if (poseName === "kneel" && kneelPoseImg.complete && kneelPoseImg.naturalWidth > 0) {
+      const drawH = 190 * coupleScale;
+      const drawW = drawH * (kneelPoseImg.naturalWidth / kneelPoseImg.naturalHeight);
+      const cx = coupleX + 12 * coupleScale;
+      const breathe = 1 + Math.sin(time * 2.1) * 0.006;
+      const gentlePop = Math.sin(kokinaBounce * Math.PI) * -4;
 
-    let bx = offerX;
-    let by = offerY;
-    let rot = -0.26;
-    let bScale = 1.0;
-    let glowAlpha = 0.35;
+      ctx.save();
+      ctx.globalAlpha = alpha;
 
-    if (kokina.stage === "offering") {
-      // Smooth spring pop-in from Alihan's hand extending gently toward Esra
-      const t = kokina.offerT;
-      const easeOutBack = 1 + 2.1 * Math.pow(t - 1, 3) + 1.1 * Math.pow(t - 1, 2);
-      bScale = Math.max(0.05, easeOutBack);
-      bx = coupleX + (36 - 16 * Math.min(1, t)) * coupleScale;
-      by = offerY + (1 - Math.min(1, t)) * 18 * coupleScale + Math.sin(time * 3.1) * 2.6;
-      rot = -0.28 + Math.sin(time * 2.8) * 0.05;
-      glowAlpha = 0.55;
-    } else if (kokina.stage === "passing") {
-      // Romantic arched hand-off from Alihan directly into Esra's arms
-      const t = kokina.passT;
-      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      bx = offerX + (holdX - offerX) * ease;
-      by = offerY + (holdY - offerY) * ease - Math.sin(ease * Math.PI) * 26 * coupleScale;
-      rot = -0.28 + 0.14 * ease;
-      bScale = 1.0 + Math.sin(ease * Math.PI) * 0.14;
-      glowAlpha = 0.65;
-    } else if (kokina.stage === "held") {
-      const walkBob = Math.abs(couplePlayer.vx) > 6 ? -Math.abs(Math.sin(couplePlayer.walkCycle)) * 4.2 * coupleScale : Math.sin(time * 2.1) * -0.9;
-      const happyPop = Math.sin(kokina.receiveBounce * Math.PI) * -7 * coupleScale;
-      bx = holdX;
-      by = holdY + walkBob + happyPop + (popLift || 0) * 0.7;
-      rot = -0.15 + Math.sin(time * 1.9) * 0.025;
-      bScale = 0.96 + Math.sin(kokina.receiveBounce * Math.PI) * 0.12;
-      glowAlpha = 0.24 + kokina.receiveBounce * 0.35;
+      // Ground contact shadows under Esra's boots & Alihan's kneeling knee/boots
+      ctx.fillStyle = "rgba(10, 6, 22, 0.34)";
+      ctx.beginPath();
+      ctx.ellipse(cx - 48 * coupleScale, groundY + 4, 28 * coupleScale, 7 * coupleScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 36 * coupleScale, groundY + 4, 46 * coupleScale, 8 * coupleScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Warm golden romantic glow right around the Kokina bouquet being offered!
+      const aura = ctx.createRadialGradient(
+        cx - 2 * coupleScale,
+        groundY - 114 * coupleScale,
+        8,
+        cx - 2 * coupleScale,
+        groundY - 114 * coupleScale,
+        72 * coupleScale
+      );
+      aura.addColorStop(0, "rgba(255, 222, 152, 0.42)");
+      aura.addColorStop(0.55, "rgba(235, 92, 118, 0.16)");
+      aura.addColorStop(1, "rgba(235, 92, 118, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(cx - 2 * coupleScale, groundY - 114 * coupleScale, 72 * coupleScale, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(cx, groundY + 4 + gentlePop + (popLift || 0) * 0.4);
+      ctx.scale(1, breathe);
+      ctx.shadowColor = "rgba(10, 8, 22, 0.38)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+      ctx.drawImage(kneelPoseImg, -drawW / 2, -drawH, drawW, drawH);
+      ctx.restore();
+      return;
     }
 
-    const drawH = 62 * coupleScale * bScale;
-    const drawW = drawH * (kokinaImg.naturalWidth / kokinaImg.naturalHeight);
+    if (poseName === "hold" && holdPoseImg.complete && holdPoseImg.naturalWidth > 0) {
+      const drawH = 200 * coupleScale;
+      const drawW = drawH * (holdPoseImg.naturalWidth / holdPoseImg.naturalHeight);
+      const cx = coupleX;
+      const breathe = 1 + Math.sin(time * 2.2) * 0.006;
+      const gentlePop = Math.sin(kokinaBounce * Math.PI) * -4.5;
 
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Ground contact shadows under both standing figures
+      ctx.fillStyle = "rgba(10, 6, 22, 0.32)";
+      ctx.beginPath();
+      ctx.ellipse(cx - 24 * coupleScale, groundY + 4, 24 * coupleScale, 6.5 * coupleScale, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 24 * coupleScale, groundY + 4, 26 * coupleScale, 6.8 * coupleScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle warm glow behind the Kokina in Esra's hands
+      const aura = ctx.createRadialGradient(
+        cx - 12 * coupleScale,
+        groundY - 126 * coupleScale,
+        6,
+        cx - 12 * coupleScale,
+        groundY - 126 * coupleScale,
+        54 * coupleScale
+      );
+      aura.addColorStop(0, "rgba(255, 222, 152, 0.28)");
+      aura.addColorStop(1, "rgba(255, 222, 152, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(cx - 12 * coupleScale, groundY - 126 * coupleScale, 54 * coupleScale, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(cx, groundY + 4 + gentlePop + (popLift || 0) * 0.65);
+      ctx.scale(1, breathe);
+      ctx.shadowColor = "rgba(10, 8, 22, 0.36)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+      ctx.drawImage(holdPoseImg, -drawW / 2, -drawH, drawW, drawH);
+      ctx.restore();
+      return;
+    }
+
+    // Default "walk" pose using articulated Renderer.drawCouple
     ctx.save();
-    ctx.globalAlpha = coupleAlpha;
-    ctx.translate(bx, by);
-
-    // Soft warm romantic crimson-gold halo behind the Kokina
-    const aura = ctx.createRadialGradient(0, -4, 3, 0, -4, drawH * 0.75);
-    aura.addColorStop(0, `rgba(255, 212, 145, ${glowAlpha})`);
-    aura.addColorStop(0.55, `rgba(235, 86, 112, ${glowAlpha * 0.45})`);
-    aura.addColorStop(1, "rgba(235, 86, 112, 0)");
-    ctx.fillStyle = aura;
-    ctx.beginPath();
-    ctx.arc(0, -4, drawH * 0.75, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.rotate(rot);
-    ctx.shadowColor = "rgba(18, 8, 22, 0.42)";
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 3;
-    ctx.drawImage(kokinaImg, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.globalAlpha = alpha;
+    ctx.translate(coupleX, groundY + (popLift || 0));
+    ctx.scale(coupleScale, coupleScale);
+    window.WorldRenderer.drawCouple(ctx, 0, 0, couplePlayer, sceneMonth, time, window.GAME_CONFIG.couple);
     ctx.restore();
+
+    // When walking out into the portal after receiving the Kokina, Esra keeps carrying it warmly!
+    if (hasReceivedKokina && kokinaImg.complete && kokinaImg.naturalWidth > 0) {
+      const walkBob = Math.abs(couplePlayer.vx) > 6 ? -Math.abs(Math.sin(couplePlayer.walkCycle)) * 4.2 * coupleScale : 0;
+      const drawH = 52 * coupleScale;
+      const drawW = drawH * (kokinaImg.naturalWidth / kokinaImg.naturalHeight);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(coupleX - 42 * coupleScale, groundY - 96 * coupleScale + walkBob);
+      ctx.rotate(-0.16);
+      ctx.drawImage(kokinaImg, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+    }
   }
 
   function loop(now) {
@@ -1064,7 +1106,11 @@ window.IntroCutscene = (function () {
     floatingHearts = [];
     sparkles = [];
     lastStepHalf = 0;
-    kokina = { stage: "hidden", offerT: 0, passT: 0, receiveBounce: 0 };
+    currentPose = "walk";
+    prevPose = "walk";
+    poseBlend = 1;
+    hasReceivedKokina = false;
+    kokinaBounce = 0;
 
     bubbleEl.classList.remove("visible");
     bubbleEl.classList.add("hidden");
