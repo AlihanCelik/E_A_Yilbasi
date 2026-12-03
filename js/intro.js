@@ -48,13 +48,13 @@ window.IntroCutscene = (function () {
   let activeSpeaker = null; // "esra" | "alihan" | null
   let speakerPop = 0;
 
-  // Cutscene sprites: kneeling Kokina proposal pose, Esra cradling Kokina pose, & walking bouquet
-  const kokinaImg = new Image();
-  kokinaImg.src = "assets/kokina-bouquet.png";
+  // Cutscene sprites: kneeling Kokina proposal pose, Esra cradling Kokina pose, & walking-with-Kokina upper sprite
   const kneelPoseImg = new Image();
   kneelPoseImg.src = "assets/cutscene-kneel-kokina.png";
   const holdPoseImg = new Image();
   holdPoseImg.src = "assets/cutscene-esra-kokina.png";
+  const walkKokinaPreload = new Image();
+  walkKokinaPreload.src = "assets/couple-upper-kokina.png";
 
   // Smooth crossfading pose state: "walk" | "kneel" | "hold"
   let currentPose = "walk";
@@ -1052,26 +1052,17 @@ window.IntroCutscene = (function () {
       return;
     }
 
-    // Default "walk" pose using articulated Renderer.drawCouple
+    // Default "walk" pose using articulated Renderer.drawCouple (switches to Esra genuinely gripping Kokina once received!)
+    const coupleCfgForWalk = hasReceivedKokina
+      ? Object.assign({}, window.GAME_CONFIG.couple, { upperSprite: "assets/couple-upper-kokina.png" })
+      : window.GAME_CONFIG.couple;
+
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(coupleX, groundY + (popLift || 0));
     ctx.scale(coupleScale, coupleScale);
-    window.WorldRenderer.drawCouple(ctx, 0, 0, couplePlayer, sceneMonth, time, window.GAME_CONFIG.couple);
+    window.WorldRenderer.drawCouple(ctx, 0, 0, couplePlayer, sceneMonth, time, coupleCfgForWalk);
     ctx.restore();
-
-    // When walking out into the portal after receiving the Kokina, Esra keeps carrying it warmly!
-    if (hasReceivedKokina && kokinaImg.complete && kokinaImg.naturalWidth > 0) {
-      const walkBob = Math.abs(couplePlayer.vx) > 6 ? -Math.abs(Math.sin(couplePlayer.walkCycle)) * 4.2 * coupleScale : 0;
-      const drawH = 52 * coupleScale;
-      const drawW = drawH * (kokinaImg.naturalWidth / kokinaImg.naturalHeight);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.translate(coupleX - 42 * coupleScale, groundY - 96 * coupleScale + walkBob);
-      ctx.rotate(-0.16);
-      ctx.drawImage(kokinaImg, -drawW / 2, -drawH / 2, drawW, drawH);
-      ctx.restore();
-    }
   }
 
   function loop(now) {
