@@ -71,6 +71,8 @@
   const reminderToast = document.getElementById("reminderToast");
 
   const finaleModal = document.getElementById("finaleModal");
+  const finaleFxCanvas = document.getElementById("finaleFireworksCanvas");
+  const finaleFxCtx = finaleFxCanvas ? finaleFxCanvas.getContext("2d") : null;
   const finaleEyebrow = document.getElementById("finaleEyebrow");
   const finaleHeading = document.getElementById("finaleHeading");
   const finaleSubheading = document.getElementById("finaleSubheading");
@@ -135,6 +137,9 @@
   let particles = [];
   let fireworks = [];
   let fireworkCooldown = 0;
+  let finaleFxParticles = [];
+  let finaleFxCooldown = 0;
+  let finaleFxTimers = [];
   let paintingHitboxes = [];
   let toastTimeout = null;
 
@@ -179,6 +184,13 @@
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (finaleFxCanvas && finaleFxCtx) {
+      finaleFxCanvas.width = Math.floor(width * dpr);
+      finaleFxCanvas.height = Math.floor(height * dpr);
+      finaleFxCanvas.style.width = width + "px";
+      finaleFxCanvas.style.height = height + "px";
+      finaleFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     groundY = Math.round(height * 0.78);
     initParticles();
   }
@@ -277,6 +289,152 @@
       f.life -= f.decay * dt;
       if (f.life <= 0) fireworks.splice(i, 1);
     }
+  }
+
+  // Crisp side-framing fireworks for the New Year's Letter screen (bursting strictly in the sky left & right of the centered letter!)
+  function getFinaleSideX(side) {
+    const spread = finaleModal ? finaleModal.querySelector(".finale-spread") : null;
+    if (spread) {
+      const rect = spread.getBoundingClientRect();
+      const leftMargin = rect.left;
+      const rightMargin = width - rect.right;
+      if (side === "left") {
+        if (leftMargin > 60) {
+          return Math.max(28, leftMargin * (0.28 + Math.random() * 0.52));
+        }
+        return width * (0.04 + Math.random() * 0.05);
+      } else {
+        if (rightMargin > 60) {
+          return Math.min(width - 28, rect.right + rightMargin * (0.2 + Math.random() * 0.52));
+        }
+        return width * (0.91 + Math.random() * 0.05);
+      }
+    }
+    return side === "left" ? width * 0.07 : width * 0.93;
+  }
+
+  function spawnFinaleSideBurst(side, normY, scale = 1, withSound = true) {
+    const cx = getFinaleSideX(side);
+    const cy = height * (normY !== undefined ? normY : 0.14 + Math.random() * 0.62);
+    const palettes = [
+      ["#ffe29a", "#ffd166", "#fff7db"],
+      ["#ff8fab", "#ffb3c6", "#ffe5ec"],
+      ["#ffd166", "#ff9ebb", "#ffffff"],
+      ["#90e0ef", "#caf0f8", "#ffd166"],
+      ["#e0aaff", "#ffd166", "#fff6e5"],
+    ];
+    const pal = palettes[Math.floor(Math.random() * palettes.length)];
+    const count = Math.round(44 * scale);
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
+      const spd = (55 + Math.random() * 145) * scale;
+      finaleFxParticles.push({
+        x: cx,
+        y: cy,
+        px: cx,
+        py: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1.0,
+        decay: 0.56 + Math.random() * 0.42,
+        size: (2.2 + Math.random() * 2.2) * Math.min(1.18, scale),
+        color: pal[i % pal.length],
+        sparkle: i % 3 === 0,
+      });
+    }
+    // Inner shimmering gold ring
+    const inner = Math.round(14 * scale);
+    for (let i = 0; i < inner; i++) {
+      const ang = (i / inner) * Math.PI * 2;
+      const spd = (28 + Math.random() * 44) * scale;
+      finaleFxParticles.push({
+        x: cx,
+        y: cy,
+        px: cx,
+        py: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 0.92,
+        decay: 0.78 + Math.random() * 0.35,
+        size: 1.9,
+        color: "#ffffff",
+        sparkle: true,
+      });
+    }
+    if (withSound) window.SoundEngine.playFireworkPop();
+  }
+
+  function clearFinaleFx() {
+    finaleFxTimers.forEach((id) => clearTimeout(id));
+    finaleFxTimers = [];
+    finaleFxParticles = [];
+    if (finaleFxCtx) finaleFxCtx.clearRect(0, 0, width, height);
+  }
+
+  function updateAndRenderFinaleFx(dt) {
+    if (!finaleFxCtx) return;
+    if (modalOpen === "finale") {
+      finaleFxCooldown -= dt;
+      if (finaleFxCooldown <= 0) {
+        const yLeft = 0.14 + Math.random() * 0.58;
+        const yRight = 0.14 + Math.random() * 0.58;
+        spawnFinaleSideBurst("left", yLeft, 0.92 + Math.random() * 0.22, true);
+        finaleFxTimers.push(
+          setTimeout(() => {
+            if (modalOpen === "finale") {
+              spawnFinaleSideBurst("right", yRight, 0.92 + Math.random() * 0.22, false);
+            }
+          }, 180 + Math.random() * 180)
+        );
+        finaleFxCooldown = 0.95 + Math.random() * 0.65;
+      }
+    }
+
+    if (finaleFxParticles.length === 0) {
+      if (modalOpen !== "finale") finaleFxCtx.clearRect(0, 0, width, height);
+      return;
+    }
+
+    finaleFxCtx.clearRect(0, 0, width, height);
+    finaleFxCtx.save();
+    finaleFxCtx.globalCompositeOperation = "lighter";
+
+    for (let i = finaleFxParticles.length - 1; i >= 0; i--) {
+      const p = finaleFxParticles[i];
+      p.px = p.x;
+      p.py = p.y;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 105 * dt;
+      p.vx *= 0.978;
+      p.vy *= 0.985;
+      p.life -= p.decay * dt;
+      if (p.life <= 0) {
+        finaleFxParticles.splice(i, 1);
+        continue;
+      }
+
+      const flicker = p.sparkle ? 0.55 + 0.45 * Math.sin(time * 28 + i) : 1;
+      const alpha = Math.max(0, Math.min(1, p.life * flicker));
+
+      // Luminous comet streak
+      finaleFxCtx.strokeStyle = p.color;
+      finaleFxCtx.globalAlpha = alpha * 0.75;
+      finaleFxCtx.lineWidth = p.size * 0.85;
+      finaleFxCtx.lineCap = "round";
+      finaleFxCtx.beginPath();
+      finaleFxCtx.moveTo(p.px, p.py);
+      finaleFxCtx.lineTo(p.x, p.y);
+      finaleFxCtx.stroke();
+
+      // Bright glowing head
+      finaleFxCtx.fillStyle = p.color;
+      finaleFxCtx.globalAlpha = alpha;
+      finaleFxCtx.beginPath();
+      finaleFxCtx.arc(p.x, p.y, p.size * (0.45 + 0.55 * p.life), 0, Math.PI * 2);
+      finaleFxCtx.fill();
+    }
+    finaleFxCtx.restore();
   }
 
   function updateHUD() {
@@ -477,6 +635,21 @@
     if (f.music && f.music.src) {
       window.SoundEngine.playMonthMusic({ id: 12, name: "Yılbaşı Finali", music: f.music }, { keepCurrentOnError: true });
     }
+    // Immediate symmetrical left & right fireworks salvo framing the centered letter!
+    clearFinaleFx();
+    finaleFxCooldown = 1.05;
+    requestAnimationFrame(() => {
+      spawnFinaleSideBurst("left", 0.24, 1.12, true);
+      spawnFinaleSideBurst("right", 0.24, 1.12, false);
+    });
+    finaleFxTimers.push(
+      setTimeout(() => spawnFinaleSideBurst("left", 0.52, 1.05, true), 220),
+      setTimeout(() => spawnFinaleSideBurst("right", 0.52, 1.05, false), 280),
+      setTimeout(() => spawnFinaleSideBurst("left", 0.16, 1.16, true), 520),
+      setTimeout(() => spawnFinaleSideBurst("right", 0.16, 1.16, false), 580),
+      setTimeout(() => spawnFinaleSideBurst("left", 0.68, 1.0, false), 820),
+      setTimeout(() => spawnFinaleSideBurst("right", 0.68, 1.0, true), 860)
+    );
     spawnFireworkBurst();
     setTimeout(spawnFireworkBurst, 350);
     setTimeout(spawnFireworkBurst, 750);
@@ -830,6 +1003,7 @@
     lastFrame = now;
     update(dt);
     render();
+    updateAndRenderFinaleFx(dt);
     requestAnimationFrame(loop);
   }
 
@@ -981,11 +1155,13 @@
   });
 
   btnOpenAlbumFromFinale.addEventListener("click", () => {
+    clearFinaleFx();
     finaleModal.classList.remove("open");
     openAlbumModal();
   });
 
   btnRestartFromFinale.addEventListener("click", () => {
+    clearFinaleFx();
     finaleModal.classList.remove("open");
     modalOpen = null;
     isFinaleScene = false;

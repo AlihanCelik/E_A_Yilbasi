@@ -28,27 +28,27 @@ window.MEKTUPLAR = {
   // --------------------------------------------------------------------------
   yilbasiMektubu: {
     ustEtiket: "2026 → 2027 • YILBAŞI MEKTUBUM",
-    baslik: "Mutlu Yıllar, Esra’m",
+    baslik: "Mutlu Yıllar Prensesim",
     mektupTarihi: "31 ARALIK • YILBAŞI GECESİ",
-    hitap: "Canım Sevgilim Esra,",
+    hitap: "Canım sevgilim, birtanem,",
 
     // Her satır ayrı bir paragraftır. İstediğin kadar düzenleyebilir veya ekleyebilirsin:
     paragraflar: [
-      "Az önce el ele yürüdüğümüz bu on iki ayın her bir karesine baktığımda, içimde kelimelere sığmayan kocaman bir şükür büyüyor. Ocak ayının karlı dağlarından ve buz tutmuş göl kıyısındaki o sıcacık bakışından, Şubat ve Mart’ın huzurlu akşamlarına kadar seninle geçirdiğim her gün, hayatıma bambaşka bir anlam kattı.",
+      "Az önce el ele yürüdüğümüz bu on iki ayın her bir karesine baktığımda, içimde kelimelere sığmayan kocaman bir şükür büyüyor. Ocak ayının karlı dağlarından ve buz tutmuş göl kıyısındaki o sıcacık bakışından, Şubat ve Mart’ın huzurlu akşamlarına kadar seninle geçirdiğim her gün, hayatıma bambaşka bir anlam kattı aşkım.",
 
       "8 Nisan’da doğum gününü kutlarken yüzündeki o çocuksu ışıltı, Galata’nın ve Kuzguncuk’un sokaklarında elini sımsıkı tutarak yürümek, Mayıs’ın bahar kokusunu seninle içine çekmek... Hepsi dün gibi aklımda. Haziran’da mezuniyet gururumuzu paylaşmak, yağmurun altında sırılsıklam ıslanırken bile kahkahalarla şarkılara eşlik etmek, Temmuz ve Ağustos’un güneşli yollarında, çimenlerin üzerinde, boyalı ellerle ve bitmeyen sohbetlerle yazı yaşamak bana seninle her mevsimin ayrı güzel olduğunu öğretti.",
 
-      "Ve 29 Eylül... Birlikte ilk yılımızı geride bıraktığımız o akşam, sana bakarken kalbim hâlâ ilk günkü gibi hızlı atıyordu. 30 Ekim’de yeni yaşıma girerken yanımda gülümseyişini gördüğümde bir kez daha anladım: Hayatta alabileceğim en büyük hediye hiçbir pakete sığmaz, çünkü o zaten elimi tutan sensin.",
+      "Ve 29 Eylül... Birlikte ilk yılımızı geride bıraktığımız o akşam, sana bakarken kalbim hâlâ ilk günkü gibi hızlı atıyordu. 30 Ekim’de yeni yaşıma girerken yanımda gülümseyişini gördüğümde bir kez daha anladım: Hayatta alabileceğim en büyük hediye hiçbir pakete sığmaz, çünkü o zaten elimi tutan sensin ballı turtam.",
 
-      "Ama bu yılı benim için eşsiz kılan sadece büyük günler ya da özel kutlamalar değil; evde en doğal halimizle güldüğümüz akşamlar, anlamsız şakalaşmalarımız, karşılıklı içtiğimiz çaylar, yolda yürürken göz göze gelip durduk yere gülümsemelerimiz... Seninle en sıradan an bile ömür boyu saklamak isteyeceğim bir tabloya dönüşüyor.",
+      "Ama bu yılı benim için eşsiz kılan sadece büyük günler ya da özel kutlamalar değil; evde en doğal halimizle güldüğümüz akşamlar, anlamsız şakalaşmalarımız, karşılıklı içtiğimiz çaylar, yolda yürürken göz göze gelip durduk yere gülümsemelerimiz... Seninle en sıradan an bile ömür boyu saklamak isteyeceğim bir tabloya dönüşüyor tatlı eşşeğim.",
 
       "Şimdi koca bir yılı anı defterimize sığdırıp yeni bir yıla adım atıyoruz. Önümüzdeki yılda da yeni şehirler görelim, yeni şarkılar biriktirelim, bazen yağmurda ıslanalım, bazen sıcacık bir odada sessizce birbirimize sarılalım. Nereye gidersek gidelim, hangi mevsimde olursak olalım, yürümek istediğim tek yol seninle el ele yürüdüğüm yol.",
 
-      "Hayatıma kattığın her renk, yüzüme kondurduğun her gülüş ve kalbime verdiğin bu eşsiz huzur için sana binlerce kez teşekkür ederim. İyi ki varsın, iyi ki benimsin, iyi ki her yeni yıla seninle giriyorum. Mutlu yıllar sevgilim; seni her geçen gün daha da çok seviyorum.",
+      "Hayatıma kattığın her renk, yüzüme kondurduğun her gülüş ve kalbime verdiğin bu eşsiz huzur için sana binlerce kez teşekkür ederim prensesim. İyi ki varsın, iyi ki benimsin, iyi ki her yeni yıla seninle giriyorum. Mutlu yıllar aşkım; seni her geçen gün daha da çok seviyorum.",
     ],
 
-    imzaSatiri: "Daima el ele, sonsuza dek senin",
-    imzaIsim: "Alihan ♥",
+    imzaSatiri: "Seni her şeyden çok seviyorum,",
+    imzaIsim: "Hep seninle ♥",
   },
 
   // --------------------------------------------------------------------------
@@ -121,7 +121,7 @@ window.MEKTUPLAR = {
   // 4) ÖZEL GÜNLERE GİRİNCE ÜSTTE ÇIKAN KARŞILAMA MESAJLARI
   // --------------------------------------------------------------------------
   ozelGunMesajlari: {
-    nisan: "🎂 8 Nisan — İyi ki doğdun, iyi ki hayatımdasın sevgilim Esra!",
+    nisan: "🎂 8 Nisan — İyi ki doğdun, iyi ki hayatımdasın prensesim!",
     eylul: "♥ 29 Eylül — İlk yıl dönümümüz kutlu olsun sevgilim! Nice yıllarımıza...",
     ekim: "🎉 30 Ekim — Doğum günümde yanımda olduğun için en büyük hediyem sensin!",
   },

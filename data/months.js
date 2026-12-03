@@ -114,7 +114,7 @@ window.MONTHS_DATA = [
       {
         "id": "01-1",
         "image": "photos/01-ocak-1.jpg",
-        "title": "Ocak • Şehir Işıkları ve Akşam Yemeği",
+        "title": "Seninle her akşam güzel",
         "date": "Ocak",
         "caption": "Gözlerin diyorum, dünyaya açılan en güzel pencere.",
         "artTheme": "snowy_cabin",
@@ -123,7 +123,7 @@ window.MONTHS_DATA = [
       {
         "id": "01-2",
         "image": "photos/01-ocak-4.jpg",
-        "title": "Ocak • Baş Başa Bir Kış Günü",
+        "title": "Soğuğu unutturan tek şey",
         "date": "Ocak",
         "caption": "Ellerini tuttuğum an içimdeki bütün soğuklar eriyip bahara dönüyor.",
         "artTheme": "warm_coffee",
@@ -132,7 +132,7 @@ window.MONTHS_DATA = [
       {
         "id": "01-3",
         "image": "photos/01-ocak-2.jpg",
-        "title": "Ocak • Bembeyaz Dağlarda Yanak Yanağa",
+        "title": "Yanında her yer sıcak",
         "date": "Ocak",
         "caption": "İçimi ısıtan bir güneş gibisin, bütün kışlarıma inat.",
         "artTheme": "snow_walk",
@@ -141,7 +141,7 @@ window.MONTHS_DATA = [
       {
         "id": "01-4",
         "image": "photos/01-ocak-3.jpg",
-        "title": "Ocak • Donmuş Göl Kıyısında Göz Göze",
+        "title": "Baktıkça içim ısınıyor",
         "date": "Ocak",
         "caption": "Seni düşünmek güzel şey, ümitli şey; dünyanın en güzel sesinden en güzel şarkıyı dinlemek gibi.",
         "artTheme": "lantern_night",
@@ -150,7 +150,7 @@ window.MONTHS_DATA = [
       {
         "id": "01-5",
         "image": "photos/01-ocak-5.jpg",
-        "title": "Ocak • Karda Közde Mısır & Sıcak Çay",
+        "title": "En güzel kışım sensin",
         "date": "Ocak",
         "caption": "Kalpten kalbe bir yol vardır, görülmez.",
         "artTheme": "snowy_cabin",
@@ -190,7 +190,7 @@ window.MONTHS_DATA = [
       {
         "id": "02-1",
         "image": "photos/02-subat-1.jpg",
-        "title": "Şubat • Yağmur Altında En Güzel Gülüş",
+        "title": "Gülüşün bütün şehri ısıtır",
         "date": "Şubat",
         "caption": "Bir gülüşünle dünyanın bütün karanlığı dağılır.",
         "artTheme": "lantern_night",
@@ -199,7 +199,7 @@ window.MONTHS_DATA = [
       {
         "id": "02-2",
         "image": "photos/02-subat-2.jpg",
-        "title": "Şubat • Nergis Kokulu Bir Gün",
+        "title": "Baharı gözlerinde taşıyorsun",
         "date": "Şubat",
         "caption": "Gül kokuyorsun, bir de amansız güzel.",
         "artTheme": "roses",
@@ -208,7 +208,7 @@ window.MONTHS_DATA = [
       {
         "id": "02-3",
         "image": "photos/02-subat-3.jpg",
-        "title": "Şubat • En Tatlı Öpücük Karesi",
+        "title": "Kalbim hep sana atıyor",
         "date": "Şubat",
         "caption": "Beni öp, sonra doğur beni.",
         "artTheme": "heart_moon",
@@ -217,7 +217,7 @@ window.MONTHS_DATA = [
       {
         "id": "02-4",
         "image": "photos/02-subat-4.jpg",
-        "title": "Şubat • Sıcacık Işıkların Altında",
+        "title": "İyi ki yoluma çıktın",
         "date": "Şubat",
         "caption": "İki kalp arasında en kısa yol: Birbirine uzanmış iki kol.",
         "artTheme": "warm_coffee",
@@ -226,7 +226,7 @@ window.MONTHS_DATA = [
       {
         "id": "02-5",
         "image": "photos/02-subat-5.jpg",
-        "title": "Şubat • Metro Camındaki Yansımamız",
+        "title": "Her yerde aklım sende",
         "date": "Şubat",
         "caption": "Başını göğsüme yasladığında bütün dünya susuyor, sadece kalbimiz konuşuyor.",
         "artTheme": "snow_walk",
@@ -266,7 +266,7 @@ window.MONTHS_DATA = [
       {
         "id": "03-1",
         "image": "photos/03-mart-1.jpg",
-        "title": "Mart • Çiçekli Bahçede İlk Bahar",
+        "title": "Sen gelince bahar geliyor",
         "date": "Mart",
         "caption": "Sen çıkardın karşıma, bütün mevsimler bahar oldu.",
         "artTheme": "spring_branch",
@@ -275,7 +275,7 @@ window.MONTHS_DATA = [
       {
         "id": "03-2",
         "image": "photos/03-mart-2.jpg",
-        "title": "Mart • Meydanda Göz Göze",
+        "title": "Dünyam seninle güzelleşti",
         "date": "Mart",
         "caption": "Ben sana mecburum bilemezsin, adını mıh gibi aklımda tutuyorum.",
         "artTheme": "sunny_park",
@@ -284,7 +284,7 @@ window.MONTHS_DATA = [
       {
         "id": "03-3",
         "image": "photos/03-mart-3.jpg",
-        "title": "Mart • Akşam Işıklarının Altında",
+        "title": "Geceme doğan ışığımsın",
         "date": "Mart",
         "caption": "Sevmek ne uzun kelime, derin deniz mavisi.",
         "artTheme": "blossom_path",
@@ -293,7 +293,7 @@ window.MONTHS_DATA = [
       {
         "id": "03-4",
         "image": "photos/03-mart-4.jpg",
-        "title": "Mart • Kampüs Koridorlarında Biz",
+        "title": "Adımlarımız hep yan yana",
         "date": "Mart",
         "caption": "Öyle güzelsin ki, kuş koysunlar yoluna.",
         "artTheme": "daisy_field",
@@ -302,7 +302,7 @@ window.MONTHS_DATA = [
       {
         "id": "03-5",
         "image": "photos/03-mart-5.jpg",
-        "title": "Mart • Çiçeklerin En Güzeli Yanımda",
+        "title": "Çiçeklerden bile güzelsin",
         "date": "Mart",
         "caption": "Kalbimde açan en güzel çiçek hep senin adınla anılır.",
         "artTheme": "butterflies",
@@ -349,7 +349,7 @@ window.MONTHS_DATA = [
       {
         "id": "04-1",
         "image": "photos/04-nisan-1.jpg",
-        "title": "Nisan • Taş Duvarların Işığında",
+        "title": "Her bakışın ayrı huzur",
         "date": "Nisan",
         "caption": "Ne zaman seni düşünsem, bir ceylan su içmeye iner.",
         "artTheme": "umbrella_rain",
@@ -358,7 +358,7 @@ window.MONTHS_DATA = [
       {
         "id": "04-2",
         "image": "photos/04-nisan-2.jpg",
-        "title": "8 Nisan • İyi ki Doğdun Esra!",
+        "title": "8 Nisan • İyi ki Doğdun Sevgilim",
         "date": "8 Nisan • Esra'nın Doğum Günü",
         "caption": "Bana dünyada en büyük iyiliği sen yaptın: Var oldun.",
         "artTheme": "birthday_cake",
@@ -369,7 +369,7 @@ window.MONTHS_DATA = [
       {
         "id": "04-3",
         "image": "photos/04-nisan-3.jpg",
-        "title": "Nisan • Galata'da Göz Göze",
+        "title": "Şehrin en güzel manzarası sensin",
         "date": "Nisan",
         "caption": "Dünyada hiçbir şey, senin yüzündeki bir tebessüm kadar değerli değildir.",
         "artTheme": "rainbow_hills",
@@ -378,7 +378,7 @@ window.MONTHS_DATA = [
       {
         "id": "04-4",
         "image": "photos/04-nisan-4.jpg",
-        "title": "Nisan • Renkli Sokaklarda Biz",
+        "title": "Seninle kaybolmak bile güzel",
         "date": "Nisan",
         "caption": "Büyüdükçe büyüyor gözlerin, ben sana mecburum bilemezsin.",
         "artTheme": "wildflowers",
@@ -387,7 +387,7 @@ window.MONTHS_DATA = [
       {
         "id": "04-5",
         "image": "photos/04-nisan-5.jpg",
-        "title": "Nisan • Kız Kulesi'nde Gün Batımı",
+        "title": "Gözlerine sığar bütün İstanbul",
         "date": "Nisan",
         "caption": "Gözlerine baktıkça bütün güzel yarınlarımı orada görüyorum.",
         "artTheme": "blossom_path",
@@ -427,7 +427,7 @@ window.MONTHS_DATA = [
       {
         "id": "05-1",
         "image": "photos/05-mayis-1.jpg",
-        "title": "Mayıs • Karaoke Gecesi & Şarkılarımız",
+        "title": "En sevdiğim şarkı sesin",
         "date": "Mayıs",
         "caption": "Seni saklayacağım inan; yazdıklarımda, çizdiklerimde, şarkılarımda, sözlerimde.",
         "artTheme": "daisy_field",
@@ -436,7 +436,7 @@ window.MONTHS_DATA = [
       {
         "id": "05-2",
         "image": "photos/05-mayis-2.jpg",
-        "title": "Mayıs • Kumsalda Güneşli Bir Gün",
+        "title": "Güneş bile seni kıskanır",
         "date": "Mayıs",
         "caption": "İkimiz birden sevinebiliriz, göğe bakalım.",
         "artTheme": "picnic_sun",
@@ -445,7 +445,7 @@ window.MONTHS_DATA = [
       {
         "id": "05-3",
         "image": "photos/05-mayis-3.jpg",
-        "title": "Mayıs • Deniz Kıyısında Piknik",
+        "title": "Huzurun adı sensin",
         "date": "Mayıs",
         "caption": "Bir incecik tebessümün, bütün yorgunluğumu alır gider.",
         "artTheme": "butterflies",
@@ -454,7 +454,7 @@ window.MONTHS_DATA = [
       {
         "id": "05-4",
         "image": "photos/05-mayis-4.jpg",
-        "title": "Mayıs • Yemyeşil Tepelerde",
+        "title": "Nefes aldığım en güzel yer",
         "date": "Mayıs",
         "caption": "Gönül kimi severse, güzel odur.",
         "artTheme": "sunny_park",
@@ -463,7 +463,7 @@ window.MONTHS_DATA = [
       {
         "id": "05-5",
         "image": "photos/05-mayis-5.jpg",
-        "title": "Mayıs • Sımsıkı Sarıldığımız O An",
+        "title": "Sarıldığında zaman duruyor",
         "date": "Mayıs",
         "caption": "Senin bu ellerinde ne var bilmiyorum, göğe bakalım.",
         "artTheme": "golden_hour",
@@ -503,7 +503,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-1",
         "image": "photos/06-haziran-1.jpg",
-        "title": "Haziran • Mezuniyet Gururumuz",
+        "title": "Gururum, sevincim, her şeyim",
         "date": "Haziran",
         "caption": "En güzel günlerimiz: henüz birlikte yaşamadıklarımız.",
         "artTheme": "summer_sun",
@@ -512,7 +512,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-2",
         "image": "photos/06-haziran-2.jpg",
-        "title": "Haziran • Festivalde Göz Göze",
+        "title": "Kalabalıkta bile sadece sen",
         "date": "Haziran",
         "caption": "Sevdanla güzelleşiyor bu dünya; seninle her şey daha anlamlı.",
         "artTheme": "golden_hour",
@@ -521,7 +521,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-3",
         "image": "photos/06-haziran-3.jpg",
-        "title": "Haziran • Konserde Yağmur Altında",
+        "title": "Seninle ıslanmak bile şölen",
         "date": "Haziran",
         "caption": "Sen kocaman çöllerde bir kalabalık gibisin, kocaman denizlerde ender bir balık gibisin.",
         "artTheme": "umbrella_rain",
@@ -530,7 +530,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-4",
         "image": "photos/06-haziran-4.jpg",
-        "title": "Haziran • Vahşi Batı'da İkimiz",
+        "title": "Yanında hep çocuk gibiyim",
         "date": "Haziran",
         "caption": "Tuttukça güçleniyorum, kalabalık oluyorum; bırakma ellerimi.",
         "artTheme": "sunny_park",
@@ -539,7 +539,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-5",
         "image": "photos/06-haziran-5.jpg",
-        "title": "Haziran • Sahilde Kızıl Gün Batımı",
+        "title": "Gün batımı gözlerinde güzel",
         "date": "Haziran",
         "caption": "Gözlerin bana her baktığında yeniden doğuyorum.",
         "artTheme": "beach_sunset",
@@ -548,7 +548,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-6",
         "image": "photos/06-haziran-6.jpg",
-        "title": "Haziran • Mezuniyet Balosu",
+        "title": "Bütün gözler üzerimizdeydi",
         "date": "Haziran",
         "caption": "Yeryüzü aşkın yüzü oluncaya dek, hep el ele.",
         "artTheme": "pier_evening",
@@ -557,7 +557,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-7",
         "image": "photos/06-haziran-7.jpg",
-        "title": "Haziran • Sarı Çiçekli Yaylada El Ele",
+        "title": "Elimi hiç bırakma sevgilim",
         "date": "Haziran",
         "caption": "Ellerini tuttuğumda zamanın durmasını diliyorum.",
         "artTheme": "daisy_field",
@@ -566,7 +566,7 @@ window.MONTHS_DATA = [
       {
         "id": "06-8",
         "image": "photos/06-haziran-8.jpg",
-        "title": "Haziran • Diplomalar Havaya! 🎓",
+        "title": "Birlikte nice başarılara",
         "date": "Haziran",
         "caption": "Aşk, iki kişinin dünyayı yeniden kurmasıdır.",
         "artTheme": "summer_sun",
@@ -606,7 +606,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-0",
         "image": "photos/07-temmuz-0.jpg",
-        "title": "Temmuz • El Ele Yeni Yolculuğa Merhaba",
+        "title": "Yolumuz hep açık olsun",
         "date": "Temmuz",
         "caption": "Seninle her yolculuk bir masal; elin elimde oldukça bütün yollar güzel.",
         "poet": "Cemal Süreya",
@@ -615,7 +615,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-1",
         "image": "photos/07-temmuz-1.jpg",
-        "title": "Temmuz • Tatlı Bir Donut Molası",
+        "title": "Tatlı telaşım, canım sevgilim",
         "date": "Temmuz",
         "caption": "Karadutum, çatal karam, çingenem; daha nem olacaktın bir tanem.",
         "artTheme": "beach_sunset",
@@ -624,7 +624,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-2",
         "image": "photos/07-temmuz-2.jpg",
-        "title": "Temmuz • Kırmızı Klasikler ve Biz",
+        "title": "Seninle her yol macera",
         "date": "Temmuz",
         "caption": "Sen benim sarhoşluğumsun; ne ayıldım, ne ayılabilirim, ne ayılmak isterim.",
         "artTheme": "ice_cream",
@@ -633,7 +633,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-3",
         "image": "photos/07-temmuz-3.jpg",
-        "title": "Temmuz • Gözlükleri Değiş Tokuş",
+        "title": "Gülmek sana çok yakışıyor",
         "date": "Temmuz",
         "caption": "Ne kadar yaşarsan yaşa, sevdiğin kadardır ömrün.",
         "artTheme": "pier_evening",
@@ -642,7 +642,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-4",
         "image": "photos/07-temmuz-4.jpg",
-        "title": "Temmuz • Ahşap Çatı Katında Göz Göze",
+        "title": "Baş başa olunca dünya bizim",
         "date": "Temmuz",
         "caption": "Seninle yan yana olmak, masmavi bir denize karşı uyanmak gibi.",
         "artTheme": "sailboat",
@@ -651,7 +651,7 @@ window.MONTHS_DATA = [
       {
         "id": "07-5",
         "image": "photos/07-temmuz-5.jpg",
-        "title": "Temmuz • Minik Ördeğimizle Selfie",
+        "title": "Küçük anlar, büyük mutluluklar",
         "date": "Temmuz",
         "caption": "Bir gün değil, her gün yeniden aşık oluyorum sana.",
         "artTheme": "golden_hour",
@@ -691,7 +691,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-1",
         "image": "photos/08-agustos-1.jpg",
-        "title": "Ağustos • Çimenlerde Yaz Güneşi",
+        "title": "Yazım da kışım da sensin",
         "date": "Ağustos",
         "caption": "Yüreğim hep sende durur; her atışı senin adını fısıldar.",
         "artTheme": "starry_sky",
@@ -700,7 +700,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-2",
         "image": "photos/08-agustos-2.jpg",
-        "title": "Ağustos • Ellerinin Arasında Huzur",
+        "title": "Ellerin en güvenli yerim",
         "date": "Ağustos",
         "caption": "Sana söylemek istediğim en güzel söz: henüz söylememiş olduğum sözdür.",
         "artTheme": "moon_lake",
@@ -709,7 +709,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-3",
         "image": "photos/08-agustos-3.jpg",
-        "title": "Ağustos • Altın Saatte Yanak Yanağa",
+        "title": "Sana bakmaya doyamıyorum",
         "date": "Ağustos",
         "caption": "İnsan sevdiğini gözlerinden tanır, karanlıkta bile.",
         "artTheme": "campfire",
@@ -718,7 +718,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-4",
         "image": "photos/08-agustos-4.jpg",
-        "title": "Ağustos • Kedili Tuval & Boyalı Burun",
+        "title": "Hayatıma renk katan kadın",
         "date": "Ağustos",
         "caption": "Gece yıldızlara bak; gülen bir yıldız görürsen bil ki sana gülümsüyorum.",
         "artTheme": "heart_moon",
@@ -727,7 +727,7 @@ window.MONTHS_DATA = [
       {
         "id": "08-5",
         "image": "photos/08-agustos-5.jpg",
-        "title": "Ağustos • Mavi Örtüde Yaz Pikniği",
+        "title": "Seninle her gün tatil",
         "date": "Ağustos",
         "caption": "Seni, nasıl ve ne zaman başladığını bilmeden, doğrudan ve tereddütsüz seviyorum.",
         "artTheme": "starry_sky",
@@ -774,7 +774,7 @@ window.MONTHS_DATA = [
       {
         "id": "09-1",
         "image": "photos/09-eylul-3.jpg",
-        "title": "Eylül • Sonbahar Güneşinde Biz",
+        "title": "Mevsimler değişir, sevgim artar",
         "date": "Eylül",
         "caption": "Seninle her yer vatan, seninle her mevsim bahar.",
         "poet": "Sezai Karakoç",
@@ -783,7 +783,7 @@ window.MONTHS_DATA = [
       {
         "id": "09-2",
         "image": "photos/09-eylul-4.jpg",
-        "title": "Eylül • Tablomuzu Tamamlarken",
+        "title": "Birlikte her şey tamam",
         "date": "Eylül",
         "caption": "İnsan bir kez sevdi mi, bütün mevsimler o olur.",
         "poet": "Cahit Zarifoğlu",
@@ -792,7 +792,7 @@ window.MONTHS_DATA = [
       {
         "id": "09-3",
         "image": "photos/09-eylul-5.jpg",
-        "title": "Eylül • Huzurlu Bir Eylül Günü",
+        "title": "Sessizliğin bile bana huzur",
         "date": "Eylül",
         "caption": "Tek hecelik aşk: Sen.",
         "poet": "Cemal Safi",
@@ -801,7 +801,7 @@ window.MONTHS_DATA = [
       {
         "id": "09-4",
         "image": "photos/09-eylul-1.jpg",
-        "title": "Eylül • Yıl Dönümü Akşamı",
+        "title": "Heyecanım hâlâ ilk günkü gibi",
         "date": "Eylül",
         "caption": "Öyle güzelsin ki, baktıkça ömrüm uzuyor.",
         "poet": "Ahmed Arif",
@@ -810,7 +810,7 @@ window.MONTHS_DATA = [
       {
         "id": "09-5",
         "image": "photos/09-eylul-2.jpg",
-        "title": "29 Eylül • İlk Yıl Dönümümüz ♥",
+        "title": "29 Eylül • İyi ki İlk Yılımız",
         "date": "29 Eylül • 1. Yıl Dönümü",
         "caption": "Tesadüf seni önüme çıkarmasaydı, her şeyden habersiz yaşayıp gidecektim.",
         "poet": "Sabahattin Ali",
@@ -859,7 +859,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-1",
         "image": "photos/10-ekim-1.jpg",
-        "title": "Ekim • Aynadaki Yansımamız",
+        "title": "Yanıma en çok yakışansın",
         "date": "Ekim",
         "caption": "Seninle geçen her gün, ömrümün en güzel şiiri.",
         "artTheme": "maple_tree",
@@ -868,7 +868,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-2",
         "image": "photos/10-ekim-2.jpg",
-        "title": "Ekim • Şehre Karşı En Tatlı Öpücük",
+        "title": "Ömrümün en güzel durağı",
         "date": "Ekim",
         "caption": "Sen benim yazdığım en güzel şiir, yaşadığım en güzel aşksın.",
         "artTheme": "cozy_street",
@@ -877,7 +877,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-3",
         "image": "photos/10-ekim-3.jpg",
-        "title": "Ekim • Sımsıkı Sarıldığımız Akşam",
+        "title": "Kokun evim gibi",
         "date": "Ekim",
         "caption": "İnsanın insana verebileceği en güzel şey, kalbinin sıcaklığıdır.",
         "artTheme": "autumn_moon",
@@ -886,7 +886,7 @@ window.MONTHS_DATA = [
       {
         "id": "10-4",
         "image": "photos/10-ekim-4.jpg",
-        "title": "30 Ekim • Alihan'ın Doğum Günü 🎉",
+        "title": "30 Ekim • En Güzel Hediyem Sensin",
         "date": "30 Ekim • Alihan'ın Doğum Günü",
         "caption": "Aşk, birbirine bakmak değil, birlikte aynı yöne bakmaktır.",
         "artTheme": "birthday_sparklers",
@@ -928,7 +928,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-1",
         "image": "photos/11-kasim-1.jpg",
-        "title": "Kasım • Sıcak Akşam Gülüşü",
+        "title": "Akşamlarım seninle aydınlık",
         "date": "Kasım",
         "caption": "Aşkın gözleri kör değildir; aksine sevdiğini herkesten güzel görür.",
         "artTheme": "rainy_window",
@@ -937,7 +937,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-2",
         "image": "photos/11-kasim-2.jpg",
-        "title": "Kasım • Cam Kenarında Baş Başa",
+        "title": "Bir bakışın her şeye yeter",
         "date": "Kasım",
         "caption": "Bana seni sevmek yakışır; sana da hep gülümsemek.",
         "artTheme": "lantern_bridge",
@@ -946,7 +946,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-3",
         "image": "photos/11-kasim-3.jpg",
-        "title": "Kasım • Yolda En Tatlı Şımarıklık",
+        "title": "Neşen hiç eksilmesin",
         "date": "Kasım",
         "caption": "Sen yanımda olunca kalbimde kocaman bir bahar açıyor.",
         "artTheme": "cozy_books",
@@ -955,7 +955,7 @@ window.MONTHS_DATA = [
       {
         "id": "11-4",
         "image": "photos/11-kasim-4.jpg",
-        "title": "Kasım • Sonbahar Güneşinde Biz",
+        "title": "Sonbaharımın en sıcak güneşi",
         "date": "Kasım",
         "caption": "İçimdeki bütün güzel şeylerin sebebi sensin.",
         "artTheme": "warm_coffee",
@@ -995,7 +995,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-1",
         "image": "photos/12-aralik-16.jpg",
-        "title": "Anı Defteri • Aynadaki Yansımamız",
+        "title": "Aynı karede hep biz",
         "date": "Yılın Anı Defteri • 1 / 19",
         "caption": "Seni sevmek, yaşamanın en güzel biçimidir.",
         "artTheme": "holiday_lights",
@@ -1004,7 +1004,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-2",
         "image": "photos/12-aralik-7.jpg",
-        "title": "Anı Defteri • Saray Işıklarında Göz Göze",
+        "title": "Gözlerin kalbimin aynası",
         "date": "Yılın Anı Defteri • 2 / 19",
         "caption": "Gözlerinle bakınca dünya başka türlü güzelleşiyor.",
         "artTheme": "christmas_tree",
@@ -1013,7 +1013,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-3",
         "image": "photos/12-aralik-17.jpg",
-        "title": "Anı Defteri • Palmiyeler & Minik Dostumuz",
+        "title": "Sevgin her yere yakışıyor",
         "date": "Yılın Anı Defteri • 3 / 19",
         "caption": "Seninle her anım bayram, her gülüşün bahar.",
         "artTheme": "snow_walk",
@@ -1022,7 +1022,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-4",
         "image": "photos/12-aralik-11.jpg",
-        "title": "Anı Defteri • Saha Kenarında Mola",
+        "title": "Yorgunluğumu alan tek kişi",
         "date": "Yılın Anı Defteri • 4 / 19",
         "caption": "Yan yana olunca en sıradan gün bile unutulmaz olur.",
         "artTheme": "warm_coffee",
@@ -1031,7 +1031,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-5",
         "image": "photos/12-aralik-9.jpg",
-        "title": "Anı Defteri • Güneşli Sahil Gülüşü",
+        "title": "İçimi açan o tebessüm",
         "date": "Yılın Anı Defteri • 5 / 19",
         "caption": "Gülüşün yüzüme vurduğunda bütün dünya aydınlanır.",
         "artTheme": "holiday_lights",
@@ -1040,7 +1040,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-6",
         "image": "photos/12-aralik-3.jpg",
-        "title": "Anı Defteri • Pembe Balon & Mutlu Tebessüm",
+        "title": "Yüzündeki ışık hiç sönmesin",
         "date": "Yılın Anı Defteri • 6 / 19",
         "caption": "Sevgiyle bakan iki göz, dünyanın en güzel manzarasıdır.",
         "artTheme": "snow_walk",
@@ -1049,7 +1049,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-7",
         "image": "photos/12-aralik-8.jpg",
-        "title": "Anı Defteri • Mezuniyet Gururumuz",
+        "title": "Omuz omuza her gün",
         "date": "Yılın Anı Defteri • 7 / 19",
         "caption": "Seninle omuz omuza yürüdüğüm her yol güzeldir.",
         "artTheme": "christmas_tree",
@@ -1058,7 +1058,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-8",
         "image": "photos/12-aralik-10.jpg",
-        "title": "Anı Defteri • Yağmur Altında Konser",
+        "title": "Şarkılar seninle anlamlı",
         "date": "Yılın Anı Defteri • 8 / 19",
         "caption": "Seninle ıslanmak bile dünyanın en güzel şarkısıdır.",
         "artTheme": "holiday_lights",
@@ -1067,7 +1067,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-9",
         "image": "photos/12-aralik-13.jpg",
-        "title": "Anı Defteri • Sahne Işıkları Altında Biz",
+        "title": "Geceler seninle hep güzel",
         "date": "Yılın Anı Defteri • 9 / 19",
         "caption": "Kalbim senin adını her söylediğinde bir melodi başlar.",
         "artTheme": "newyear_fireworks",
@@ -1076,7 +1076,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-10",
         "image": "photos/12-aralik-12.jpg",
-        "title": "Anı Defteri • Gece Işıklarında Deniz Kıyısı",
+        "title": "Yıldızlar kadar yakınsın bana",
         "date": "Yılın Anı Defteri • 10 / 19",
         "caption": "Yıldızlar kadar çok değil, bir tek sensin gökyüzüm.",
         "artTheme": "holiday_lights",
@@ -1085,7 +1085,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-11",
         "image": "photos/12-aralik-14.jpg",
-        "title": "Anı Defteri • Denize Karşı En İçten Kahkaha",
+        "title": "Kahkahan ömrüme ömür katar",
         "date": "Yılın Anı Defteri • 11 / 19",
         "caption": "Sen güldüğünde içimde bütün çiçekler aynı anda açar.",
         "artTheme": "snow_walk",
@@ -1094,7 +1094,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-12",
         "image": "photos/12-aralik-15.jpg",
-        "title": "Anı Defteri • Mavi Dillerle Çocukça Neşe",
+        "title": "En çok seninle eğleniyorum",
         "date": "Yılın Anı Defteri • 12 / 19",
         "caption": "Seninle çocuk gibi gülmek, ömrümün en tatlı hediyesi.",
         "artTheme": "warm_coffee",
@@ -1103,7 +1103,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-13",
         "image": "photos/12-aralik-1.jpg",
-        "title": "Anı Defteri • Evde En Doğal Halimiz",
+        "title": "Olduğun gibi çok güzelsin",
         "date": "Yılın Anı Defteri • 13 / 19",
         "caption": "Baktığım her yerde senin yüzün, tuttuğum her elde senin sıcaklığın.",
         "artTheme": "christmas_tree",
@@ -1112,7 +1112,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-14",
         "image": "photos/12-aralik-19.jpg",
-        "title": "Anı Defteri • Sıcacık Ev Akşamı",
+        "title": "Sıcacık yuvam, canım sevgilim",
         "date": "Yılın Anı Defteri • 14 / 19",
         "caption": "Seninle aynı çatı altında susmak bile aşktır.",
         "artTheme": "warm_coffee",
@@ -1121,7 +1121,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-15",
         "image": "photos/12-aralik-18.jpg",
-        "title": "Anı Defteri • Gün Batımında Şakalaşmalar",
+        "title": "Her halinle sana aşığım",
         "date": "Yılın Anı Defteri • 15 / 19",
         "caption": "Hayat seninle hep biraz daha neşeli, hep biraz daha güzel.",
         "artTheme": "holiday_lights",
@@ -1130,7 +1130,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-16",
         "image": "photos/12-aralik-5.jpg",
-        "title": "Anı Defteri • Çay & Tatlı Sohbetimiz",
+        "title": "Sohbetine hiç doyamıyorum",
         "date": "Yılın Anı Defteri • 16 / 19",
         "caption": "Bir fincan çay, bir de sen; dünyadan başka ne isterim.",
         "artTheme": "warm_coffee",
@@ -1139,7 +1139,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-17",
         "image": "photos/12-aralik-6.jpg",
-        "title": "Anı Defteri • Çiçeklerin En Güzeline",
+        "title": "Her şeyin en güzeline layıksın",
         "date": "Yılın Anı Defteri • 17 / 19",
         "caption": "Dünyanın bütün çiçekleri toplansa, bir gülüşüne denk olmaz.",
         "artTheme": "christmas_tree",
@@ -1148,7 +1148,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-18",
         "image": "photos/12-aralik-4.jpg",
-        "title": "Anı Defteri • Tek Mum, Bin Dilek",
+        "title": "Bütün dileklerimde sen varsın",
         "date": "Yılın Anı Defteri • 18 / 19",
         "caption": "Kalbinde ne taşıdığını ancak o kalbi en çok seven bilir.",
         "artTheme": "holiday_lights",
@@ -1157,7 +1157,7 @@ window.MONTHS_DATA = [
       {
         "id": "12-19",
         "image": "photos/12-aralik-2.jpg",
-        "title": "Anı Defteri • El Ele Yeni Yıla Doğru",
+        "title": "El ele, nice yıllarımıza",
         "date": "Yılın Anı Defteri • 19 / 19",
         "caption": "Sen benim en güzel şiirimsin; gözlerin ise en derin dizesi.",
         "artTheme": "newyear_fireworks",
