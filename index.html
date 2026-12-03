@@ -108,6 +108,37 @@
       <div id="introFadeCurtain" class="intro-fade-curtain" aria-hidden="true"></div>
     </div>
 
+    <!-- Yılbaşı Finali Animasyon Sahnesi (Mektuptan Önce Gece Yarısı, Havai Fişek & Mühürlü Zarf) -->
+    <div id="finaleCutscene" class="intro-cutscene hidden" role="dialog" aria-modal="true" aria-label="Yılbaşı Final Sahnesi">
+      <canvas id="finaleCutsceneCanvas" class="intro-canvas"></canvas>
+
+      <div class="intro-letterbox intro-bar-top">
+        <div class="intro-scene-tag">
+          <span class="eyebrow-dot"></span>
+          <span>31 ARALIK • 23:59 — YILBAŞI GECESİ</span>
+        </div>
+        <button id="btnSkipFinaleCutscene" class="intro-skip-btn" type="button">Mektuba Geç →</button>
+      </div>
+
+      <div id="finaleBubble" class="intro-bubble hidden" aria-live="polite">
+        <div class="intro-bubble-head">
+          <span class="intro-speaker-dot"></span>
+          <span id="finaleSpeakerName" class="intro-speaker-name">ESRA</span>
+        </div>
+        <p id="finaleBubbleText" class="intro-bubble-text"></p>
+      </div>
+
+      <div class="intro-letterbox intro-bar-bottom">
+        <div id="finaleDots" class="intro-dots" aria-hidden="true"></div>
+        <div class="intro-controls-right">
+          <span class="intro-key-hint">Tıkla veya <kbd>Space</kbd></span>
+          <button id="btnFinaleNext" class="btn-primary intro-next-btn" type="button">Devam →</button>
+        </div>
+      </div>
+
+      <div id="finaleCutsceneFade" class="intro-fade-curtain" aria-hidden="true"></div>
+    </div>
+
     <!-- Üst Bilgi Çubuğu (HUD) -->
     <header id="hud" class="hud hidden">
       <div class="hud-pill">
@@ -342,11 +373,12 @@
     </div>
 
     <script src="data/months.js?v=intro9"></script>
-    <script src="data/mektuplar.js?v=intro8"></script>
+    <script src="data/mektuplar.js?v=intro10"></script>
     <script src="js/audio.js?v=intro1"></script>
     <script src="js/artworks.js?v=intro1"></script>
     <script src="js/renderer.js?v=intro1"></script>
     <script src="js/intro.js?v=intro7"></script>
-    <script src="js/game.js?v=intro8"></script>
+    <script src="js/finale-cutscene.js?v=intro10"></script>
+    <script src="js/game.js?v=intro10"></script>
   </body>
 </html>

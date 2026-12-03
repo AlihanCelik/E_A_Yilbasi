@@ -64,6 +64,37 @@ window.MEKTUPLAR = {
   ],
 
   // --------------------------------------------------------------------------
+  // 1.8) FİNAL ANİMASYON SAHNESİ DİYALOGLARI (Aralık bitince mektuptan önce oynar)
+  // kim: "esra" veya "alihan" — İstediğin gibi düzenleyebilir, satır ekleyebilirsin!
+  // --------------------------------------------------------------------------
+  finalDiyaloglari: [
+    {
+      kim: "esra",
+      soz: "On iki ayın hepsini el ele baştan yürüdük… Her karede yeniden aynı heyecanı hissettim!",
+    },
+    {
+      kim: "alihan",
+      soz: "Koca bir yılı birlikte geride bıraktık prensesim… Saat tam on iki oldu, gökyüzüne bak!",
+      efekt: "midnight_fireworks",
+    },
+    {
+      kim: "esra",
+      soz: "Vay canına, gökyüzü ışıl ışıl! Mutlu yıllar aşkım… İyi ki her anımda yanımdasın!",
+      efekt: "embrace",
+    },
+    {
+      kim: "alihan",
+      soz: "Mutlu yıllar ballı turtam… Ama bitmedi, bu yılbaşı gecesi için sana içimden gelenleri yazdığım bir mektup var.",
+      efekt: "envelope",
+    },
+    {
+      kim: "esra",
+      soz: "Bir mektup mu?! Hemen açıp okuyalım birtanem!",
+      efekt: "open_letter",
+    },
+  ],
+
+  // --------------------------------------------------------------------------
   // 2) YILBAŞI FİNAL MEKTUBU (Aralık bitince açılan uzun mektup)
   // --------------------------------------------------------------------------
   yilbasiMektubu: {

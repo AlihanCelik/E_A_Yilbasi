@@ -886,7 +886,7 @@
       const nextMonth = window.MONTHS_DATA[month.id];
       btnNextMonth.textContent = `${nextMonth.name} Ayına Geç →`;
     } else {
-      btnNextMonth.textContent = "Yılbaşı Mektubunu Aç →";
+      btnNextMonth.textContent = "Yılbaşı Gecesine Geç ✨";
     }
 
     quoteModal.classList.add("open");
@@ -901,7 +901,14 @@
       saveProgress();
       transitionToMonth(currentMonthIdx + 1);
     } else {
-      openFinaleModal();
+      if (window.FinaleCutscene && typeof window.FinaleCutscene.start === "function") {
+        modalOpen = "finale_cutscene";
+        window.FinaleCutscene.start(() => {
+          openFinaleModal();
+        });
+      } else {
+        openFinaleModal();
+      }
     }
   }
 
