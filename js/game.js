@@ -109,6 +109,8 @@
 
   let started = false;
   let introPlaying = false;
+  let returnToFinaleAfterAlbum = false;
+  let returnToAlbumAfterPainting = false;
   let currentMonthIdx = 0;
   let unlockedMonthIdx = 0;
   let viewedPaintings = new Set(); // painting.id
@@ -866,7 +868,13 @@
     }
     paintingModal.classList.remove("open");
     activePainting = null;
-    modalOpen = null;
+    if (returnToAlbumAfterPainting) {
+      returnToAlbumAfterPainting = false;
+      modalOpen = "album";
+      albumModal.classList.add("open");
+    } else {
+      modalOpen = null;
+    }
   }
 
   function openMonthQuote() {
@@ -1058,6 +1066,7 @@
         `;
         item.addEventListener("click", () => {
           albumModal.classList.remove("open");
+          returnToAlbumAfterPainting = returnToFinaleAfterAlbum;
           openPaintingModal(p);
         });
         row.appendChild(item);
@@ -1350,8 +1359,7 @@
         monthsModal.classList.remove("open");
         modalOpen = null;
       } else if (modalOpen === "album") {
-        albumModal.classList.remove("open");
-        modalOpen = null;
+        closeAlbumModal();
       }
     }
   });
@@ -1462,15 +1470,30 @@
     }
   });
 
-  btnAlbum.addEventListener("click", openAlbumModal);
-  btnCloseAlbum.addEventListener("click", () => {
+  function closeAlbumModal() {
     albumModal.classList.remove("open");
-    modalOpen = null;
+    if (returnToFinaleAfterAlbum) {
+      returnToFinaleAfterAlbum = false;
+      modalOpen = "finale";
+      finaleModal.classList.add("open");
+      finaleFxCooldown = 0.65;
+      requestAnimationFrame(() => {
+        spawnFinaleSideBurst("left", 0.26, 1.05, false);
+        spawnFinaleSideBurst("right", 0.26, 1.05, false);
+      });
+    } else {
+      modalOpen = null;
+    }
+  }
+
+  btnAlbum.addEventListener("click", () => {
+    returnToFinaleAfterAlbum = false;
+    openAlbumModal();
   });
+  btnCloseAlbum.addEventListener("click", closeAlbumModal);
   albumModal.addEventListener("click", (e) => {
     if (e.target === albumModal) {
-      albumModal.classList.remove("open");
-      modalOpen = null;
+      closeAlbumModal();
     }
   });
 
@@ -1486,7 +1509,7 @@
 
   btnOpenAlbumFromFinale.addEventListener("click", () => {
     clearFinaleFx();
-    if (window.FinaleCutscene && window.FinaleCutscene.close) window.FinaleCutscene.close();
+    returnToFinaleAfterAlbum = true;
     finaleModal.classList.remove("open");
     openAlbumModal();
   });
@@ -1495,9 +1518,37 @@
     clearFinaleFx();
     if (window.FinaleCutscene && window.FinaleCutscene.close) window.FinaleCutscene.close();
     finaleModal.classList.remove("open");
+    albumModal.classList.remove("open");
+    paintingModal.classList.remove("open");
+    quoteModal.classList.remove("open");
+    monthsModal.classList.remove("open");
+
     modalOpen = null;
     isFinaleScene = false;
-    transitionToMonth(0);
+    returnToFinaleAfterAlbum = false;
+    returnToAlbumAfterPainting = false;
+    started = false;
+    introPlaying = false;
+
+    // Reset silently back to Month 1 ready for a fresh playthrough from the opening Title Screen
+    currentMonthIdx = 0;
+    layout = getMonthLayout(window.MONTHS_DATA[0]);
+    player.x = 180;
+    player.vx = 0;
+    player.facing = 1;
+    player.targetX = null;
+    cameraX = 0;
+    fireworks = [];
+    initParticles();
+    initTitleBackdrop();
+    updateHUD();
+
+    hud.classList.add("hidden");
+    touchControls.classList.add("hidden");
+    if (window.SoundEngine && window.SoundEngine.beginTransitionFade) {
+      window.SoundEngine.beginTransitionFade(900);
+    }
+    titleScreen.classList.remove("hidden", "leaving");
   });
 
   // === Initialize ===
