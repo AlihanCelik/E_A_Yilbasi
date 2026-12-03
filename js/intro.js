@@ -52,23 +52,27 @@ window.IntroCutscene = (function () {
   let floatingHearts = [];
   let sparkles = [];
   let stars = [];
+  let skyLanterns = [];
+  let bokehOrbs = [];
+  let shootingStar = null;
+  let shootingStarCooldown = 2.6;
 
   const sceneMonth = {
     id: 0,
     slug: "intro",
     name: "Ocak",
     season: "newyear",
-    timeOfDay: "night",
+    timeOfDay: "dusk",
     palette: {
-      skyTop: "#070f24",
-      skyMid: "#13264d",
-      skyBottom: "#2b4a78",
-      hillFar: "#142645",
-      hillNear: "#1f3a63",
-      groundTop: "#edf4ff",
-      groundBottom: "#c4d6ee",
-      accent: "#ffd875",
-      lampGlow: "rgba(255, 222, 140, 0.62)",
+      skyTop: "#121029",
+      skyMid: "#3b2249",
+      skyBottom: "#c97b7a",
+      hillFar: "#24193a",
+      hillNear: "#2e1f42",
+      groundTop: "#f3e8e2",
+      groundBottom: "#c9b6bf",
+      accent: "#ffd88a",
+      lampGlow: "rgba(255, 210, 138, 0.72)",
     },
   };
 
@@ -110,25 +114,53 @@ window.IntroCutscene = (function () {
 
   function initBackdropParticles() {
     snowflakes = [];
-    for (let i = 0; i < 82; i++) {
+    for (let i = 0; i < 64; i++) {
       snowflakes.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.3 + Math.random() * 2.8,
-        vy: 18 + Math.random() * 34,
-        vx: (Math.random() - 0.5) * 18,
+        r: 1.2 + Math.random() * 2.5,
+        vy: 15 + Math.random() * 28,
+        vx: (Math.random() - 0.5) * 16,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.32 + Math.random() * 0.58,
+        alpha: 0.28 + Math.random() * 0.52,
       });
     }
     stars = [];
-    for (let i = 0; i < 64; i++) {
+    for (let i = 0; i < 72; i++) {
       stars.push({
         x: Math.random() * w,
-        y: 62 + Math.random() * (groundY * 0.54),
-        r: 0.8 + Math.random() * 1.7,
+        y: 62 + Math.random() * (groundY * 0.44),
+        r: 0.75 + Math.random() * 1.6,
         phase: Math.random() * Math.PI * 2,
         spd: 1.4 + Math.random() * 2.4,
+      });
+    }
+    // Floating romantic sky lanterns (dilek fenerleri) drifting softly upward
+    skyLanterns = [];
+    for (let i = 0; i < 13; i++) {
+      const depth = 0.42 + Math.random() * 0.68;
+      skyLanterns.push({
+        x: Math.random() * w,
+        y: 80 + Math.random() * (groundY - 170),
+        depth,
+        vy: -(7 + depth * 11),
+        swayAmp: 8 + Math.random() * 12,
+        swaySpd: 0.5 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+    // Soft cinematic warm golden bokeh orbs
+    bokehOrbs = [];
+    for (let i = 0; i < 16; i++) {
+      bokehOrbs.push({
+        x: Math.random() * w,
+        y: 75 + Math.random() * (groundY - 60),
+        r: 14 + Math.random() * 34,
+        vx: (Math.random() - 0.5) * 7,
+        vy: -(3 + Math.random() * 6),
+        alpha: 0.04 + Math.random() * 0.08,
+        hue: i % 3 === 0 ? "255, 182, 198" : "255, 222, 150",
+        phase: Math.random() * Math.PI * 2,
       });
     }
   }
@@ -329,108 +361,245 @@ window.IntroCutscene = (function () {
 
   function drawSceneBackdrop() {
     const pal = sceneMonth.palette;
+    const waterTopY = groundY - 66;
 
-    // 1. Deep New Year's Eve sky gradient
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-    skyGrad.addColorStop(0, pal.skyTop);
-    skyGrad.addColorStop(0.55, pal.skyMid);
-    skyGrad.addColorStop(1, pal.skyBottom);
+    // 1. Romantic velvety twilight sky (midnight indigo -> plum rose -> warm blush gold horizon)
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, waterTopY);
+    skyGrad.addColorStop(0, "#100e26");
+    skyGrad.addColorStop(0.32, "#27183c");
+    skyGrad.addColorStop(0.66, "#663455");
+    skyGrad.addColorStop(0.88, "#bd6f75");
+    skyGrad.addColorStop(1, "#f0b494");
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle magical aurora veil across upper sky
-    ctx.save();
-    const aurGrad = ctx.createLinearGradient(0, 60, w, groundY * 0.55);
-    aurGrad.addColorStop(0, "rgba(120, 170, 255, 0)");
-    aurGrad.addColorStop(0.35, "rgba(140, 200, 255, 0.07)");
-    aurGrad.addColorStop(0.68, "rgba(245, 198, 130, 0.08)");
-    aurGrad.addColorStop(1, "rgba(255, 150, 180, 0)");
-    ctx.fillStyle = aurGrad;
-    ctx.beginPath();
-    ctx.moveTo(0, groundY * 0.25);
-    for (let x = 0; x <= w; x += 60) {
-      const y = groundY * 0.26 + Math.sin(x * 0.005 + time * 0.45) * 26;
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(w, groundY * 0.52);
-    ctx.lineTo(0, groundY * 0.52);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    // Dreamy rose-gold romantic glow behind the horizon
+    const horizonGlow = ctx.createRadialGradient(w * 0.52, waterTopY, 20, w * 0.52, waterTopY, w * 0.65);
+    horizonGlow.addColorStop(0, "rgba(255, 204, 152, 0.34)");
+    horizonGlow.addColorStop(0.45, "rgba(232, 134, 156, 0.16)");
+    horizonGlow.addColorStop(1, "rgba(232, 134, 156, 0)");
+    ctx.fillStyle = horizonGlow;
+    ctx.fillRect(0, 0, w, waterTopY + 40);
 
-    // 2. Twinkling stars
+    // 2. Twinkling stars in upper twilight sky
     stars.forEach((s) => {
       const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * s.spd + s.phase));
-      ctx.fillStyle = `rgba(255, 248, 232, ${tw * 0.85})`;
+      ctx.fillStyle = `rgba(255, 245, 228, ${tw * 0.88})`;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // 3. Crescent Moon with soft halo
-    const moonX = w * 0.2;
-    const moonY = Math.max(115, groundY * 0.24);
-    const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 85);
-    moonGlow.addColorStop(0, "rgba(255, 244, 214, 0.34)");
-    moonGlow.addColorStop(1, "rgba(255, 244, 214, 0)");
-    ctx.fillStyle = moonGlow;
+    // Occasional delicate shooting star
+    if (shootingStar) {
+      ctx.save();
+      const grad = ctx.createLinearGradient(
+        shootingStar.x,
+        shootingStar.y,
+        shootingStar.x - shootingStar.vx * 0.14,
+        shootingStar.y - shootingStar.vy * 0.14
+      );
+      grad.addColorStop(0, `rgba(255, 248, 225, ${shootingStar.life})`);
+      grad.addColorStop(1, "rgba(255, 220, 175, 0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(shootingStar.x, shootingStar.y);
+      ctx.lineTo(shootingStar.x - shootingStar.vx * 0.14, shootingStar.y - shootingStar.vy * 0.14);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Large warm pearl-gold full moon with romantic rose-gold halo
+    const moonX = w * 0.22;
+    const moonY = Math.max(112, waterTopY * 0.32);
+    const moonOuter = ctx.createRadialGradient(moonX, moonY, 12, moonX, moonY, 145);
+    moonOuter.addColorStop(0, "rgba(255, 236, 198, 0.48)");
+    moonOuter.addColorStop(0.42, "rgba(255, 190, 185, 0.18)");
+    moonOuter.addColorStop(1, "rgba(255, 190, 185, 0)");
+    ctx.fillStyle = moonOuter;
     ctx.beginPath();
-    ctx.arc(moonX, moonY, 85, 0, Math.PI * 2);
+    ctx.arc(moonX, moonY, 145, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#fff5d6";
+    const moonDisk = ctx.createRadialGradient(moonX - 7, moonY - 7, 3, moonX, moonY, 30);
+    moonDisk.addColorStop(0, "#fffdf5");
+    moonDisk.addColorStop(0.7, "#ffecc4");
+    moonDisk.addColorStop(1, "#f2cf94");
+    ctx.fillStyle = moonDisk;
     ctx.beginPath();
-    ctx.arc(moonX, moonY, 22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = pal.skyMid;
-    ctx.beginPath();
-    ctx.arc(moonX + 8, moonY - 5, 19, 0, Math.PI * 2);
+    ctx.arc(moonX, moonY, 29, 0, Math.PI * 2);
     ctx.fill();
 
-    // 4. Distant snowy hills + warm distant city lights
-    ctx.fillStyle = pal.hillFar;
+    // 4. Floating Sky Lanterns (Dilek Fenerleri) drifting softly up into the night
+    skyLanterns.forEach((l) => {
+      const lx = l.x + Math.sin(time * l.swaySpd + l.phase) * l.swayAmp;
+      const ly = l.y;
+      const lw = 8.5 * l.depth;
+      const lh = 12 * l.depth;
+      const flicker = 0.86 + 0.14 * Math.sin(time * 5.2 + l.phase);
+
+      // Warm lantern halo
+      const lg = ctx.createRadialGradient(lx, ly, 1, lx, ly, lh * 2.8);
+      lg.addColorStop(0, `rgba(255, 206, 122, ${0.42 * l.depth * flicker})`);
+      lg.addColorStop(0.55, `rgba(255, 152, 96, ${0.14 * l.depth})`);
+      lg.addColorStop(1, "rgba(255, 152, 96, 0)");
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lh * 2.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Lantern paper body
+      ctx.save();
+      ctx.translate(lx, ly);
+      const bodyGrad = ctx.createLinearGradient(0, -lh * 0.5, 0, lh * 0.5);
+      bodyGrad.addColorStop(0, `rgba(255, 178, 102, ${0.86 * l.depth})`);
+      bodyGrad.addColorStop(0.65, `rgba(255, 224, 152, ${0.95 * l.depth})`);
+      bodyGrad.addColorStop(1, `rgba(255, 250, 225, ${0.95 * l.depth})`);
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.roundRect(-lw * 0.5, -lh * 0.5, lw, lh, lw * 0.35);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 5. Distant romantic hills & warm twinkling city skyline across the water
+    ctx.fillStyle = "#261838";
     ctx.beginPath();
-    ctx.moveTo(0, groundY);
-    for (let x = 0; x <= w + 40; x += 40) {
-      const hy = groundY - 76 - Math.sin(x * 0.0045 + 0.6) * 34 - Math.cos(x * 0.009) * 14;
+    ctx.moveTo(0, waterTopY + 4);
+    for (let x = 0; x <= w + 40; x += 36) {
+      const hy = waterTopY - 26 - Math.sin(x * 0.005 + 0.7) * 24 - Math.cos(x * 0.011) * 10;
       ctx.lineTo(x, hy);
     }
-    ctx.lineTo(w, groundY);
+    ctx.lineTo(w, waterTopY + 4);
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = pal.hillNear;
-    ctx.beginPath();
-    ctx.moveTo(0, groundY);
-    for (let x = 0; x <= w + 40; x += 40) {
-      const hy = groundY - 38 - Math.sin(x * 0.006 + 2.1) * 20;
-      ctx.lineTo(x, hy);
+    // Subtle twinkling distant warm amber city lights along the far shore
+    for (let i = 0; i < 42; i++) {
+      const cx = ((i * 89) % (w + 40)) - 20;
+      const cy = waterTopY - 4 - ((i * 23) % 14);
+      const tw = 0.45 + 0.55 * Math.sin(time * 2.1 + i * 1.3);
+      ctx.fillStyle = i % 4 === 0 ? `rgba(255, 185, 198, ${tw * 0.65})` : `rgba(255, 224, 156, ${tw * 0.72})`;
+      ctx.fillRect(cx, cy, 2.2, 2.2);
     }
-    ctx.lineTo(w, groundY);
-    ctx.closePath();
-    ctx.fill();
 
-    // 5. Snowy pine trees & warm vintage streetlamp
+    // 6. Calm twilight waterfront sea with shimmering moon & city light reflections
+    const waterGrad = ctx.createLinearGradient(0, waterTopY, 0, groundY);
+    waterGrad.addColorStop(0, "#46284d");
+    waterGrad.addColorStop(0.5, "#281b3d");
+    waterGrad.addColorStop(1, "#18132d");
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(0, waterTopY, w, groundY - waterTopY);
+
+    // Shimmering golden moon reflection ripples on the water
+    for (let r = 0; r < 11; r++) {
+      const ry = waterTopY + 5 + r * ((groundY - waterTopY - 10) / 11);
+      const rw = (36 - r * 1.4) + Math.sin(time * 2.4 + r * 1.1) * 9;
+      const rx = moonX + Math.sin(time * 1.6 + r * 0.9) * 5;
+      ctx.fillStyle = `rgba(255, 224, 168, ${0.34 - r * 0.022})`;
+      ctx.beginPath();
+      ctx.roundRect(rx - rw / 2, ry, rw, 2.4, 2);
+      ctx.fill();
+    }
+
+    // Warm rose-gold reflections from shore lights
+    for (let i = 0; i < 18; i++) {
+      const rx = ((i * 113) % w);
+      const ry = waterTopY + 8 + ((i * 17) % Math.max(18, groundY - waterTopY - 16));
+      const rw = 10 + Math.sin(time * 2.8 + i) * 5;
+      ctx.fillStyle = `rgba(255, 206, 150, 0.16)`;
+      ctx.fillRect(rx - rw / 2, ry, rw, 1.8);
+    }
+
+    // 7. Elegant waterfront promenade railing draped with twinkling warm fairy lights
+    const railTopY = groundY - 36;
+    ctx.strokeStyle = "rgba(22, 16, 36, 0.85)";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(0, railTopY);
+    ctx.lineTo(w, railTopY);
+    ctx.stroke();
+
+    ctx.lineWidth = 1.6;
+    for (let px = 16; px < w; px += 34) {
+      ctx.beginPath();
+      ctx.moveTo(px, railTopY);
+      ctx.lineTo(px, groundY);
+      ctx.stroke();
+    }
+    // Delicate warm fairy bulbs draped along the railing
+    for (let px = 26; px < w; px += 52) {
+      const tw = 0.55 + 0.45 * Math.sin(time * 3.1 + px * 0.04);
+      const rg = ctx.createRadialGradient(px, railTopY + 3, 1, px, railTopY + 3, 11);
+      rg.addColorStop(0, `rgba(255, 232, 170, ${0.65 * tw})`);
+      rg.addColorStop(1, "rgba(255, 200, 130, 0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(px, railTopY + 3, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(255, 246, 214, ${0.9 * tw})`;
+      ctx.beginPath();
+      ctx.arc(px, railTopY + 3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 8. Soft bokeh glow orbs drifting dreamily across the background
+    bokehOrbs.forEach((b) => {
+      const pulse = 0.75 + 0.25 * Math.sin(time * 1.4 + b.phase);
+      const bg = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, b.r);
+      bg.addColorStop(0, `rgba(${b.hue}, ${b.alpha * pulse})`);
+      bg.addColorStop(1, `rgba(${b.hue}, 0)`);
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 9. Cozy snowy pine trees, romantic park bench & warm vintage streetlamp
     if (window.WorldRenderer) {
       const treePositions = [
-        Math.round(w * 0.08),
-        Math.round(stopX - 170),
-        Math.round(stopX + 165),
+        Math.round(w * 0.07),
+        Math.round(stopX - 185),
         Math.round(portalX + 115),
       ];
       treePositions.forEach((tx, idx) => {
-        window.WorldRenderer.drawSeasonalTree(ctx, tx, groundY, sceneMonth, 0.92 + (idx % 2) * 0.16, time, idx + 3);
+        window.WorldRenderer.drawSeasonalTree(ctx, tx, groundY, sceneMonth, 0.9 + (idx % 2) * 0.16, time, idx + 3);
       });
 
-      const lampX = stopX - 108;
+      // Romantic wooden bench right next to the streetlamp
+      const benchX = stopX - 138;
+      ctx.save();
+      ctx.translate(benchX, groundY);
+      ctx.fillStyle = "#4d2f2e";
+      ctx.fillRect(-34, -22, 68, 6);
+      ctx.fillRect(-34, -32, 68, 6);
+      ctx.fillStyle = "#261b26";
+      ctx.fillRect(-30, -34, 4, 34);
+      ctx.fillRect(26, -34, 4, 34);
+      ctx.fillStyle = "#69413d";
+      ctx.fillRect(-36, -14, 72, 5);
+      ctx.restore();
+
+      const lampX = stopX - 102;
       window.WorldRenderer.drawLampPost(ctx, lampX, groundY, sceneMonth, time);
       if (portalX - lampX > 180) {
-        window.WorldRenderer.drawFairyLights(ctx, lampX, portalX - 58, groundY - 122, time, "#ffd875");
+        window.WorldRenderer.drawFairyLights(ctx, lampX, portalX - 58, groundY - 122, time, "#ffd88a");
       }
       window.WorldRenderer.drawGround(ctx, w, h, groundY, 0, sceneMonth);
+
+      // Warm golden lamp reflection pool on the snowy walkway
+      const pool = ctx.createRadialGradient(lampX + 40, groundY + 12, 8, lampX + 40, groundY + 12, 165);
+      pool.addColorStop(0, "rgba(255, 214, 146, 0.28)");
+      pool.addColorStop(1, "rgba(255, 214, 146, 0)");
+      ctx.fillStyle = pool;
+      ctx.beginPath();
+      ctx.ellipse(lampX + 40, groundY + 12, 165, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // 6. Enchanted Golden Year-Archway ("2026 • Anıların Kapısı") on the right!
+    // 10. Enchanted Golden Year-Archway ("2026 • Anıların Kapısı") on the right
     drawPortalArchway();
   }
 
@@ -591,6 +760,43 @@ window.IntroCutscene = (function () {
       if (s.x > w + 15) s.x = -10;
       if (s.x < -15) s.x = w + 10;
     });
+
+    // 2b. Floating sky lanterns & dreamy bokeh orbs
+    skyLanterns.forEach((l) => {
+      l.y += l.vy * dt;
+      if (l.y < 52) {
+        l.y = groundY - 72;
+        l.x = Math.random() * w;
+      }
+    });
+    bokehOrbs.forEach((b) => {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.y < 40) {
+        b.y = groundY - 30;
+        b.x = Math.random() * w;
+      }
+    });
+
+    // 2c. Occasional romantic shooting star
+    if (shootingStar) {
+      shootingStar.x += shootingStar.vx * dt;
+      shootingStar.y += shootingStar.vy * dt;
+      shootingStar.life -= dt * 1.35;
+      if (shootingStar.life <= 0) shootingStar = null;
+    } else {
+      shootingStarCooldown -= dt;
+      if (shootingStarCooldown <= 0) {
+        shootingStar = {
+          x: w * (0.28 + Math.random() * 0.58),
+          y: 72 + Math.random() * (groundY * 0.22),
+          vx: 360 + Math.random() * 140,
+          vy: 105 + Math.random() * 55,
+          life: 1,
+        };
+        shootingStarCooldown = 3.8 + Math.random() * 3.5;
+      }
+    }
 
     // 3. Floating hearts
     for (let i = floatingHearts.length - 1; i >= 0; i--) {
