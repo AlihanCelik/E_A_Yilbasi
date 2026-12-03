@@ -125,16 +125,16 @@ window.MONTHS_DATA = [
         "image": "photos/01-ocak-4.jpg",
         "title": "Soğuğu unutturan tek şey",
         "date": "Ocak",
-        "caption": "Ellerini tuttuğum an içimdeki bütün soğuklar eriyip bahara dönüyor.",
+        "caption": "Senden daha güzel, senden daha özel, kimse yok bu dünyada.",
         "artTheme": "warm_coffee",
-        "poet": "Özdemir Asaf"
+        "poet": "Duman"
       },
       {
         "id": "01-3",
         "image": "photos/01-ocak-2.jpg",
         "title": "Yanında her yer sıcak",
         "date": "Ocak",
-        "caption": "İçimi ısıtan bir güneş gibisin, bütün kışlarıma inat.",
+        "caption": "Ben sana mecburum bilemezsin, adını mıh gibi aklımda tutuyorum.",
         "artTheme": "snow_walk",
         "poet": "Attila İlhan"
       },
@@ -152,9 +152,9 @@ window.MONTHS_DATA = [
         "image": "photos/01-ocak-5.jpg",
         "title": "En güzel kışım sensin",
         "date": "Ocak",
-        "caption": "Kalpten kalbe bir yol vardır, görülmez.",
+        "caption": "Hoş geldin, evime, yüreğime, ömrüme hoş geldin.",
         "artTheme": "snowy_cabin",
-        "poet": "Neşet Ertaş"
+        "poet": "Sezen Aksu"
       }
     ]
   },
@@ -219,16 +219,16 @@ window.MONTHS_DATA = [
         "image": "photos/02-subat-4.jpg",
         "title": "İyi ki yoluma çıktın",
         "date": "Şubat",
-        "caption": "İki kalp arasında en kısa yol: Birbirine uzanmış iki kol.",
+        "caption": "Güllerin içinden canım, koşarak koşarak gel bana gel.",
         "artTheme": "warm_coffee",
-        "poet": "Cemal Süreya"
+        "poet": "MFÖ"
       },
       {
         "id": "02-5",
         "image": "photos/02-subat-5.jpg",
         "title": "Her yerde aklım sende",
         "date": "Şubat",
-        "caption": "Başını göğsüme yasladığında bütün dünya susuyor, sadece kalbimiz konuşuyor.",
+        "caption": "Sana olan sevgim, bütün kelimelerin yetmeyeceği kadar büyük.",
         "artTheme": "snow_walk",
         "poet": "Sabahattin Ali"
       }
@@ -277,9 +277,9 @@ window.MONTHS_DATA = [
         "image": "photos/03-mart-2.jpg",
         "title": "Dünyam seninle güzelleşti",
         "date": "Mart",
-        "caption": "Ben sana mecburum bilemezsin, adını mıh gibi aklımda tutuyorum.",
+        "caption": "Sana aşık oluyorum, her baktığımda yeniden.",
         "artTheme": "sunny_park",
-        "poet": "Attila İlhan"
+        "poet": "Madrigal"
       },
       {
         "id": "03-3",
@@ -304,9 +304,9 @@ window.MONTHS_DATA = [
         "image": "photos/03-mart-5.jpg",
         "title": "Çiçeklerden bile güzelsin",
         "date": "Mart",
-        "caption": "Kalbimde açan en güzel çiçek hep senin adınla anılır.",
+        "caption": "Bütün çiçekler sana benziyor baharda.",
         "artTheme": "butterflies",
-        "poet": "Edip Cansever"
+        "poet": "Bülent Ortaçgil"
       }
     ]
   },
@@ -380,18 +380,18 @@ window.MONTHS_DATA = [
         "image": "photos/04-nisan-4.jpg",
         "title": "Seninle kaybolmak bile güzel",
         "date": "Nisan",
-        "caption": "Büyüdükçe büyüyor gözlerin, ben sana mecburum bilemezsin.",
+        "caption": "Her şey sensin, aldığım nefes, gördüğüm düş sensin.",
         "artTheme": "wildflowers",
-        "poet": "Attila İlhan"
+        "poet": "Yalın"
       },
       {
         "id": "04-5",
         "image": "photos/04-nisan-5.jpg",
         "title": "Gözlerine sığar bütün İstanbul",
         "date": "Nisan",
-        "caption": "Gözlerine baktıkça bütün güzel yarınlarımı orada görüyorum.",
+        "caption": "Bir tek seni sevdim, bütün İstanbul şahit.",
         "artTheme": "blossom_path",
-        "poet": "Nazım Hikmet"
+        "poet": "Orhan Veli"
       }
     ]
   },
@@ -447,18 +447,18 @@ window.MONTHS_DATA = [
         "image": "photos/05-mayis-3.jpg",
         "title": "Huzurun adı sensin",
         "date": "Mayıs",
-        "caption": "Bir incecik tebessümün, bütün yorgunluğumu alır gider.",
+        "caption": "Elleri ellerime, gözleri gözlerime, saçları saçlarıma karışsın.",
         "artTheme": "butterflies",
-        "poet": "Cahit Zarifoğlu"
+        "poet": "Duman"
       },
       {
         "id": "05-4",
         "image": "photos/05-mayis-4.jpg",
         "title": "Nefes aldığım en güzel yer",
         "date": "Mayıs",
-        "caption": "Gönül kimi severse, güzel odur.",
+        "caption": "Beni çok sev, kimseye verme, ellerin hep bende kalsın.",
         "artTheme": "sunny_park",
-        "poet": "Neşet Ertaş"
+        "poet": "Tarkan"
       },
       {
         "id": "05-5",
@@ -514,9 +514,9 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-2.jpg",
         "title": "Kalabalıkta bile sadece sen",
         "date": "Haziran",
-        "caption": "Sevdanla güzelleşiyor bu dünya; seninle her şey daha anlamlı.",
+        "caption": "Toprak yağmura, ben sana muhtacım; hep yanımda kal.",
         "artTheme": "golden_hour",
-        "poet": "Aşık Veysel"
+        "poet": "Can Ozan"
       },
       {
         "id": "06-3",
@@ -559,9 +559,9 @@ window.MONTHS_DATA = [
         "image": "photos/06-haziran-7.jpg",
         "title": "Elimi hiç bırakma sevgilim",
         "date": "Haziran",
-        "caption": "Ellerini tuttuğumda zamanın durmasını diliyorum.",
+        "caption": "Belki üstümüzden bir kuş geçer, kanadından bir tüy düşer; sen yine gülersin.",
         "artTheme": "daisy_field",
-        "poet": "Cahit Zarifoğlu"
+        "poet": "Yüksek Sadakat"
       },
       {
         "id": "06-8",
@@ -608,8 +608,8 @@ window.MONTHS_DATA = [
         "image": "photos/07-temmuz-0.jpg",
         "title": "Yolumuz hep açık olsun",
         "date": "Temmuz",
-        "caption": "Seninle her yolculuk bir masal; elin elimde oldukça bütün yollar güzel.",
-        "poet": "Cemal Süreya",
+        "caption": "Benimle oynar mısın, bütün bir ömür yan yana?",
+        "poet": "Bülent Ortaçgil",
         "artTheme": "summer_sun"
       },
       {
@@ -617,9 +617,9 @@ window.MONTHS_DATA = [
         "image": "photos/07-temmuz-1.jpg",
         "title": "Tatlı telaşım, canım sevgilim",
         "date": "Temmuz",
-        "caption": "Karadutum, çatal karam, çingenem; daha nem olacaktın bir tanem.",
+        "caption": "Sen benim en güzel şarkım, en tatlı yazımsın.",
         "artTheme": "beach_sunset",
-        "poet": "Bedri Rahmi Eyüboğlu"
+        "poet": "Kenan Doğulu"
       },
       {
         "id": "07-2",
@@ -644,7 +644,7 @@ window.MONTHS_DATA = [
         "image": "photos/07-temmuz-4.jpg",
         "title": "Baş başa olunca dünya bizim",
         "date": "Temmuz",
-        "caption": "Seninle yan yana olmak, masmavi bir denize karşı uyanmak gibi.",
+        "caption": "Sana baktıkça içimden bir deniz taşıyor.",
         "artTheme": "sailboat",
         "poet": "İlhan Berk"
       },
@@ -693,9 +693,9 @@ window.MONTHS_DATA = [
         "image": "photos/08-agustos-1.jpg",
         "title": "Yazım da kışım da sensin",
         "date": "Ağustos",
-        "caption": "Yüreğim hep sende durur; her atışı senin adını fısıldar.",
+        "caption": "Ne güzel güldün o akşam, sanki bütün dünya durdu.",
         "artTheme": "starry_sky",
-        "poet": "Turgut Uyar"
+        "poet": "Pinhâni"
       },
       {
         "id": "08-2",
@@ -711,9 +711,9 @@ window.MONTHS_DATA = [
         "image": "photos/08-agustos-3.jpg",
         "title": "Sana bakmaya doyamıyorum",
         "date": "Ağustos",
-        "caption": "İnsan sevdiğini gözlerinden tanır, karanlıkta bile.",
+        "caption": "Sen bana bakınca içimde kocaman bir yaz açıyor.",
         "artTheme": "campfire",
-        "poet": "Mevlana"
+        "poet": "Turgut Uyar"
       },
       {
         "id": "08-4",
@@ -776,8 +776,8 @@ window.MONTHS_DATA = [
         "image": "photos/09-eylul-3.jpg",
         "title": "Mevsimler değişir, sevgim artar",
         "date": "Eylül",
-        "caption": "Seninle her yer vatan, seninle her mevsim bahar.",
-        "poet": "Sezai Karakoç",
+        "caption": "Sen benim yanımda olunca bütün dünya bana gülümsüyor.",
+        "poet": "Franz Kafka",
         "artTheme": "autumn_lane"
       },
       {
@@ -785,8 +785,8 @@ window.MONTHS_DATA = [
         "image": "photos/09-eylul-4.jpg",
         "title": "Birlikte her şey tamam",
         "date": "Eylül",
-        "caption": "İnsan bir kez sevdi mi, bütün mevsimler o olur.",
-        "poet": "Cahit Zarifoğlu",
+        "caption": "Yeter ki sen yanımda ol, gerisi kendiliğinden güzelleşir.",
+        "poet": "Fikret Kızılok",
         "artTheme": "park_bench"
       },
       {
@@ -879,9 +879,9 @@ window.MONTHS_DATA = [
         "image": "photos/10-ekim-3.jpg",
         "title": "Kokun evim gibi",
         "date": "Ekim",
-        "caption": "İnsanın insana verebileceği en güzel şey, kalbinin sıcaklığıdır.",
+        "caption": "Aşk, insanın kalbinde ikinci bir bahar gibi açar.",
         "artTheme": "autumn_moon",
-        "poet": "Şükrü Erbaş"
+        "poet": "Victor Hugo"
       },
       {
         "id": "10-4",
@@ -930,9 +930,9 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-1.jpg",
         "title": "Akşamlarım seninle aydınlık",
         "date": "Kasım",
-        "caption": "Aşkın gözleri kör değildir; aksine sevdiğini herkesten güzel görür.",
+        "caption": "Aşk, senin elini tuttuğumda kalbimin evini bulmasıdır.",
         "artTheme": "rainy_window",
-        "poet": "Mevlana"
+        "poet": "Gökhan Türkmen"
       },
       {
         "id": "11-2",
@@ -957,9 +957,9 @@ window.MONTHS_DATA = [
         "image": "photos/11-kasim-4.jpg",
         "title": "Sonbaharımın en sıcak güneşi",
         "date": "Kasım",
-        "caption": "İçimdeki bütün güzel şeylerin sebebi sensin.",
+        "caption": "Bütün ruhumla, bütün aklımla ve kalbimle yalnızca sana aidim.",
         "artTheme": "warm_coffee",
-        "poet": "Sabahattin Ali"
+        "poet": "Jane Austen"
       }
     ]
   },
@@ -1015,16 +1015,16 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-17.jpg",
         "title": "Sevgin her yere yakışıyor",
         "date": "Yılın Anı Defteri • 3 / 19",
-        "caption": "Seninle her anım bayram, her gülüşün bahar.",
+        "caption": "Dilerim ki hep böyle el ele, yüzümüzde aynı gülümsemeyle kalalım.",
         "artTheme": "snow_walk",
-        "poet": "Cemal Süreya"
+        "poet": "Dolu Kadehi Ters Tut"
       },
       {
         "id": "12-4",
         "image": "photos/12-aralik-11.jpg",
         "title": "Yorgunluğumu alan tek kişi",
         "date": "Yılın Anı Defteri • 4 / 19",
-        "caption": "Yan yana olunca en sıradan gün bile unutulmaz olur.",
+        "caption": "Sen benim en güzel tesadüfüm, en doğru kararımsın.",
         "artTheme": "warm_coffee",
         "poet": "Can Yücel"
       },
@@ -1033,7 +1033,7 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-9.jpg",
         "title": "İçimi açan o tebessüm",
         "date": "Yılın Anı Defteri • 5 / 19",
-        "caption": "Gülüşün yüzüme vurduğunda bütün dünya aydınlanır.",
+        "caption": "Baktığım her yerde senin yüzün, tuttuğum her elde senin sıcaklığın.",
         "artTheme": "holiday_lights",
         "poet": "Turgut Uyar"
       },
@@ -1042,7 +1042,7 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-3.jpg",
         "title": "Yüzündeki ışık hiç sönmesin",
         "date": "Yılın Anı Defteri • 6 / 19",
-        "caption": "Sevgiyle bakan iki göz, dünyanın en güzel manzarasıdır.",
+        "caption": "İnsan sevdiğinin yanında bütün dünyayı unutur, yeniden başlar.",
         "artTheme": "snow_walk",
         "poet": "Sabahattin Ali"
       },
@@ -1051,25 +1051,25 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-8.jpg",
         "title": "Omuz omuza her gün",
         "date": "Yılın Anı Defteri • 7 / 19",
-        "caption": "Seninle omuz omuza yürüdüğüm her yol güzeldir.",
+        "caption": "Nefes bile almadan sevebilirim seni, ömrüm boyunca.",
         "artTheme": "christmas_tree",
-        "poet": "Ahmed Arif"
+        "poet": "Redd"
       },
       {
         "id": "12-8",
         "image": "photos/12-aralik-10.jpg",
         "title": "Şarkılar seninle anlamlı",
         "date": "Yılın Anı Defteri • 8 / 19",
-        "caption": "Seninle ıslanmak bile dünyanın en güzel şarkısıdır.",
+        "caption": "Seninle her mevsim yeniden aşık oluyorum sana.",
         "artTheme": "holiday_lights",
-        "poet": "Ümit Yaşar Oğuzcan"
+        "poet": "Yeni Türkü"
       },
       {
         "id": "12-9",
         "image": "photos/12-aralik-13.jpg",
         "title": "Geceler seninle hep güzel",
         "date": "Yılın Anı Defteri • 9 / 19",
-        "caption": "Kalbim senin adını her söylediğinde bir melodi başlar.",
+        "caption": "Büyüdükçe büyüyor gözlerin, bütün ışığım sensin.",
         "artTheme": "newyear_fireworks",
         "poet": "Attila İlhan"
       },
@@ -1078,7 +1078,7 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-12.jpg",
         "title": "Yıldızlar kadar yakınsın bana",
         "date": "Yılın Anı Defteri • 10 / 19",
-        "caption": "Yıldızlar kadar çok değil, bir tek sensin gökyüzüm.",
+        "caption": "Gökyüzü gibi bir şey bu çocukluk, seninle hiç gitmiyor.",
         "artTheme": "holiday_lights",
         "poet": "Edip Cansever"
       },
@@ -1087,7 +1087,7 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-14.jpg",
         "title": "Kahkahan ömrüme ömür katar",
         "date": "Yılın Anı Defteri • 11 / 19",
-        "caption": "Sen güldüğünde içimde bütün çiçekler aynı anda açar.",
+        "caption": "Sana baktığımda içimde rengarenk kelebekler uyanıyor.",
         "artTheme": "snow_walk",
         "poet": "Orhan Veli"
       },
@@ -1096,34 +1096,34 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-15.jpg",
         "title": "En çok seninle eğleniyorum",
         "date": "Yılın Anı Defteri • 12 / 19",
-        "caption": "Seninle çocuk gibi gülmek, ömrümün en tatlı hediyesi.",
+        "caption": "Aşk yok olmaktır derler, ben seninle yeniden var oldum.",
         "artTheme": "warm_coffee",
-        "poet": "Cahit Zarifoğlu"
+        "poet": "Mabel Matiz"
       },
       {
         "id": "12-13",
         "image": "photos/12-aralik-1.jpg",
         "title": "Olduğun gibi çok güzelsin",
         "date": "Yılın Anı Defteri • 13 / 19",
-        "caption": "Baktığım her yerde senin yüzün, tuttuğum her elde senin sıcaklığın.",
+        "caption": "Bir insanı sevmek, onunla birlikte yaşlanmayı istemektir.",
         "artTheme": "christmas_tree",
-        "poet": "Turgut Uyar"
+        "poet": "Albert Camus"
       },
       {
         "id": "12-14",
         "image": "photos/12-aralik-19.jpg",
         "title": "Sıcacık yuvam, canım sevgilim",
         "date": "Yılın Anı Defteri • 14 / 19",
-        "caption": "Seninle aynı çatı altında susmak bile aşktır.",
+        "caption": "Kalbim senin adını her andığında biraz daha huzurla dolar.",
         "artTheme": "warm_coffee",
-        "poet": "Şükrü Erbaş"
+        "poet": "Stefan Zweig"
       },
       {
         "id": "12-15",
         "image": "photos/12-aralik-18.jpg",
         "title": "Her halinle sana aşığım",
         "date": "Yılın Anı Defteri • 15 / 19",
-        "caption": "Hayat seninle hep biraz daha neşeli, hep biraz daha güzel.",
+        "caption": "Sana dokunduğum an zaman en güzel yerinde duruyor.",
         "artTheme": "holiday_lights",
         "poet": "İlhan Berk"
       },
@@ -1132,27 +1132,27 @@ window.MONTHS_DATA = [
         "image": "photos/12-aralik-5.jpg",
         "title": "Sohbetine hiç doyamıyorum",
         "date": "Yılın Anı Defteri • 16 / 19",
-        "caption": "Bir fincan çay, bir de sen; dünyadan başka ne isterim.",
+        "caption": "Sana duyduğum sevgi, yazdığım en gerçek hikaye.",
         "artTheme": "warm_coffee",
-        "poet": "Bedri Rahmi Eyüboğlu"
+        "poet": "Gabriel García Márquez"
       },
       {
         "id": "12-17",
         "image": "photos/12-aralik-6.jpg",
         "title": "Her şeyin en güzeline layıksın",
         "date": "Yılın Anı Defteri • 17 / 19",
-        "caption": "Dünyanın bütün çiçekleri toplansa, bir gülüşüne denk olmaz.",
+        "caption": "Sen gülünce bütün şehir aydınlanıyor sanki.",
         "artTheme": "christmas_tree",
-        "poet": "Sezai Karakoç"
+        "poet": "Sezen Aksu"
       },
       {
         "id": "12-18",
         "image": "photos/12-aralik-4.jpg",
         "title": "Bütün dileklerimde sen varsın",
         "date": "Yılın Anı Defteri • 18 / 19",
-        "caption": "Kalbinde ne taşıdığını ancak o kalbi en çok seven bilir.",
+        "caption": "İki ruh birbirini bulduğunda, her yeni yıl bir bayramdır.",
         "artTheme": "holiday_lights",
-        "poet": "Cahit Zarifoğlu"
+        "poet": "Fyodor Dostoyevski"
       },
       {
         "id": "12-19",
