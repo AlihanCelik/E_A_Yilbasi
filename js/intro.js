@@ -48,6 +48,16 @@ window.IntroCutscene = (function () {
   let activeSpeaker = null; // "esra" | "alihan" | null
   let speakerPop = 0;
 
+  // Kokina bouquet sprite & animated hand-off state ("hidden" | "offering" | "passing" | "held")
+  const kokinaImg = new Image();
+  kokinaImg.src = "assets/kokina-bouquet.png";
+  let kokina = {
+    stage: "hidden",
+    offerT: 0,
+    passT: 0,
+    receiveBounce: 0,
+  };
+
   let snowflakes = [];
   let floatingHearts = [];
   let sparkles = [];
@@ -268,7 +278,26 @@ window.IntroCutscene = (function () {
       window.SoundEngine.playDialogueChime(activeSpeaker);
     }
 
-    if (item.efekt === "portal") {
+    if (item.efekt === "kokina_offer") {
+      kokina.stage = "offering";
+      kokina.offerT = 0;
+      kokina.passT = 0;
+      kokina.receiveBounce = 0;
+      spawnPortalSparkles(coupleX + 18 * coupleScale, groundY - 108 * coupleScale, 26);
+      spawnHearts(5);
+    } else if (item.efekt === "kokina_receive") {
+      kokina.stage = "passing";
+      kokina.passT = 0;
+      kokina.receiveBounce = 0;
+      spawnHearts(10);
+      spawnPortalSparkles(coupleX - 10 * coupleScale, groundY - 115 * coupleScale, 24);
+      if (window.SoundEngine && window.SoundEngine.playSaveMemory) {
+        window.SoundEngine.playSaveMemory();
+      }
+    } else if (item.efekt === "portal") {
+      if (kokina.stage === "offering" || kokina.stage === "passing") {
+        kokina.stage = "held";
+      }
       targetPortalGlow = 1.0;
       spawnPortalSparkles(portalX, groundY - 105, 34);
     } else if (item.efekt === "hearts") {
@@ -688,6 +717,35 @@ window.IntroCutscene = (function () {
     portalGlow += (targetPortalGlow - portalGlow) * Math.min(1, dt * 2.4);
     if (speakerPop > 0) speakerPop = Math.max(0, speakerPop - dt * 3.2);
 
+    // Kokina hand-off animation progression
+    if (kokina.stage === "offering") {
+      kokina.offerT = Math.min(1, kokina.offerT + dt * 1.75);
+    } else if (kokina.stage === "passing") {
+      kokina.passT = Math.min(1, kokina.passT + dt * 1.22);
+      if (Math.random() < dt * 22) {
+        const t = kokina.passT;
+        const arcX = coupleX + (20 - 63 * t) * coupleScale;
+        const arcY = groundY - (108 + Math.sin(t * Math.PI) * 24 - 8 * t) * coupleScale;
+        sparkles.push({
+          x: arcX + (Math.random() - 0.5) * 14,
+          y: arcY + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 24,
+          vy: -(12 + Math.random() * 24),
+          r: 1.5 + Math.random() * 2.2,
+          life: 1,
+          decay: 1.1,
+          color: Math.random() < 0.5 ? "#ffd88a" : "#ff6b8b",
+        });
+      }
+      if (kokina.passT >= 1) {
+        kokina.stage = "held";
+        kokina.receiveBounce = 1.0;
+        spawnHearts(6);
+      }
+    } else if (kokina.stage === "held" && kokina.receiveBounce > 0) {
+      kokina.receiveBounce = Math.max(0, kokina.receiveBounce - dt * 2.6);
+    }
+
     // 1. Couple choreography
     if (phase === "walk_in") {
       const dist = stopX - coupleX;
@@ -842,13 +900,18 @@ window.IntroCutscene = (function () {
       ctx.save();
       const popLift = Math.sin(speakerPop * Math.PI) * -5;
       // Softly fade the couple into the golden archway at the very end of walk_out
+      let coupleAlpha = 1;
       if (phase === "walk_out" && coupleX > portalX - 70) {
-        ctx.globalAlpha = Math.max(0, (portalX + 20 - coupleX) / 90);
+        coupleAlpha = Math.max(0, (portalX + 20 - coupleX) / 90);
+        ctx.globalAlpha = coupleAlpha;
       }
       ctx.translate(coupleX, groundY + popLift);
       ctx.scale(coupleScale, coupleScale);
       window.WorldRenderer.drawCouple(ctx, 0, 0, couplePlayer, sceneMonth, time, window.GAME_CONFIG.couple);
       ctx.restore();
+
+      // Draw animated Kokina bouquet being offered by Alihan, gliding across, and cradled by Esra!
+      drawKokinaBouquet(coupleAlpha, popLift);
     }
 
     // Floating reaction hearts
@@ -885,6 +948,74 @@ window.IntroCutscene = (function () {
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
     });
+  }
+
+  function drawKokinaBouquet(coupleAlpha, popLift) {
+    if (kokina.stage === "hidden" || !kokinaImg.complete || kokinaImg.naturalWidth === 0) return;
+
+    // Anchor positions relative to couple center & groundY
+    const offerX = coupleX + 20 * coupleScale;
+    const offerY = groundY - 106 * coupleScale;
+    const holdX = coupleX - 43 * coupleScale;
+    const holdY = groundY - 98 * coupleScale;
+
+    let bx = offerX;
+    let by = offerY;
+    let rot = -0.26;
+    let bScale = 1.0;
+    let glowAlpha = 0.35;
+
+    if (kokina.stage === "offering") {
+      // Smooth spring pop-in from Alihan's hand extending gently toward Esra
+      const t = kokina.offerT;
+      const easeOutBack = 1 + 2.1 * Math.pow(t - 1, 3) + 1.1 * Math.pow(t - 1, 2);
+      bScale = Math.max(0.05, easeOutBack);
+      bx = coupleX + (36 - 16 * Math.min(1, t)) * coupleScale;
+      by = offerY + (1 - Math.min(1, t)) * 18 * coupleScale + Math.sin(time * 3.1) * 2.6;
+      rot = -0.28 + Math.sin(time * 2.8) * 0.05;
+      glowAlpha = 0.55;
+    } else if (kokina.stage === "passing") {
+      // Romantic arched hand-off from Alihan directly into Esra's arms
+      const t = kokina.passT;
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      bx = offerX + (holdX - offerX) * ease;
+      by = offerY + (holdY - offerY) * ease - Math.sin(ease * Math.PI) * 26 * coupleScale;
+      rot = -0.28 + 0.14 * ease;
+      bScale = 1.0 + Math.sin(ease * Math.PI) * 0.14;
+      glowAlpha = 0.65;
+    } else if (kokina.stage === "held") {
+      const walkBob = Math.abs(couplePlayer.vx) > 6 ? -Math.abs(Math.sin(couplePlayer.walkCycle)) * 4.2 * coupleScale : Math.sin(time * 2.1) * -0.9;
+      const happyPop = Math.sin(kokina.receiveBounce * Math.PI) * -7 * coupleScale;
+      bx = holdX;
+      by = holdY + walkBob + happyPop + (popLift || 0) * 0.7;
+      rot = -0.15 + Math.sin(time * 1.9) * 0.025;
+      bScale = 0.96 + Math.sin(kokina.receiveBounce * Math.PI) * 0.12;
+      glowAlpha = 0.24 + kokina.receiveBounce * 0.35;
+    }
+
+    const drawH = 62 * coupleScale * bScale;
+    const drawW = drawH * (kokinaImg.naturalWidth / kokinaImg.naturalHeight);
+
+    ctx.save();
+    ctx.globalAlpha = coupleAlpha;
+    ctx.translate(bx, by);
+
+    // Soft warm romantic crimson-gold halo behind the Kokina
+    const aura = ctx.createRadialGradient(0, -4, 3, 0, -4, drawH * 0.75);
+    aura.addColorStop(0, `rgba(255, 212, 145, ${glowAlpha})`);
+    aura.addColorStop(0.55, `rgba(235, 86, 112, ${glowAlpha * 0.45})`);
+    aura.addColorStop(1, "rgba(235, 86, 112, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(0, -4, drawH * 0.75, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.rotate(rot);
+    ctx.shadowColor = "rgba(18, 8, 22, 0.42)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 3;
+    ctx.drawImage(kokinaImg, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.restore();
   }
 
   function loop(now) {
@@ -933,6 +1064,7 @@ window.IntroCutscene = (function () {
     floatingHearts = [];
     sparkles = [];
     lastStepHalf = 0;
+    kokina = { stage: "hidden", offerT: 0, passT: 0, receiveBounce: 0 };
 
     bubbleEl.classList.remove("visible");
     bubbleEl.classList.add("hidden");

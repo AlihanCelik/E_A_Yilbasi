@@ -34,30 +34,31 @@ window.MEKTUPLAR = {
     },
     {
       kim: "alihan",
-      soz: "Sana küçük bir yılbaşı sürprizim var prensesim. Gözlerini ayırma, hemen ileride.",
+      soz: "Önce bunu al bakalım prensesim… Yeni yılımız hep uğurlu ve mutlu geçsin diye sana kokina getirdim.",
+      efekt: "kokina_offer",
     },
     {
       kim: "esra",
-      soz: "Yine neler karıştırdın? Şu ışıklı kapı ne öyle, masal gibi görünüyor!",
+      soz: "Aaa kokinaaa! Çok güzel… Bir dahaki yılbaşına kadar kırmızı kalırsa dileğimiz tutacakmış, biliyorsun değil mi?",
+      efekt: "kokina_receive",
+    },
+    {
+      kim: "alihan",
+      soz: "Benim en güzel dileğim zaten yanımda aşkım… Asıl sürpriz hemen ilerideki şu ışıklı kapının ardında.",
       efekt: "portal",
     },
     {
-      kim: "alihan",
-      soz: "Koca bir yılı geride bırakıyoruz ya aşkım… Ocak’tan Aralık’a bütün anılarımızı, şarkılarımızı bu yola tek tek dizdim.",
-    },
-    {
       kim: "esra",
-      soz: "Gerçekten mi?! Bütün yılımızı baştan mı yürüyeceğiz yani?",
-      efekt: "hearts",
+      soz: "Şu ışıklı kapı ne öyle, masal gibi görünüyor! Yine neler hazırladın?",
     },
     {
       kim: "alihan",
-      soz: "Hem de el ele, hiç bırakmadan… Hazırsan başlayalım mı ballı turtam?",
+      soz: "Ocak’tan Aralık’a bütün anılarımızı, şarkılarımızı bu yola tek tek dizdim. El ele baştan yürüyelim mi ballı turtam?",
       efekt: "hearts",
     },
     {
       kim: "esra",
-      soz: "Hazırım! Hadi gel, ilk aya gidelim!",
+      soz: "Hazırım! Kokinam elimde, elin elimde… Hadi ilk aya gidelim!",
       efekt: "sparkle",
     },
   ],
