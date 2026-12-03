@@ -930,6 +930,8 @@
 
     finaleSignature.textContent = f.signature || "";
     if (finaleSignatureName) finaleSignatureName.textContent = f.signatureName || "";
+    const finaleWishEl = document.getElementById("finaleWishText");
+    if (finaleWishEl && f.wishNote) finaleWishEl.textContent = `“${f.wishNote}”`;
 
     finaleModal.classList.add("open");
     if (f.music && f.music.src) {

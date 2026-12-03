@@ -89,6 +89,8 @@ window.MEKTUPLAR = {
 
     imzaSatiri: "Seni her şeyden çok seviyorum,",
     imzaIsim: "Hep seninle ♥",
+    dilekNotu:
+      "Kokinamız hiç solmasın, ellerimiz hiç ayrılmasın… Yeni yılda da hep yan yana, hep el ele.",
   },
 
   // --------------------------------------------------------------------------
@@ -184,6 +186,7 @@ window.MEKTUPLAR = {
     if (Array.isArray(y.paragraflar)) f.paragraphs = y.paragraflar;
     if (y.imzaSatiri !== undefined) f.signature = y.imzaSatiri;
     if (y.imzaIsim !== undefined) f.signatureName = y.imzaIsim;
+    if (y.dilekNotu !== undefined) f.wishNote = y.dilekNotu;
   }
 
   if (Array.isArray(window.MONTHS_DATA)) {
