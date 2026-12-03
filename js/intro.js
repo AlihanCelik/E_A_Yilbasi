@@ -252,17 +252,31 @@ window.IntroCutscene = (function () {
   function positionBubble() {
     if (!bubbleEl || !activeSpeaker) return;
     const head = getHeadScreenPos(activeSpeaker);
-    const bubbleW = Math.min(350, w * 0.84);
+    const bubbleW = Math.min(332, w * 0.84);
     const halfW = bubbleW / 2;
-    const margin = 16;
+    const margin = 18;
 
-    // Slightly nudge Esra's bubble left and Alihan's bubble right for clean natural framing
-    const idealCenterX = head.x + (activeSpeaker === "esra" ? -26 : 36);
+    // Keep the bubble ALWAYS well above the tallest character's head so neither face is EVER covered!
+    const highestHeadY =
+      currentPose === "kneel"
+        ? groundY - 202 * coupleScale
+        : groundY - 210 * coupleScale;
+
+    // Nudge Esra's bubble slightly left and Alihan's bubble cleanly right (extra right when kneeling)
+    const xNudge =
+      activeSpeaker === "esra"
+        ? -38
+        : currentPose === "kneel"
+        ? 92
+        : 48;
+    const idealCenterX = head.x + xNudge;
     const clampedX = Math.max(halfW + margin, Math.min(w - halfW - margin, idealCenterX));
-    const bubbleBottomY = Math.max(150, head.y - 16);
 
-    // Point the speech tail straight down toward the actual speaker head!
-    const tailOffsetPx = Math.max(28, Math.min(bubbleW - 28, head.x - (clampedX - halfW)));
+    // Minimum clearance above the top bar (60px) while staying clearly above both faces
+    const bubbleBottomY = Math.max(190, Math.min(highestHeadY - 14, head.y - 20));
+
+    // Point the diamond tail cleanly toward the speaker's actual head
+    const tailOffsetPx = Math.max(26, Math.min(bubbleW - 26, head.x - (clampedX - halfW)));
     bubbleEl.style.left = clampedX + "px";
     bubbleEl.style.top = bubbleBottomY + "px";
     bubbleEl.style.setProperty("--tail-x", tailOffsetPx + "px");
