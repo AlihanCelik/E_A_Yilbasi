@@ -394,28 +394,41 @@ window.FinaleCutscene = (function () {
   }
 
   function finishCutscene() {
-    if (phase === "finishing") return;
-    phase = "finishing";
-    bubbleEl.classList.remove("visible");
-    fadeCurtain.classList.add("on");
+    if (phase === "backdrop" || phase === "finishing") return;
+    // Stay open seamlessly as the live magical backdrop behind the New Year's Letter!
+    phase = "backdrop";
+    activeSpeaker = null;
+    envelopeShown = false;
+    fireworksActive = false; // Letter modal runs its own crisp twin side fireworks
+    targetYearGlow = 1.0;
+    setPose("embrace");
+    coupleX = stopX;
+    couplePlayer.vx = 0;
 
-    setTimeout(() => {
-      running = false;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      root.classList.remove("active");
-      root.classList.add("hidden");
-      fadeCurtain.classList.remove("on");
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("keydown", onKeyDown, true);
-      if (typeof onDoneCallback === "function") {
-        const cb = onDoneCallback;
-        onDoneCallback = null;
-        cb();
-      }
-    }, 640);
+    bubbleEl.classList.remove("visible");
+    fadeCurtain.classList.remove("on");
+    root.classList.add("backdrop-mode");
+    window.removeEventListener("keydown", onKeyDown, true);
+
+    if (typeof onDoneCallback === "function") {
+      const cb = onDoneCallback;
+      onDoneCallback = null;
+      cb();
+    }
+  }
+
+  function close() {
+    running = false;
+    phase = "finishing";
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    root.classList.remove("active", "backdrop-mode");
+    root.classList.add("hidden");
+    fadeCurtain.classList.remove("on");
+    window.removeEventListener("resize", resize);
+    window.removeEventListener("keydown", onKeyDown, true);
   }
 
   function onKeyDown(e) {
@@ -1089,7 +1102,7 @@ window.FinaleCutscene = (function () {
     bubbleEl.classList.remove("visible");
     bubbleEl.classList.add("hidden");
     fadeCurtain.classList.remove("on");
-    root.classList.remove("hidden");
+    root.classList.remove("hidden", "backdrop-mode");
 
     resize();
     coupleX = -95;
@@ -1105,5 +1118,5 @@ window.FinaleCutscene = (function () {
     rafId = requestAnimationFrame(loop);
   }
 
-  return { start };
+  return { start, close };
 })();

@@ -683,6 +683,19 @@ body {
   font-size: 0.84rem;
 }
 
+.intro-cutscene.backdrop-mode {
+  z-index: 38;
+  pointer-events: none;
+  cursor: default;
+}
+
+.intro-cutscene.backdrop-mode .intro-letterbox,
+.intro-cutscene.backdrop-mode .intro-bubble {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
 .intro-fade-curtain {
   position: fixed;
   inset: 0;
@@ -1374,9 +1387,10 @@ body {
 
 /* === Yılbaşı Finali — Hatıra Mektubu & Polaroid Koleksiyonu === */
 .finale-overlay {
-  /* Let the live fireworks sparkle through behind the keepsake spread */
-  background: radial-gradient(circle at 50% 42%, rgba(28, 26, 48, 0.42), rgba(7, 9, 20, 0.74) 72%);
-  backdrop-filter: blur(4px);
+  /* Let the live New Year's waterfront finale scene & twin fireworks shine around the letter */
+  z-index: 48;
+  background: radial-gradient(circle at 50% 44%, rgba(16, 12, 34, 0.28), rgba(7, 6, 18, 0.58) 76%);
+  backdrop-filter: blur(2px);
   padding: 20px;
 }
 

@@ -1486,12 +1486,14 @@
 
   btnOpenAlbumFromFinale.addEventListener("click", () => {
     clearFinaleFx();
+    if (window.FinaleCutscene && window.FinaleCutscene.close) window.FinaleCutscene.close();
     finaleModal.classList.remove("open");
     openAlbumModal();
   });
 
   btnRestartFromFinale.addEventListener("click", () => {
     clearFinaleFx();
+    if (window.FinaleCutscene && window.FinaleCutscene.close) window.FinaleCutscene.close();
     finaleModal.classList.remove("open");
     modalOpen = null;
     isFinaleScene = false;
