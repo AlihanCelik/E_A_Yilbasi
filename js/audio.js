@@ -642,8 +642,21 @@ window.SoundEngine = (function () {
     });
   }
 
+  function playIntroAmbience() {
+    started = true;
+    ensureContext();
+    requestCounter++;
+    if (activeAudio) {
+      fadeOutAndDestroy(activeAudio, 600);
+      activeAudio = null;
+    }
+    startAmbience({ id: 0, season: "winter", weather: "snow" });
+    startFallbackMelody(12, "Açılış Sahnesi");
+  }
+
   return {
     playMonthMusic,
+    playIntroAmbience,
     beginTransitionFade,
     playOpenPainting,
     playSaveMemory,

@@ -1438,8 +1438,10 @@
       titleScreen.classList.add("hidden");
     }, 620);
 
-    // Start Ocak's soft romantic music right away so the animated cutscene has music & snow ambience!
-    window.SoundEngine.playMonthMusic(getCurrentMonth());
+    // Play soft snowy twilight music-box & wind during the opening cutscene; Ocak's song begins once entering Ocak!
+    if (window.SoundEngine && window.SoundEngine.playIntroAmbience) {
+      window.SoundEngine.playIntroAmbience();
+    }
     window.SoundEngine.playOpenPainting();
 
     const enterGameWorld = () => {
@@ -1447,6 +1449,7 @@
       started = true;
       hud.classList.remove("hidden");
       touchControls.classList.remove("hidden");
+      window.SoundEngine.playMonthMusic(getCurrentMonth());
     };
 
     if (window.IntroCutscene && typeof window.IntroCutscene.start === "function") {
