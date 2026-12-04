@@ -66,6 +66,13 @@ body {
   pointer-events: none;
 }
 
+.title-fs-btn {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 4;
+}
+
 .title-stage {
   position: relative;
   display: grid;

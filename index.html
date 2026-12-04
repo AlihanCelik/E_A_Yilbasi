@@ -16,13 +16,28 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=intro13" />
+    <link rel="stylesheet" href="styles.css?v=intro16" />
   </head>
   <body>
     <canvas id="gameCanvas"></canvas>
 
     <!-- Giriş Ekranı — Modern Widescreen Editorial Hero -->
     <div id="titleScreen" class="title-screen">
+      <button id="btnTitleFullscreen" class="hud-btn title-fs-btn" type="button" title="Tam ekran (F)">
+        <svg class="hud-svg fs-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <svg class="hud-svg fs-icon-exit hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span class="fs-label">Tam Ekran</span>
+      </button>
       <div class="title-stage">
         <div class="title-stage-glow" aria-hidden="true"></div>
 
@@ -200,6 +215,21 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
           <span>Ses</span>
+        </button>
+        <button id="btnFullscreen" class="hud-btn" type="button" title="Tam ekran (F)">
+          <svg class="hud-svg fs-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg class="hud-svg fs-icon-exit hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="fs-label">Tam Ekran</span>
         </button>
       </div>
     </header>
@@ -389,6 +419,6 @@
     <script src="js/renderer.js?v=intro1"></script>
     <script src="js/intro.js?v=intro7"></script>
     <script src="js/finale-cutscene.js?v=intro11"></script>
-    <script src="js/game.js?v=intro15"></script>
+    <script src="js/game.js?v=intro16"></script>
   </body>
 </html>

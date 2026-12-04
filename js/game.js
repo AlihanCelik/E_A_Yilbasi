@@ -1359,6 +1359,11 @@
       }
     }
 
+    if (e.key === "f" || e.key === "F") {
+      toggleFullscreen();
+      return;
+    }
+
     if (e.key === "Escape") {
       if (modalOpen === "painting") closePaintingModal();
       else if (modalOpen === "months") {
@@ -1515,6 +1520,73 @@
       muteSvgOff.classList.toggle("hidden", !isMuted);
     }
   });
+
+  // Fullscreen toggle (HUD button, Title Screen button & 'F' shortcut)
+  const btnFullscreen = document.getElementById("btnFullscreen");
+  const btnTitleFullscreen = document.getElementById("btnTitleFullscreen");
+  const fsButtons = [btnFullscreen, btnTitleFullscreen].filter(Boolean);
+
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isFullscreenSupported() {
+    const el = document.documentElement;
+    return Boolean(
+      (document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+        (el.requestFullscreen || el.webkitRequestFullscreen)
+    );
+  }
+
+  function syncFullscreenUI() {
+    const isFs = Boolean(getFullscreenElement());
+    fsButtons.forEach((btn) => {
+      const enterSvg = btn.querySelector(".fs-icon-enter");
+      const exitSvg = btn.querySelector(".fs-icon-exit");
+      const label = btn.querySelector(".fs-label");
+      if (enterSvg) enterSvg.classList.toggle("hidden", isFs);
+      if (exitSvg) exitSvg.classList.toggle("hidden", !isFs);
+      if (label) label.textContent = isFs ? "Çık" : "Tam Ekran";
+      btn.title = isFs ? "Tam ekrandan çık (F / Esc)" : "Tam ekran (F)";
+    });
+  }
+
+  function toggleFullscreen() {
+    if (!isFullscreenSupported()) return;
+    const el = document.documentElement;
+    if (!getFullscreenElement()) {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          const p = req.call(el);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (_) {}
+      }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try {
+          const p = exit.call(document);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (_) {}
+      }
+    }
+  }
+
+  if (!isFullscreenSupported()) {
+    fsButtons.forEach((btn) => btn.classList.add("hidden"));
+  } else {
+    fsButtons.forEach((btn) => btn.addEventListener("click", toggleFullscreen));
+    document.addEventListener("fullscreenchange", () => {
+      syncFullscreenUI();
+      setTimeout(resize, 60);
+    });
+    document.addEventListener("webkitfullscreenchange", () => {
+      syncFullscreenUI();
+      setTimeout(resize, 60);
+    });
+    syncFullscreenUI();
+  }
 
   btnOpenAlbumFromFinale.addEventListener("click", () => {
     clearFinaleFx();
