@@ -4,13 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Esra &amp; Alihan — Bir Yılın Hikayesi (Yılbaşı Özel)</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <meta property="og:title" content="Esra &amp; Alihan — Bir Yılın Hikayesi" />
+    <meta property="og:description" content="El ele yürüdüğümüz 12 ay, en güzel anılarımız, şarkılarımız ve yılbaşı sürprizimiz." />
+    <meta property="og:image" content="assets/site-logo.png" />
+    <meta name="theme-color" content="#12172f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=intro11" />
+    <link rel="stylesheet" href="styles.css?v=intro13" />
   </head>
   <body>
     <canvas id="gameCanvas"></canvas>
@@ -22,9 +28,12 @@
 
         <!-- Sol: Modern tipografi, özet ve başla butonu -->
         <div class="title-left">
-          <div id="titleYearBadge" class="title-eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span id="titleYearText">2026 — 2027 • YILBAŞI ÖZEL</span>
+          <div class="title-brand-row">
+            <img src="assets/site-logo.png" alt="Esra & Alihan Logo" class="title-logo-crest" />
+            <div id="titleYearBadge" class="title-eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span id="titleYearText">2026 — 2027 • YILBAŞI ÖZEL</span>
+            </div>
           </div>
 
           <h1 id="titleHeading">Bir Yılın Hikayesi</h1>
@@ -142,6 +151,7 @@
     <!-- Üst Bilgi Çubuğu (HUD) -->
     <header id="hud" class="hud hidden">
       <div class="hud-pill">
+        <img src="assets/site-logo.png" alt="Esra & Alihan" class="hud-logo-crest" />
         <div class="hud-month-block">
           <div class="hud-month-top">
             <span id="hudMonthName">Ocak</span>
