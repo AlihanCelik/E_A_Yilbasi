@@ -5,8 +5,7 @@
 (function () {
   const STORAGE_KEY = "esra_alihan_yilbasi_progress_v1";
 
-  // Dynamic world layout per month so months can have 4, 5, 8, or 19 scrapbook paintings seamlessly!
-  function getMonthLayout(month) {
+ function getMonthLayout(month) {
     const count = (month && month.paintings && month.paintings.length) || 5;
     const isDense = count > 10;
     const spacing = isDense ? 480 : 620;
