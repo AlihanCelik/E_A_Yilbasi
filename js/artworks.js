@@ -640,43 +640,137 @@ window.ArtworkManager = (function () {
     }
   }
 
+  const MAX_CONCURRENT = 4;
+  const MAX_RETRIES = 4;
+  const loadQueue = [];
+  let activeLoads = 0;
+
+  function enqueueEntry(entry, highPriority) {
+    if (!entry || !entry.photoSrc || entry.type === "photo" || entry.loading || entry.queued) return;
+    entry.queued = true;
+    if (highPriority) {
+      loadQueue.unshift(entry);
+    } else {
+      loadQueue.push(entry);
+    }
+    pumpQueue();
+  }
+
+  function pumpQueue() {
+    while (activeLoads < MAX_CONCURRENT && loadQueue.length > 0) {
+      const entry = loadQueue.shift();
+      entry.queued = false;
+      if (!entry || entry.type === "photo" || entry.loading) continue;
+      startEntryLoad(entry);
+    }
+  }
+
+  function startEntryLoad(entry) {
+    entry.loading = true;
+    activeLoads++;
+    const img = new Image();
+    img.decoding = "async";
+
+    const done = () => {
+      entry.loading = false;
+      activeLoads = Math.max(0, activeLoads - 1);
+      pumpQueue();
+    };
+
+    img.onload = () => {
+      if (img.naturalWidth > 0) {
+        entry.type = "photo";
+        entry.source = img;
+        entry.failed = false;
+        done();
+      } else {
+        handleFail();
+      }
+    };
+
+    const handleFail = () => {
+      entry.retries = (entry.retries || 0) + 1;
+      done();
+      if (entry.retries <= MAX_RETRIES) {
+        const delay = entry.retries * 450;
+        setTimeout(() => {
+          if (entry.type !== "photo") {
+            enqueueEntry(entry, true);
+          }
+        }, delay);
+      } else {
+        entry.failed = true;
+      }
+    };
+
+    img.onerror = handleFail;
+    const retrySuffix = entry.retries > 0 ? (entry.photoSrc.includes("?") ? "&" : "?") + "retry=" + entry.retries : "";
+    img.src = entry.photoSrc + retrySuffix;
+  }
+
   function preloadAll(months) {
     months.forEach((month) => {
       month.paintings.forEach((painting) => {
         const fallbackCanvas = createFallbackCanvas(painting, month);
         const entry = {
+          id: painting.id,
           type: "fallback",
           source: fallbackCanvas,
           fallback: fallbackCanvas,
           photoSrc: painting.image,
+          loading: false,
+          queued: false,
+          retries: 0,
+          failed: false,
         };
         cache.set(painting.id, entry);
-
         if (painting.image) {
-          const img = new Image();
-          img.onload = () => {
-            if (img.naturalWidth > 0) {
-              entry.type = "photo";
-              entry.source = img;
-            }
-          };
-          img.onerror = () => {
-            // Keep procedural artwork silently
-          };
-          img.src = painting.image;
+          enqueueEntry(entry, false);
         }
       });
     });
   }
 
+  function prioritizeMonth(month) {
+    if (!month || !Array.isArray(month.paintings)) return;
+    // Push current month's paintings to the front of the queue (in reverse so painting 1 loads first!)
+    for (let i = month.paintings.length - 1; i >= 0; i--) {
+      const entry = cache.get(month.paintings[i].id);
+      if (!entry || entry.type === "photo") continue;
+      if (entry.failed) {
+        entry.failed = false;
+        entry.retries = 0;
+      }
+      if (entry.queued) {
+        const idx = loadQueue.indexOf(entry);
+        if (idx > 0) {
+          loadQueue.splice(idx, 1);
+          loadQueue.unshift(entry);
+        }
+      } else if (!entry.loading) {
+        enqueueEntry(entry, true);
+      }
+    }
+    pumpQueue();
+  }
+
   function getEntry(paintingId) {
-    return cache.get(paintingId);
+    const entry = cache.get(paintingId);
+    // Self-heal if a visible painting ever had a transient failure
+    if (entry && entry.type === "fallback" && entry.failed && !entry.loading && !entry.queued) {
+      entry.failed = false;
+      entry.retries = 0;
+      enqueueEntry(entry, true);
+    }
+    return entry;
   }
 
   function getDisplayDataURL(paintingId) {
     const entry = cache.get(paintingId);
     if (!entry) return "";
     if (entry.type === "photo") return entry.photoSrc;
+    // Prefer real photo URL directly if available so Album / Modal never get stuck on fallback
+    if (entry.photoSrc) return entry.photoSrc;
     return entry.fallback.toDataURL("image/png");
   }
 
@@ -695,6 +789,7 @@ window.ArtworkManager = (function () {
 
   return {
     preloadAll,
+    prioritizeMonth,
     getEntry,
     getDisplayDataURL,
     setCustomImage,

@@ -791,6 +791,12 @@
     fireworks = [];
     initParticles();
     updateHUD();
+    if (window.ArtworkManager && window.ArtworkManager.prioritizeMonth) {
+      window.ArtworkManager.prioritizeMonth(getCurrentMonth());
+      const nextM = window.MONTHS_DATA[currentMonthIdx + 1];
+      if (nextM) window.ArtworkManager.prioritizeMonth(nextM);
+      window.ArtworkManager.prioritizeMonth(getCurrentMonth());
+    }
     if (started) {
       const m = getCurrentMonth();
       window.SoundEngine.playMonthMusic(m);
